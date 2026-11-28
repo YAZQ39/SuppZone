@@ -8,14 +8,15 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="css/styles.css" rel="stylesheet"/>
     <script src="js/app.js" type="module"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet"/>
     <style></style>
 </head>
 
-<body class="min-h-screen bg-[#101214] text-white antialiased">
+<body class="auth-page min-h-screen bg-[#101214] text-white antialiased">
 
 <div id="site-header"></div>
 
-    <main class="mx-auto flex min-h-[580px] w-full max-w-[1250px] items-center justify-center px-4 py-12 sm:px-5 sm:py-16">
+    <main class="mx-auto flex min-h-[580px] w-full max-w-[1250px] items-center justify-center px-4 py-12 sm:px-5 sm:py-16 font-[Inter]">
 
         <section class="w-full max-w-[520px]">
 
@@ -28,7 +29,7 @@
           
             </div>
 
-            <div role="group" aria-label="Choose login or register" class="grid grid-cols-2 gap-x-2 gap-y-0 rounded-xl border border-[#30363b] bg-[#1c2024] p-5 sm:p-7">
+            <div role="group" aria-label="Choose login or register" class="auth-card grid grid-cols-2 gap-x-2 gap-y-0 rounded-xl border border-[#30363b] bg-[#1c2024] p-5 sm:p-7">
 
                 <input id="auth-login" type="radio" name="auth-mode" value="login" checked class="peer/login sr-only">
                 <input id="auth-register" type="radio" name="auth-mode" value="register" class="peer/register sr-only">

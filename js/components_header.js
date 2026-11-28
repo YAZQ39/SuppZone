@@ -24,7 +24,7 @@ export function Header() {
 
       <div class="flex shrink-0 items-center gap-2">
       
-        <a href="wishlist.html" class="header-action inline-flex min-h-[46px] items-center gap-2 rounded-2xl border border-[#30363b] bg-[#1c2024] px-3.5 py-2 text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">♡ <span class="header-accent font-bold text-[#c6f135]">0</span></a>
+        <a href="wishlist.html" class="header-action inline-flex min-h-[46px] items-center gap-2 rounded-2xl border border-[#30363b] bg-[#1c2024] px-3.5 py-2 text-base font-semibold text-white no-underline transition hover:border-[#c6f135]"><span>♡</span> <span class="header-accent font-bold text-[#c6f135]">0</span></a>
         <a href="cart.html" class="header-action inline-flex min-h-[46px] items-center gap-2 rounded-2xl border border-[#30363b] bg-[#1c2024] px-3.5 py-2 text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">🛒 <span class="header-accent font-bold text-[#c6f135]">0</span></a>
         
         <button id="theme-toggle" type="button" aria-label="Toggle theme" class="header-action inline-flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-2xl border border-[#30363b] bg-[#1c2024] text-base text-white hover:border-[#c6f135]">☼</button>

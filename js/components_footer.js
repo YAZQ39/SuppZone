@@ -1,6 +1,8 @@
 export function Footer() {
   return `
-    <footer class="border-t border-[#30363b] bg-[#15191d]">
+    <footer class="bg-[#15191d]">
+    
+      <div aria-hidden="true" class="footer-line mx-auto h-px w-full max-w-[1250px] bg-[#30363b]"></div>
 
       <div class="mx-auto grid w-full max-w-[1200px] grid-cols-1 gap-6 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] lg:gap-10 lg:px-0 lg:pt-15 lg:pb-10">
           

@@ -23,10 +23,12 @@ html[data-theme="light"] #site-header header > div {
 
 html[data-theme="light"] #site-header .header-brand {
   color: #fff;
+  text-shadow: 0 1px 2px rgb(20 27 33 / 50%);
 }
 
 html[data-theme="light"] #site-header .header-brand .header-accent {
   color: var(--header-lime);
+  text-shadow: 0 1px 2px rgb(20 27 33 / 50%);
 }
 
 html[data-theme="light"] #site-header nav a {
@@ -69,7 +71,7 @@ html[data-theme="light"] .home {
   background: #e2f1fc;
   border-color: #e0e6eb;
   color: #141b21;
-  box-shadow: 0 8px 24px -8px rgba(26, 54, 82, 0.20);
+  box-shadow: 0 8px 24px -8px rgba(26 54 82/ 50%);
 }
 
 html[data-theme="light"] .home p {
@@ -118,7 +120,7 @@ html[data-theme="light"] #categories h2 {
 
 html[data-theme="light"] #categories a.group {
   border-color: #e0e8ef;
-  box-shadow: 0 10px 24px -8px rgb(26 54 82 /50%);
+  box-shadow: 0 10px 24px -8px rgb(26 54 82 /70%);
 }
 
 html[data-theme="light"] #categories a.group:hover {
@@ -134,10 +136,10 @@ html[data-theme="light"] #products-card {
 }
 
 html[data-theme="light"] #products-card a.view-all {
-  background-color: rgba(225, 231, 220, 0.541);
-  border-color: #c6d0d9;
+  background-color: rgba(218, 223, 214, 0.541);
+  border: 1px solid #c6d0d9;
   color: #141b21;
-  box-shadow: 0 2px 4px rgb(26 54 82 / 20%);
+  box-shadow: 0 1px 2px rgb(20 27 33 / 45%);
 }
 
 html[data-theme="light"] #products-card a.view-all:hover {
@@ -148,7 +150,7 @@ html[data-theme="light"] #products-card a.view-all:hover {
 html[data-theme="light"] #products-card article {
   background-color: #e2f1fc;
   border-color: var(--seller-border);
-  box-shadow: 0 8px 20px -8px rgb(26 54 82 / 50%);
+  box-shadow: 0 8px 20px -8px rgb(26 54 82 / 70%);
 }
 
 html[data-theme="light"] #products-card article > div:first-child {
@@ -230,4 +232,131 @@ html[data-theme="light"] #site-footer :is(p, a) {
 html[data-theme="light"] #site-footer a:hover {
   color: #141b21;
   text-decoration: underline;
+}
+
+html[data-theme="light"] #site-footer .footer-line {
+  height: 2px;
+  background-color: #c6f135;
+}
+
+/* Login & Registration light theme styles */
+
+html[data-theme="light"] .auth-page main :is(h1, h2, form label) {
+  color: #141b21;
+}
+
+html[data-theme="light"] .auth-page main p:not(.uppercase) {
+  color: #5f6873;
+}
+
+html[data-theme="light"] .auth-card {
+  background-color: #f4f6f5;
+  border-color: #dce3ea;
+  box-shadow: 0 8px 24px -8px rgb(26 54 82 / 24%);
+}
+
+html[data-theme="light"] .auth-card form input {
+  background-color: #fff;
+  border-color: #c6d0d9;
+  color: #141b21;
+}
+
+html[data-theme="light"] .auth-card form input::placeholder {
+  color: #6b7683;
+}
+
+html[data-theme="light"] .auth-card form input:focus {
+  border-color: #57758e;
+}
+
+html[data-theme="light"] .auth-card #auth-login:not(:checked) ~ label[for="auth-login"],
+html[data-theme="light"] .auth-card #auth-register:not(:checked) ~ label[for="auth-register"] {
+  background-color: #e7edf3;
+  border-color: #c6d0d9;
+  color: #141b21;
+}
+
+html[data-theme="light"] .auth-card > p {
+  border-top-color: #dce3ea;
+}
+
+/* checkout pages style */
+
+html[data-theme="light"] body.checkout-page {
+  --checkout-text: #141b21;
+  --checkout-muted: #5f6873;
+  --checkout-border: #c6d0d9;
+  --checkout-accent: #c6f135;
+
+  background-color: #bfd6eb;
+  color: var(--checkout-text);
+}
+
+html[data-theme="light"] .checkout-page main :is(.text-white, .text-gray-200, .text-gray-300) {
+  color: var(--checkout-text);
+}
+
+html[data-theme="light"] .checkout-page main :is(.text-gray-400, .text-gray-500) {
+  color: var(--checkout-muted);
+}
+
+html[data-theme="light"] .checkout-page .checkout-card {
+  background-color: #f4f6f5;
+  border: 1px solid var(--checkout-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px -8px rgb(26 54 82 / 24%);
+}
+
+html[data-theme="light"] .checkout-page #apply-discount {
+  background-color: #c6f135;
+  border: 1px solid #c6d0d9;
+  color: #141b21;
+  box-shadow: 0 1px 2px rgb(20 27 33 / 30%);
+}
+
+html[data-theme="light"] #checkout-form #apply-discount:hover {
+  background-color: #fff;
+  border-color: #c5f52b;
+  color: #141b21;
+}
+
+html[data-theme="light"] .checkout-page .checkout-card :is(.border-t, .border-b, .border-y, .rounded-full.border) {
+  border-color: var(--checkout-border);
+}
+
+html[data-theme="light"] .checkout-page main :is(input:not([type="radio"], [type="checkbox"]), select),
+html[data-theme="light"] .checkout-page :is(.checkout-fields, label:has(input[type="radio"])),
+html[data-theme="light"] .checkout-page input[type="radio"] + label {
+  background-color: #fff;
+  border-color: var(--checkout-border);
+  color: var(--checkout-text);
+}
+
+html[data-theme="light"] .checkout-page main input::placeholder {
+  color: var(--checkout-muted);
+}
+
+html[data-theme="light"] .checkout-page main :is(input, select):focus {
+  border-color: #57758e;
+}
+
+html[data-theme="light"] .checkout-page label:has(input[type="radio"]:checked),
+html[data-theme="light"] .checkout-page input[type="radio"]:checked + label {
+  background-color: #f3f8e8;
+  border-color: #849c2b;
+}
+
+html[data-theme="light"] .checkout-page main [class~="text-[#c5f52b]"] {
+  color: var(--checkout-accent);
+}
+
+html[data-theme="light"] .checkout-page #apply-discount:hover {
+  background-color: #c6f135;
+  color: var(--checkout-text);
+}
+
+html[data-theme="light"] .checkout-page #checkout-form .checkout-step {
+  border: 1px solid #91b51b;
+  background-color: #dce9b7;
+  color: #95b724;
 }
