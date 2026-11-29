@@ -69,3 +69,6 @@ themeButton.addEventListener("click", function () {
   applyTheme(nextTheme);
   localStorage.setItem(themeKey, nextTheme);
 });
+
+// checkout page calculation 
+

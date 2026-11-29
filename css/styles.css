@@ -360,3 +360,52 @@ html[data-theme="light"] .checkout-page #checkout-form .checkout-step {
   background-color: #dce9b7;
   color: #95b724;
 }
+
+/*product pages style */
+
+/* خلفية الصفحة ولون العناوين والسعر */
+html[data-theme="light"] body.product-details-page {
+  background-color: #bfd6eb;
+  color: #141b21;
+}
+
+/* مسار الصفحة والوصف والنصوص الثانوية */
+html[data-theme="light"] #product-page :is(nav, [class~="text-[#a0a5ac]"]) {
+  color: #5f6873;
+}
+
+html[data-theme="light"] #product-page #product-breadcrumb-name {
+  color: #141b21;
+}
+
+/* إطار صورة المنتج */
+html[data-theme="light"] #product-page .product-media {
+  background-color: #f4f6f5;
+  border-color: #dce3ea;
+  box-shadow: 0 8px 24px -8px rgb(26 54 82 / 24%);
+}
+
+/* حقل الكمية وزر القلب */
+html[data-theme="light"] #product-page :is(#product-quantity, #add-to-wishlist) {
+  background-color: #fff;
+  border-color: #c6d0d9;
+  color: #141b21;
+}
+
+html[data-theme="light"] #product-page #product-quantity:focus {
+  border-color: #57758e;
+}
+
+html[data-theme="light"] #product-page #add-to-wishlist:hover {
+  border-color: #c6f135;
+  color: #c6f135;
+}
+
+html[data-theme="light"] #product-page #add-to-wishlist:hover span {
+  color: #c6f135;
+}
+
+/* الخطوط الفاصلة */
+html[data-theme="light"] #product-page .border-t {
+  border-top-color: #91a8ba;
+}
