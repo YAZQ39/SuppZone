@@ -37,6 +37,8 @@ export function Footer() {
           <h4 class="font-semibold text-white">SuppZone</h4>
           <a href="about.html" class="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">About &amp; FAQ</a>
           <a href="contact.html" class="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Contact</a>
+          <a href="privacypolicy.html" class="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Privacy policy</a>
+          <a href="terms.html" class="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Terms</a>
           <p class="mt-0">&copy; 2026 SuppZone.</p>
         </div>  
 
