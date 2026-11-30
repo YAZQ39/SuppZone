@@ -5,22 +5,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home | SuppZone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link href="css/styles.css" rel="stylesheet"/>
     <script src="js/app.js" type="module"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet"/>
     <style></style>
 </head>
 
-<body class="min-h-screen bg-[#101214] text-white antialiased">
+<body class="home-page min-h-screen bg-[#101214] text-white antialiased">
 
   <div id="site-header"></div>
 
-  <main class="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5">
+  <main class="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
   
-    <section class="grid items-center gap-8 rounded-3xl border border-[#30363b] bg-gradient-to-br from-[#1c2024] to-[#15191d] p-6 shadow-xl md:grid-cols-[0.9fr_1.1fr] md:gap-10 md:p-10">
+    <section class="home grid items-center gap-8 rounded-3xl border border-[#30363b] bg-gradient-to-br from-[#1c2024] to-[#15191d] p-6 shadow-xl md:grid-cols-[0.9fr_1.1fr] md:gap-10 md:p-10">
 
       <div class="space-y-5 md:space-y-7">
-        <div class="text-xs font-extrabold tracking-[0.2em] text-[#c6f135]">WELCOME TO SUPPZONE</div>
+        <div class="welcome text-[12px] font-extrabold tracking-[0.2em] text-[#c6f135]">WELCOME TO SUPPZONE</div>
         <h1 class="text-4xl font-bold leading-[1.05] tracking-tight md:text-[72px]">Everything  <span class="text-[#c6f135]">for your active life</span></h1>
         <p class="max-w-xl text-base leading-7 text-[#a0a5ac] md:text-lg">
           Browse a better-organized catalog with separate collections for vitamins,
@@ -33,7 +34,7 @@
         </div>
       </div>
 
-      <div class="relative h-[280px] min-h-[280px] overflow-hidden rounded-2xl bg-[#101214] md:h-[400px] md:min-h-[400px]">
+      <div class="home-image relative h-[280px] min-h-[280px] overflow-hidden rounded-2xl bg-[#101214] md:h-[400px] md:min-h-[400px]">
         <img alt="Modern fitness training space" src="img\gym-equipment.jpg" class="h-full min-h-[280px] w-full object-cover md:min-h-[400px]" />
         <span class="absolute bottom-5 left-5 text-xs font-extrabold tracking-[0.18em] text-white">MOVE WITH PURPOSE</span>
       </div>
@@ -42,7 +43,7 @@
     <section id="categories" class="space-y-5">
       <div class="flex items-end justify-between gap-4">
         <div>
-          <div class="mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">BROWSE COLLECTIONS</div>
+          <div class="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">BROWSE COLLECTIONS</div>
           <h2 class="text-2xl font-semibold md:text-3xl">Explore by category</h2>
         </div>
       </div>
@@ -105,73 +106,122 @@
         </a>
 
       </div>
-      
     </section>
 
-    <section class="space-y-5">
+    <!-- Best Sellers -->
+
+    <section id="products-card" class="space-y-5">
+
       <div class="flex items-end justify-between gap-4">
         <div>
-          <div class="mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">POPULAR PICKS</div>
-          <h2 class="text-2xl font-semibold md:text-3xl">Best sellers</h2>
+          <div class="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">POPULAR PICKS</div>
+          <h2 class="clarificationtext-2xl font-semibold md:text-3xl">Best sellers</h2>
         </div>
-        <a href="shop.html" class="rounded-xl border border-[#30363b] px-4 py-2 text-sm font-semibold text-white no-underline transition hover:border-[#c6f135]">View all</a>
+        <a href="shop.html" class="view-all rounded-xl border border-[#30363b] px-4 py-2 text-sm font-semibold text-white no-underline transition hover:border-[#c6f135]">View all</a>
       </div>
 
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
-        <article  class="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
+        <article data-product-id="s1p001" class="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
+          
           <div class="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
-            <span class="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
-            <img alt="Whey Protein 2kg" src="img\eOYwo0EkRt8Sf2lTZOIHVBaz6pwUgp9sXR6pvrFa-cutout.png" class="h-full w-full object-contain"/>
-            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135]">♡</button>
+            <span data-product-sale class="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
+        
+            <a data-product-link href="product.html?id=s1p001" aria-label="View Whey Protein 2kg">
+              <img data-product-image alt="Whey Protein 2kg" class="h-full w-full object-contain">
+            </a>
+        
+            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-base font-semibold text-white transition hover:border-[#c6f135] hover:text-[#c6f135]">♡</button>
+          </div>
+        
+          <div class="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
+
+            <div data-product-brand class="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]"></div>
+        
+              <h3 class="text-base font-bold">
+                <a data-product-link data-product-name href="product.html?id=s1p001" class="text-white hover:text-[#c6f135]"></a>
+              </h3>
+        
+            <div data-product-rating-row class="flex items-center gap-2 text-sm">
+              <span data-product-stars class="text-amber-400">&starf;&starf;&starf;&starf;&starf;</span>
+              <span data-product-rating></span>
+              <small data-product-review-count class="text-xs text-[#74808c]"></small>
+            </div>
+        
+            <div data-product-category class="text-xs text-[#74808c]"></div>
+        
+            <div class="flex items-center gap-2 text-lg font-bold">
+              <strong data-product-price></strong>
+              <span data-product-old-price class="ml-1 text-sm font-normal text-[#74808c] line-through"></span>
+            </div>
+        
+            <div class="flex gap-2">
+              <button type="button" class="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
+              <button type="button" aria-label="Compare product" class="rounded-xl border border-[#30363b] px-4 py-3 text-white transition hover:border-[#c6f135]">&rlarr;</button>
+            </div>
+
+          </div>
+
+        </article>
+
+        <article data-product-id="s1p002" class="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
+
+          <div class="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
+            <span data-product-sale hidden class="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
+
+            <a data-product-link href="product.html?id=s1p002" aria-label="View Creatine Monohydrate">
+              <img data-product-image alt="Creatine Monohydrate" class="h-full w-full object-contain">
+            </a>
+
+            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-base font-semibold text-white transition hover:border-[#c6f135] hover:text-[#c6f135]">♡</button>
           </div>
 
           <div class="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]">Optimum Nutrition</div>
-            <h3 class="text-base font-bold">Whey Protein 2kg</h3>
-            <div class="flex items-center gap-2 text-sm"><span class="text-amber-400">&starf;&starf;&starf;&starf;&starf;</span> 4.8 <small class="text-xs text-[#74808c]">(126)</small></div>
-            <div class="text-xs text-[#74808c]">Supplements</div>
-            <div class="flex items-center gap-2 text-sm"><strong>₪249</strong><span class="ml-1 text-sm font-normal text-[#74808c] line-through">₪289</span></div>
+
+            <div data-product-brand class="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]">Optimum Nutrition</div>
+
+              <h3 class="text-base font-bold">
+                <a data-product-link data-product-name href="product.html?id=s1p002" class="text-white hover:text-[#c6f135]">Creatine Monohydrate</a>
+              </h3>
+
+            <div data-product-rating-row class="flex items-center gap-2 text-sm">
+              <span data-product-stars class="text-amber-400">&starf;&starf;&starf;&starf;&starf;</span>
+              <span data-product-rating></span>
+              <small data-product-review-count class="text-xs text-[#74808c]"></small>
+            </div>
+
+            <div data-product-category class="text-xs text-[#74808c]"></div>
+
+            <div class="flex items-center gap-2 text-lg font-bold">
+              <strong data-product-price></strong>
+              <span data-product-old-price class="ml-1 text-sm font-normal text-[#74808c] line-through"></span>
+            </div>
 
             <div class="flex gap-2">
-              <button type="button" type="button" class="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
-              <button type="button" class="rounded-xl border border-[#30363b] px-4 py-3 text-white transition hover:border-[#c6f135]">&rlarr;</button>
+              <button type="button" class="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
+              <button type="button" aria-label="Compare product" class="rounded-xl border border-[#30363b] px-4 py-3 text-white transition hover:border-[#c6f135]">&rlarr;</button>
             </div>
+
           </div>
+
         </article>
 
         <article class="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
           <div class="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
-            <img alt="Creatine Monohydrate" src="img\on creatine.png" class="h-full w-full object-contain"/>
-            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135]">♡</button>
-          </div>
-
-          <div class="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]">Optimum Nutrition</div>
-            <h3 class="text-base font-bold">Creatine Monohydrate</h3>
-            <div class="flex items-center gap-2 text-sm"><span class="text-amber-400">&starf;&starf;&starf;&starf;&starf;</span> 4.7 <small class="text-xs text-[#74808c]">(84)</small></div>
-            <div class="text-xs text-[#74808c]">Supplements</div>
-            <div class="flex items-center gap-2 text-sm"><strong>₪119</strong></div>
-
-            <div class="flex gap-2">
-              <button type="button" type="button" class="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
-              <button type="button" class="rounded-xl border border-[#30363b] px-4 py-3 text-white transition hover:border-[#c6f135]">&rlarr;</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-          <div class="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
-            <img alt="Adjustable Dumbbell" src="img\DUM082-XFormAdjustableDumbbell_5lb-52.5lb__Square_05 (1).png" class="h-full w-full object-contain" />
-            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135]">♡</button>
+            <a href="product.html?id=s3p001" aria-label="View Adjustable Dumbbell">
+              <img alt="Adjustable Dumbbell" src="img\DUM082-XFormAdjustableDumbbell_5lb-52.5lb__Square_05 (1).png" class="h-full w-full object-contain" />
+            </a>
+            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135] cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">♡</button>
           </div>
 
           <div class="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
             <div class="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]">Fitness Gear</div>
-            <h3 class="text-base font-bold">Adjustable Dumbbell</h3>
+            <h3 class="text-base font-bold">
+              <a href="product.html?id=s3p001" class="text-white hover:text-[#c6f135]">Adjustable Dumbbell</a>
+            </h3>
             <div class="flex items-center gap-2 text-sm"><span class="text-amber-400">&starf;&starf;&starf;&starf;&starf;</span> 4.7 <small class="text-xs text-[#74808c]">(19)</small></div>
             <div class="text-xs text-[#74808c]">Equipment</div>
-            <div class="flex items-center gap-3 text-lg font-bold"><strong class="font-bold text-white">₪299</strong></div>
+            <div class="flex items-center gap-3 text-lg font-bold"><strong class="font-bold text-white">₪299.99</strong></div>
 
             <div class="flex gap-2">
               <button type="button" class="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
@@ -182,16 +232,20 @@
 
         <article class="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
           <div class="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
-            <img alt="Premium Shaker" src="img\C101268_Image_01_aligned.png" class="h-full w-full object-contain" />
-            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135]">♡</button>
+            <a href="product.html?id=s1p004" class="block h-full w-full">
+              <img alt="Premium Shaker" src="img\C101268_Image_01_aligned.png" class="h-full w-full object-contain" />
+            </a>
+            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135] cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">♡</button>
           </div>
 
           <div class="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]">SuppZone</div>
-            <h3 class="text-base font-bold">Premium Shaker</h3>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]">Optimum Nutrition</div>
+            <h3 class="text-base font-bold">
+              <a href="product.html?id=s4p001" class="text-white hover:text-[#c6f135]">Premium Shaker</a>
+            </h3>
             <div class="flex items-center gap-2 text-sm"><span class="text-amber-400">&starf;&starf;&starf;&starf;&starf;</span> 4.8 <small class="text-xs text-[#74808c]">(101)</small></div>
             <div class="text-xs text-[#74808c]">Accessories</div>
-            <div class="flex items-center gap-3 text-lg font-bold"><strong class="font-bold text-white">₪35</strong></div>
+            <div class="flex items-center gap-3 text-lg font-bold"><strong class="font-bold text-white">₪34.99</strong></div>
 
             <div class="flex gap-2">
               <button type="button" class="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
@@ -199,36 +253,40 @@
             </div>
 
           </div>
-
         </article>
 
       </div>
-
     </section>
 
-    <section class="space-y-5">
+       <!-- Hand Picked -->
+
+    <section id="products-card" class="space-y-5">
       <div class="flex items-end justify-between gap-4">
         <div>
-          <div class="mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">HAND-PICKED</div>
+          <div class="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">HAND-PICKED</div>
           <h2 class="text-2xl font-semibold md:text-3xl">Featured products</h2>
         </div>
       </div>
 
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
-        <article  class="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
+        <article class="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
           <div class="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
             <span class="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
-            <img alt="Whey Protein 2kg" src="img\eOYwo0EkRt8Sf2lTZOIHVBaz6pwUgp9sXR6pvrFa-cutout.png" class="h-full w-full object-contain"/>
-            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135]">♡</button>
+            <a href="product.html?id=s1p001" class="block h-full w-full">
+              <img alt="Whey Protein 2kg" src="img\eOYwo0EkRt8Sf2lTZOIHVBaz6pwUgp9sXR6pvrFa-cutout.png" class="h-full w-full object-contain"/>
+            </a>
+            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135] cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">♡</button>
           </div>
 
           <div class="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
             <div class="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]">Optimum Nutrition</div>
-            <h3 class="text-base font-bold">Whey Protein 2kg</h3>
+            <h3 class="text-base font-bold">
+              <a href="product.html?id=s1p001" class="text-white hover:text-[#c6f135]">Whey Protein 2kg</a>
+            </h3>
             <div class="flex items-center gap-2 text-sm"><span class="text-amber-400">&starf;&starf;&starf;&starf;&starf;</span> 4.8 <small class="text-xs text-[#74808c]">(126)</small></div>
             <div class="text-xs text-[#74808c]">Supplements</div>
-            <div class="flex items-center gap-2 text-sm"><strong>₪249</strong><span class="ml-1 text-sm font-normal text-[#74808c] line-through">₪289</span></div>
+            <div class="flex items-center gap-2 text-lg font-bold"><strong>₪249.99</strong><span class="ml-1 text-sm font-normal text-[#74808c] line-through">₪289.99</span></div>
 
             <div class="flex gap-2">
               <button type="button" type="button" class="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
@@ -239,16 +297,20 @@
 
          <article class="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
           <div class="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
-            <img alt="Creatine Monohydrate" src="img\on creatine.png" class="h-full w-full object-contain"/>
-            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135]">♡</button>
+            <a href="product.html?id=s1p002" class="block h-full w-full">
+              <img alt="Creatine Monohydrate" src="img\on creatine.png" class="h-full w-full object-contain"/>
+            </a>
+            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135] cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">♡</button>
           </div>
 
           <div class="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
             <div class="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]">Optimum Nutrition</div>
-            <h3 class="text-base font-bold">Creatine Monohydrate</h3>
+            <h3 class="text-base font-bold">
+              <a href="product.html?id=s1p002" class="text-white hover:text-[#c6f135]">Creatine Monohydrate</a>
+            </h3>
             <div class="flex items-center gap-2 text-sm"><span class="text-amber-400">&starf;&starf;&starf;&starf;&starf;</span> 4.7 <small class="text-xs text-[#74808c]">(84)</small></div>
             <div class="text-xs text-[#74808c]">Supplements</div>
-            <div class="flex items-center gap-2 text-sm"><strong>₪119</strong></div>
+            <div class="flex items-center gap-2 text-lg font-bold"><strong>₪119.99</strong></div>
 
             <div class="flex gap-2">
               <button type="button" type="button" class="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
@@ -259,16 +321,20 @@
 
         <article class="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
           <div class="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
-            <img alt="Hydration Electrolytes" src="img\Hydration-Electrolytes-removebg-preview.png" class="h-full w-full object-contain"/>
-            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135]">♡</button>
+            <a href="product.html?id=s1p003" class="block h-full w-full">
+              <img alt="Hydration Electrolytes" src="img\Hydration-Electrolytes-removebg-preview.png" class="h-full w-full object-contain"/>
+            </a>
+            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135] cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">♡</button>
           </div>
 
           <div class="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
             <div class="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]">Nuun</div>
-            <h3 class="text-base font-bold">Hydration Electrolytes</h3>
+            <h3 class="text-base font-bold">
+              <a href="product.html?id=s1p003" class="text-white hover:text-[#c6f135]">Hydration Electrolytes</a>
+            </h3>
             <div class="flex items-center gap-2 text-sm"><span class="text-amber-400">&starf;&starf;&starf;&starf;&star;</span> 4.4 <small class="text-xs text-[#74808c]">(31)</small></div>
             <div class="text-xs text-[#74808c]">Supplements</div>
-            <div class="flex items-center gap-3 text-lg font-bold"><strong class="font-bold text-white">₪69</strong></div>
+            <div class="flex items-center gap-3 text-lg font-bold"><strong class="font-bold text-white">₪69.99</strong></div>
 
             <div class="flex gap-2">
               <button type="button" class="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
@@ -279,16 +345,20 @@
 
         <article class="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
           <div class="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
-            <img alt="Training T-Shirt" src="img\Training T-Shirt.jpg" class="h-full w-full object-contain"/>
-            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135]">♡</button>
+            <a href="product.html?id=s2p001" class="block h-full w-full">
+              <img alt="Training T-Shirt" src="img\Training T-Shirt.jpg" class="h-full w-full object-contain"/>
+            </a>
+            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135] cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">♡</button>
           </div>
 
           <div class="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
             <div class="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]">Under Armour</div>
-            <h3 class="text-base font-bold">Training T-Shirt</h3>
+            <h3 class="text-base font-bold">
+              <a href="product.html?id=s2p001" class="text-white hover:text-[#c6f135]">Training T-Shirt</a>
+            </h3>
             <div class="flex items-center gap-2 text-sm"><span class="text-amber-400">&starf;&starf;&starf;&starf;&starf;</span> 4.6 <small class="text-xs text-[#74808c]">(42)</small></div>
             <div class="text-xs text-[#74808c]">Sportswear</div>
-            <div class="flex items-center gap-3 text-lg font-bold"><strong class="font-bold text-white">₪89</strong></div>
+            <div class="flex items-center gap-3 text-lg font-bold"><strong class="font-bold text-white">₪89.99</strong></div>
 
             <div class="flex gap-2">
               <button type="button" class="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
@@ -300,9 +370,9 @@
       </div>
     </section>
 
-   <section class="rounded-2xl border border-[#30363b] bg-[#1c2024] p-6 md:p-8">
+   <section id="home-newsletter" class="rounded-2xl border border-[#30363b] bg-[#1c2024] p-6 md:p-8">
       <h2 class="text-xl font-semibold">Join the SuppZone newsletter</h2>
-      <p class="mt-2 text-sm text-[#a0a5ac]">Get occasional store updates in this demo experience.</p>
+      <p class="mt-2 text-sm text-[#a0a5ac]">Get occasional store updates in this experience.</p>
 
       <form class="mt-6 grid gap-3 sm:grid-cols-2">
         <input placeholder="Your email address" type="email" class="min-w-0 rounded-xl border border-[#30363b] bg-[#15191d] px-4 py-3 text-white outline-none placeholder:text-[#a0a5ac] focus:border-[#c6f135]" />
