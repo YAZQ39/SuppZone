@@ -7,6 +7,7 @@
     <title>Product Details | SuppZone</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="css/styles.css" rel="stylesheet"/>
+    <script src="js/catalog.js" type="module"></script>
     <script src="js/app.js" type="module"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet"/>
     <style></style>
@@ -50,7 +51,7 @@
                 </button>
 
                 <div id="product-image" class="grid w-full place-items-center">
-                    <span class="text-sm text-[#a0a5ac]">Product image</span>
+                    <img id="product-photo" alt="" hidden class="h-[300px] w-full object-contain sm:h-[380px]">
                 </div>
 
             </div>
@@ -63,7 +64,7 @@
                 </h1>
 
                 <p id="product-rating-row" hidden class="mt-3 text-sm">
-                    <span aria-hidden="true" class="mr-1 text-[#c6f135]">★</span>
+                    <span aria-hidden="true" class="text-amber-400">&starf;</span>
                     <span id="product-rating" class="font-bold"></span>
                     <span id="product-review-count" class="ml-2 text-[#a0a5ac]"></span>
                 </p>
@@ -104,6 +105,12 @@
             </div>
 
             <div id="product-specifications-section">
+                <template id="specification-row">
+                    <div class="flex justify-between gap-4 py-3">
+                        <dt data-label class="text-[#a0a5ac]"></dt>
+                        <dd data-value class="font-semibold"></dd>
+                    </div>
+                </template>
                 <h2 class="text-xl font-bold">Specifications</h2>
                 <dl id="product-specifications" class="mt-3 divide-y divide-[#30363b] text-sm"></dl>
             </div>
