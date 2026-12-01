@@ -1,3 +1,5 @@
+// Header & Footer functions
+
 import { Header } from "./components_header.js";
 document.querySelector("#site-header").innerHTML = Header();
 
