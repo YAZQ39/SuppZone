@@ -18,84 +18,117 @@
     <!-- Main content -->
     <main class="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5">
 
-        <!-- Products info bar -->
-        <section class="flex items-center justify-between text-sm text-gray-500">
-            <p>Showing a curated demo catalog</p>
-            <p>4 products</p>
-        </section>
+        <section id="products-card" class="space-y-5">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <div class="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">HAND-PICKED</div>
+          <h2 class="text-2xl font-semibold md:text-3xl">Featured products</h2>
+        </div>
+      </div>
 
-        <!-- Products grid -->
-        <section class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
-            <!-- Product card 1 -->
-            <article class="relative overflow-hidden rounded-2xl border border-[#2a2e36] bg-[#16191f]">
+        <article class="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
+          <div class="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
+            <span class="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
+            <a href="product.html?id=s1p001" class="block h-full w-full">
+              <img alt="Whey Protein 2kg" src="img\eOYwo0EkRt8Sf2lTZOIHVBaz6pwUgp9sXR6pvrFa-cutout.png" class="h-full w-full object-contain"/>
+            </a>
+            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135] cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">♡</button>
+          </div>
 
-                <button type="button" class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#2a2e36]">
-                    ♡
-                </button>
+          <div class="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]">Optimum Nutrition</div>
+            <h3 class="text-base font-bold">
+              <a href="product.html?id=s1p001" class="text-white hover:text-[#c6f135]">Whey Protein 2kg</a>
+            </h3>
+            <div class="flex items-center gap-2 text-sm"><span class="text-amber-400">&starf;&starf;&starf;&starf;&starf;</span> 4.8 <small class="text-xs text-[#74808c]">(126)</small></div>
+            <div class="text-xs text-[#74808c]">Supplements</div>
+            <div class="flex items-center gap-2 text-lg font-bold"><strong>₪249.99</strong><span class="ml-1 text-sm font-normal text-[#74808c] line-through">₪289.99</span></div>
 
-                <div class="flex h-64 items-center justify-center border-b border-[#2a2e36]">
-                    <img src="images/multivitamin.png" alt="Daily Multivitamin"
-                         class="max-h-full max-w-full object-contain">
-                </div>
+            <div class="flex gap-2">
+              <button type="button" type="button" class="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
+              <button type="button" class="rounded-xl border border-[#30363b] px-4 py-3 text-white transition hover:border-[#c6f135]">&rlarr;</button>
+            </div>
+          </div>
+        </article>
 
-                <div class="p-4">
-                    <span class="text-xs uppercase text-gray-500">Nutricore</span>
-                    <h3 class="mb-4 mt-1 text-lg font-bold">Daily Multivitamin</h3>
+         <article class="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
+          <div class="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
+            <a href="product.html?id=s1p002" class="block h-full w-full">
+              <img alt="Creatine Monohydrate" src="img\on creatine.png" class="h-full w-full object-contain"/>
+            </a>
+            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135] cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">♡</button>
+          </div>
 
-                    <div class="flex items-center gap-1 text-sm">
-                        <span class="text-yellow-400">★★★★★</span>
-                        <strong>4.6</strong>
-                        <span class="text-xs text-gray-500">(34)</span>
-                    </div>
+          <div class="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]">Optimum Nutrition</div>
+            <h3 class="text-base font-bold">
+              <a href="product.html?id=s1p002" class="text-white hover:text-[#c6f135]">Creatine Monohydrate</a>
+            </h3>
+            <div class="flex items-center gap-2 text-sm"><span class="text-amber-400">&starf;&starf;&starf;&starf;&starf;</span> 4.7 <small class="text-xs text-[#74808c]">(84)</small></div>
+            <div class="text-xs text-[#74808c]">Supplements</div>
+            <div class="flex items-center gap-2 text-lg font-bold"><strong>₪119.99</strong></div>
 
-                    <span class="my-2 block text-sm text-gray-500">Vitamins</span>
-                    <p class="mb-3 text-2xl font-bold">₪79</p>
+            <div class="flex gap-2">
+              <button type="button" type="button" class="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
+              <button type="button" class="rounded-xl border border-[#30363b] px-4 py-3 text-white transition hover:border-[#c6f135]">&rlarr;</button>
+            </div>
+          </div>
+        </article>
 
-                    <div class="flex gap-2">
-                        <button type="button" class="flex-1 rounded-lg bg-lime-400 py-2.5 font-bold text-black">Add to Cart</button>
-                        <button type="button" class="flex-1 rounded-lg border border-[#2a2e36]">⇄</button>
-                    </div>
-                </div>
-            </article>
+        <article class="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
+          <div class="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
+            <a href="product.html?id=s1p003" class="block h-full w-full">
+              <img alt="Hydration Electrolytes" src="img\Hydration-Electrolytes-removebg-preview.png" class="h-full w-full object-contain"/>
+            </a>
+            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135] cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">♡</button>
+          </div>
 
-            <!-- Product card 2: Vitamin C | Wellspring | 4.5 | (21) | ₪45 -->
-            <article class="relative overflow-hidden rounded-2xl border border-[#2a2e36] bg-[#16191f]">
+          <div class="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]">Nuun</div>
+            <h3 class="text-base font-bold">
+              <a href="product.html?id=s1p003" class="text-white hover:text-[#c6f135]">Hydration Electrolytes</a>
+            </h3>
+            <div class="flex items-center gap-2 text-sm"><span class="text-amber-400">&starf;&starf;&starf;&starf;&star;</span> 4.4 <small class="text-xs text-[#74808c]">(31)</small></div>
+            <div class="text-xs text-[#74808c]">Supplements</div>
+            <div class="flex items-center gap-3 text-lg font-bold"><strong class="font-bold text-white">₪69.99</strong></div>
 
-                <button type="button" class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#2a2e36]">
-                    ♡
-                </button>
+            <div class="flex gap-2">
+              <button type="button" class="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
+              <button type="button" class="rounded-xl border border-[#30363b] px-4 py-3 text-white transition hover:border-[#c6f135]">&rlarr;</button>
+            </div>
+          </div>
+        </article>
 
-                <div class="flex h-64 items-center justify-center border-b border-[#2a2e36]">
-                    <img src="images/vitamin-c.png" alt="Vitamin C"
-                         class="max-h-full max-w-full object-contain">
-                </div>
+        <article class="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
+          <div class="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
+            <a href="product.html?id=s2p001" class="block h-full w-full">
+              <img alt="Training T-Shirt" src="img\Training T-Shirt.jpg" class="h-full w-full object-contain"/>
+            </a>
+            <button aria-label="Add to wishlist" type="button" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135] cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">♡</button>
+          </div>
 
-                <div class="p-4">
-                    <span class="text-xs uppercase text-gray-500">Wellspring</span>
-                    <h3 class="mb-4 mt-1 text-lg font-bold">Vitamin C</h3>
+          <div class="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]">Under Armour</div>
+            <h3 class="text-base font-bold">
+              <a href="product.html?id=s2p001" class="text-white hover:text-[#c6f135]">Training T-Shirt</a>
+            </h3>
+            <div class="flex items-center gap-2 text-sm"><span class="text-amber-400">&starf;&starf;&starf;&starf;&starf;</span> 4.6 <small class="text-xs text-[#74808c]">(42)</small></div>
+            <div class="text-xs text-[#74808c]">Sportswear</div>
+            <div class="flex items-center gap-3 text-lg font-bold"><strong class="font-bold text-white">₪89.99</strong></div>
 
-                    <div class="flex items-center gap-1 text-sm">
-                        <span class="text-yellow-400">★★★★☆</span>
-                        <strong>4.5</strong>
-                        <span class="text-xs text-gray-500">(21)</span>
-                    </div>
+            <div class="flex gap-2">
+              <button type="button" class="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
+              <button type="button" class="rounded-xl border border-[#30363b] px-4 py-3 text-white transition hover:border-[#c6f135]">&rlarr;</button>
+            </div>
+          </div>
+        </article>
 
-                    <span class="my-2 block text-sm text-gray-500">Vitamins</span>
-                    <p class="mb-3 text-2xl font-bold">₪45</p>
+      </div>
+    </section>
 
-                    <div class="flex gap-2">
-                        <button type="button" class="flex-1 rounded-lg bg-lime-400 py-2.5 font-bold text-black">Add to Cart</button>
-                        <button type="button" class="flex-1 rounded-lg border border-[#2a2e36]">⇄</button>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Product card 3: Vitamin D | Vitabalance | 4.4 | (18) | ₪52 -->
-            <!-- Product card 4: Vitamin B Complex | Dailywell | 4.3 | (15) | ₪63 -->
-
-        </section>
-
+       
     </main>
 
     <!-- Footer -->
