@@ -21,10 +21,30 @@
     <p>Review your items before checkout</p>
     </div>
 
-      <section>
+    <section>
         <h2>Cart Items</h2>
-    <div id="cart-items">
-    </div>  
+        <div id="cart-items"></div>
+        <template id="cart-item-template">
+            <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+                <p data-cart-item-details></p>
+        
+                <div class="flex items-center gap-3">
+                    <div role="group" aria-label="Quantity" class="flex items-center gap-2">
+                        <span class="text-sm text-gray-400">Quantity</span>
+        
+                        <button type="button" data-cart-quantity-step="-1" aria-label="Decrease quantity"
+                            class="h-8 w-8 rounded-lg border border-[#30363b] disabled:opacity-40">−</button>
+        
+                        <span data-cart-quantity class="min-w-6 text-center font-bold"></span>
+        
+                        <button type="button" data-cart-quantity-step="1" aria-label="Increase quantity" class="h-8 w-8 rounded-lg border border-[#30363b]">+</button>
+                    </div>
+        
+                    <button type="button" data-cart-remove class="text-sm text-red-400">Remove</button>
+                </div>
+            </div>
+
+        </template>
     </section>
 
     <section>

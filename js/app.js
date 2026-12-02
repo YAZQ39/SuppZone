@@ -153,17 +153,54 @@ function renderCart() {
     const list = document.getElementById("cart-items");
     if (!list) return;
 
+    const template = document.getElementById("cart-item-template");
     list.replaceChildren();
     let subtotal = 0;
 
     for (const item of cart) {
-        const product = cartProducts.get(item.id);
-        const lineTotal = product.price * item.quantity;
-        subtotal += lineTotal;
+      const product = cartProducts.get(item.id);
+      const lineTotal = product.price * item.quantity;
+      subtotal += lineTotal;
+      const row = template.content.cloneNode(true);
 
-        const row = document.createElement("p");
-        row.textContent = `${product.name} × ${item.quantity} — ₪${lineTotal.toFixed(2)}`;
-        list.append(row);
+      const details = row.querySelector("[data-cart-item-details]");
+      details.textContent = `${product.name} × ${item.quantity} — ₪${lineTotal.toFixed(2)}`;
+
+      details.textContent = `${product.name} — ₪${lineTotal.toFixed(2)}`;
+
+      row.querySelector("[data-cart-quantity]").textContent = item.quantity;
+
+      for (const button of row.querySelectorAll("[data-cart-quantity-step]")) {
+        const step = Number(button.dataset.cartQuantityStep);
+        button.disabled = step === -1 && item.quantity === 1;
+
+        button.addEventListener("click", () => {
+          const updatedCart = readCart();
+          const cartItem = updatedCart.find((entry) => entry.id === item.id);
+          if (!cartItem) return;
+
+          const nextQuantity = cartItem.quantity + step;
+          if (!Number.isSafeInteger(nextQuantity) || nextQuantity < 1) return;
+
+          cartItem.quantity = nextQuantity;
+          saveCart(updatedCart);
+          renderCart();
+        });
+      }
+
+      const removeButton = row.querySelector("[data-cart-remove]");
+      removeButton.setAttribute(
+        "aria-label",
+        `Remove ${product.name} from cart`,
+      );
+
+      removeButton.addEventListener("click", () => {
+        const updatedCart = readCart().filter((entry) => entry.id !== item.id);
+        saveCart(updatedCart);
+        renderCart();
+      });
+
+      list.append(row);
     }
 
     document.getElementById("empty-cart").hidden = cart.length > 0;
