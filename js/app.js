@@ -163,10 +163,28 @@ function renderCart() {
       subtotal += lineTotal;
       const row = template.content.cloneNode(true);
 
-      const details = row.querySelector("[data-cart-item-details]");
-      details.textContent = `${product.name} × ${item.quantity} — ₪${lineTotal.toFixed(2)}`;
+      const image = row.querySelector("[data-cart-image]");
+      if (product.image) {
+        image.src = product.image;
+        image.hidden = false;
+      }
 
-      details.textContent = `${product.name} — ₪${lineTotal.toFixed(2)}`;
+      const name = row.querySelector("[data-cart-name]");
+      name.textContent = product.name;
+      name.href = `product.html?id=${encodeURIComponent(item.id)}`;
+
+      row.querySelector("[data-cart-meta]").textContent = [
+        product.brand,
+        product.category,
+      ]
+        .filter(Boolean)
+        .join(" · ");
+
+      row.querySelector("[data-cart-unit-price]").textContent =
+        `₪${product.price.toFixed(2)}`;
+
+      row.querySelector("[data-cart-line-total]").textContent =
+        `₪${lineTotal.toFixed(2)}`;
 
       row.querySelector("[data-cart-quantity]").textContent = item.quantity;
 

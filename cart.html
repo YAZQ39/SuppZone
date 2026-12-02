@@ -23,28 +23,48 @@
 
     <section>
         <h2>Cart Items</h2>
-        <div id="cart-items"></div>
+        <div id="cart-items" class="mt-4 space-y-3"></div>
+        
         <template id="cart-item-template">
-            <div class="flex flex-wrap items-center justify-between gap-3 py-3">
-                <p data-cart-item-details></p>
+            <article>
+                
+                <div class="flex items-center gap-4">
+                    <img data-cart-image alt="" hidden class="h-20 w-20 shrink-0 rounded-lg bg-[#15191d] object-contain p-2">
         
-                <div class="flex items-center gap-3">
+                    <div>
+                        <h3 class="font-bold">
+                            <a data-cart-name class="hover:text-[#c6f135]"></a>
+                        </h3>
+                        <p data-cart-meta class="mt-1 text-sm text-[#a0a5ac] empty:hidden"></p>
+                        <p class="mt-2 text-sm text-[#a0a5ac]">
+                            Unit price <span data-cart-unit-price class="font-semibold text-white"></span>
+                        </p>
+
+                    </div>
+                </div>
+        
+                <div class="flex flex-wrap items-center gap-4">
+
                     <div role="group" aria-label="Quantity" class="flex items-center gap-2">
+                        
                         <span class="text-sm text-gray-400">Quantity</span>
-        
-                        <button type="button" data-cart-quantity-step="-1" aria-label="Decrease quantity"
-                            class="h-8 w-8 rounded-lg border border-[#30363b] disabled:opacity-40">−</button>
+                        <button type="button" data-cart-quantity-step="-1" aria-label="Decrease quantity" class="h-8 w-8 rounded-lg border border-[#30363b] disabled:opacity-40">−</button>
         
                         <span data-cart-quantity class="min-w-6 text-center font-bold"></span>
         
                         <button type="button" data-cart-quantity-step="1" aria-label="Increase quantity" class="h-8 w-8 rounded-lg border border-[#30363b] disabled:opacity-40">+</button>
                     </div>
         
+                    <div class="text-sm">
+                        <span class="text-[#a0a5ac]">Item total</span>
+                        <strong data-cart-line-total></strong>
+                    </div>
+        
                     <button type="button" data-cart-remove class="text-sm text-red-400">Remove</button>
                 </div>
-            </div>
-
+            </article>
         </template>
+
     </section>
 
     <section>
@@ -76,6 +96,7 @@
             <a href="shop.html">Continue Shopping</a>
         </div>
     </section>
+
     </main>
 
 <div id="site-footer"></div>
