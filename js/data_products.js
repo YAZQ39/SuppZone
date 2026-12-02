@@ -18,7 +18,7 @@ export const products = [
     reviewCount: 34
 },
 {
-    "id": "s0p002",
+    id: "s0p002",
     name: "Vitamin C",
     brand: "WellSpring",
     category: "Vitamins",
@@ -35,7 +35,7 @@ export const products = [
     reviewCount: 21
 },
 {
-    "id": "s0p003",
+    id: "s0p003",
     name: "Vitamin D",
     brand: "VitaBalance",
     category: "Vitamins",
@@ -52,7 +52,7 @@ export const products = [
     reviewCount: 18
 },
 {
-    "id": "s0p004",
+    id: "s0p004",
     name: "Vitamin B Complex",
     brand: "DailyWell",
     category: "Vitamins",
@@ -123,7 +123,7 @@ export const products = [
     reviewCount: 0
 },
 {
-    "id": "s1p004",
+    id: "s1p004",
     name: "",
     brand: "",
     category: "",
@@ -143,57 +143,57 @@ export const products = [
     //2 Sportwear
 
 {
-    "id": "s2p001",
+    id: "s2p001",
     
 },
 {
-    "id": "s2p002",
+    id: "s2p002",
     
 },
 {
-    "id": "s2p003",
+    id: "s2p003",
     
 },
 {
-    "id": "s2p004",
+    id: "s2p004",
     
 },
 
 //3 Equipment
 
 {
-    "id": "s3p001",
+    id: "s3p001",
     
 },
 {
-    "id": "s3p002",
+    id: "s3p002",
     
 },
 {
-    "id": "s3p003",
+    id: "s3p003",
     
 },
 {
-    "id": "s3p004",
+    id: "s3p004",
     
 },
 
 //4 Accessories
 
 {
-    "id": "s4p001",
+    id: "s4p001",
     
 },
 {
-    "id": "s4p002",
+    id: "s4p002",
     
 },
 {
-    "id": "s4p003",
+    id: "s4p003",
     
 },
 {
-    "id": "s4p004",
+    id: "s4p004",
     
 },
 ]

@@ -135,7 +135,7 @@ for (const card of document.querySelectorAll("article[data-product-id]")) {
 
 //create cart count
 
-import { readCart, saveCart } from "./services_storage.js";
+import { readCart, saveCart, MAX_CART_QUANTITY } from "./services_storage.js";
 
 const cartProducts = new Map(
     products
@@ -172,7 +172,7 @@ function renderCart() {
 
       for (const button of row.querySelectorAll("[data-cart-quantity-step]")) {
         const step = Number(button.dataset.cartQuantityStep);
-        button.disabled = step === -1 && item.quantity === 1;
+        button.disabled = step === -1 ? item.quantity <= 1 : item.quantity >= MAX_CART_QUANTITY;
 
         button.addEventListener("click", () => {
           const updatedCart = readCart();
@@ -180,7 +180,7 @@ function renderCart() {
           if (!cartItem) return;
 
           const nextQuantity = cartItem.quantity + step;
-          if (!Number.isSafeInteger(nextQuantity) || nextQuantity < 1) return;
+          if (!Number.isSafeInteger(nextQuantity) || nextQuantity < 1 || nextQuantity > MAX_CART_QUANTITY) return;
 
           cartItem.quantity = nextQuantity;
           saveCart(updatedCart);
@@ -224,9 +224,9 @@ for (const button of document.querySelectorAll('[data-product-action="add-to-car
         const item = cart.find(entry => entry.id === id);
 
         if (item) {
-            item.quantity += quantity;
+          item.quantity = Math.min(item.quantity + quantity, MAX_CART_QUANTITY);
         } else {
-            cart.push({ id, quantity });
+          cart.push({ id, quantity: Math.min(quantity, MAX_CART_QUANTITY) });
         }
 
         saveCart(cart);
