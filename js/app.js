@@ -198,3 +198,69 @@ for (const button of document.querySelectorAll('[data-product-action="add-to-car
 }
 
 renderCart();
+
+//create favorite count
+
+import { readFavorite, saveFavorite } from "./services_storage.js";
+
+const favoriteButtons = document.querySelectorAll(
+    'button[data-product-action="wishlist"]'
+);
+
+function renderFavorite() {
+    const ids = readFavorite().filter(id => cartProducts.has(id));
+    const badge = document.getElementById("favorite-count");
+
+    if (badge) badge.textContent = ids.length;
+
+    for (const button of favoriteButtons) {
+        const id = button.closest("[data-product-id]")?.dataset.productId;
+        const isFavorite = ids.includes(id);
+
+        button.disabled = !cartProducts.has(id);
+        button.setAttribute("aria-pressed", String(isFavorite));
+
+        const heart = button.querySelector("[data-wishlist-heart]");
+        if (heart) {
+            heart.textContent = isFavorite ? "♥" : "♡";
+            heart.classList.toggle("text-red-500", isFavorite);
+        }
+    }
+
+    const list = document.getElementById("wishlist-items");
+    if (!list) return;
+
+    list.replaceChildren();
+
+    for (const id of ids) {
+        const product = cartProducts.get(id);
+        const row = document.createElement("p");
+        const link = document.createElement("a");
+
+        link.href = `product.html?id=${encodeURIComponent(id)}`;
+        link.textContent = `${product.name} — ₪${product.price.toFixed(2)}`;
+        row.append(link);
+        list.append(row);
+    }
+
+    document.getElementById("empty-wishlist").hidden = ids.length > 0;
+}
+
+for (const button of favoriteButtons) {
+    button.addEventListener("click", () => {
+        const id = button.closest("[data-product-id]")?.dataset.productId;
+        if (!cartProducts.has(id)) return;
+
+        const ids = readFavorite();
+
+        if (ids.includes(id)) {
+            saveFavorite(ids.filter(savedId => savedId !== id));
+        } else {
+            saveFavorite([...ids, id]);
+        }
+
+        renderFavorite();
+    });
+}
+
+renderFavorite();
