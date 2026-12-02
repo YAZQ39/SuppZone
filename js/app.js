@@ -132,3 +132,69 @@ for (const card of document.querySelectorAll("article[data-product-id]")) {
         }
     }
 }
+
+//create cart count
+
+import { readCart, saveCart } from "./services_storage.js";
+
+const cartProducts = new Map(
+    products
+        .filter(product => product.name?.trim() && Number.isFinite(product.price))
+        .map(product => [product.id, product])
+);
+
+function renderCart() {
+    const cart = readCart().filter(item => cartProducts.has(item.id));
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const badge = document.getElementById("cart-count");
+
+    if (badge) badge.textContent = count;
+
+    const list = document.getElementById("cart-items");
+    if (!list) return;
+
+    list.replaceChildren();
+    let subtotal = 0;
+
+    for (const item of cart) {
+        const product = cartProducts.get(item.id);
+        const lineTotal = product.price * item.quantity;
+        subtotal += lineTotal;
+
+        const row = document.createElement("p");
+        row.textContent = `${product.name} × ${item.quantity} — ₪${lineTotal.toFixed(2)}`;
+        list.append(row);
+    }
+
+    document.getElementById("empty-cart").hidden = cart.length > 0;
+    document.getElementById("subtotal").textContent = `₪${subtotal.toFixed(2)}`;
+    document.getElementById("total").textContent = `₪${subtotal.toFixed(2)}`;
+}
+
+for (const button of document.querySelectorAll('[data-product-action="add-to-cart"]')) {
+    const card = button.closest("[data-product-id]");
+    const id = card?.dataset.productId;
+
+    button.disabled = !cartProducts.has(id);
+    if (button.disabled) continue;
+
+    button.addEventListener("click", () => {
+        const quantityInput = card.querySelector("#product-quantity");
+        if (quantityInput && !quantityInput.reportValidity()) return;
+
+        const quantity = quantityInput?.valueAsNumber || 1;
+        const cart = readCart();
+        const item = cart.find(entry => entry.id === id);
+
+        if (item) {
+            item.quantity += quantity;
+        } else {
+            cart.push({ id, quantity });
+        }
+
+        saveCart(cart);
+        renderCart();
+    });
+}
+
+renderCart();
