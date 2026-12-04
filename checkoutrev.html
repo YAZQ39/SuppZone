@@ -8,6 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="css/styles.css" rel="stylesheet"/>
     <script src="js/app.js" type="module"></script>
+    <script src="js/checkout.js" type="module"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet"/>
     <style></style>
 </head>
@@ -36,6 +37,7 @@
                 </div>
 
                 <div id="order-items" class="space-y-3"></div>
+                <p id="empty-order-items" class="text-sm text-gray-400" hidden>Your cart is empty.</p>
 
                 <template id="checkout-item-template">
                     <div class="flex items-center gap-3 border-b border-[#30373a] pb-3 last:border-b-0 last:pb-0">
@@ -70,11 +72,11 @@
                     </div>
             
                     <span class="rounded-full border border-[#363d40] px-3 py-1 text-xs text-gray-400">
-                        <span id="item-count" class="clarification text-[#c5f52b]">0</span> items
+                        <span id="item-count" class="clarification text-[#c5f52b]">0</span>items
                     </span>
                 </div>
 
-                <div id="order-items" class="space-y-4 border-b border-[#30373a] pb-5"></div>
+                <div class="space-y-4 border-b border-[#30373a] pb-5"></div>
 
                 <div class="space-y-3 border-b border-[#30373a] py-5 text-xs">
                     <div class="flex justify-between text-gray-400"><span>Subtotal</span><span id="subtotal" class="text-gray-200">0 ₪</span></div>
