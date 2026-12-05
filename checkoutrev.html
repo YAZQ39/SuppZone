@@ -21,7 +21,7 @@
 
         <div class="mb-0 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-                <p class="mb-2 text-[12px] font-bold tracking-[0.25em] text-[#c5f52b]">SECURE CHECKOUT</p>
+                <p class="clarification mb-2 text-[12px] font-bold tracking-[0.25em] text-[#c5f52b]">SECURE CHECKOUT</p>
                 <h1 class="text-2xl mb-2 text-[18px] font-black tracking-tight text-white sm:text-3xl">Review your order</h1>
                 <p class="mt-2 text-sm text-gray-400">Review your items before placing your order.</p>
             </div>
@@ -72,7 +72,7 @@
                     </div>
             
                     <span class="rounded-full border border-[#363d40] px-3 py-1 text-xs text-gray-400">
-                        <span id="item-count" class="clarification text-[#c5f52b]">0</span>items
+                        <span id="item-count" class="clarification text-[#c5f52b]">0</span> items
                     </span>
                 </div>
 
@@ -82,7 +82,7 @@
                     <div class="flex justify-between text-gray-400"><span>Subtotal</span><span id="subtotal" class="text-gray-200">0 ₪</span></div>
                     <div class="flex justify-between text-gray-400"><span>Shipping</span><span id="shipping-cost" class="text-gray-200">0 ₪</span></div>
                     <div class="flex justify-between text-gray-400"><span>Discount</span><span id="discount" class="clarification text-[#c5f52b]">0 ₪</span></div>
-                    <div class="flex justify-between text-gray-400"><span>Taxes</span><span class="text-gray-200">Calculated at checkout</span></div>
+                    <div class="flex justify-between text-gray-400"><span>Taxes</span><span id="tax" class="text-gray-200">0 ₪</span></div>
                 </div>
                 
                 <div class="my-4 flex gap-2">
@@ -90,7 +90,7 @@
                    <input id="discount-code" name="discount-code" type="text" placeholder="Discount code" class="min-w-0 flex-1 rounded-lg border border-[#363d40] bg-[#101213] px-3 py-2.5 text-xs text-white placeholder:text-gray-500 outline-none focus:border-[#c5f52b]">
                    <button id="apply-discount" type="button" class="rounded-lg border border-[#c5f52b] px-4 py-2.5 text-xs font-bold text-[#c5f52b] transition hover:bg-[#c5f52b] hover:text-[#101213]">Apply</button>
                 </div>
-                
+                <p id="discount-message" class="text-xs text-gray-400 data-[state=error]:!text-[#e39ca2] [html[data-theme=light]_&]:data-[state=error]:!text-[#a34f57]" role="status">Use SUPP10 for 10% off products.</p>
                 <div class="mt-auto flex items-end justify-between py-5">
                     <span class="text-sm font-bold text-white">Total</span>
                     <span id="order-total" class="clarification text-xl font-black text-[#c5f52b]">0 ₪</span>

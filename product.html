@@ -43,9 +43,8 @@
 
                 <span id="product-sale-badge" hidden class="absolute left-4 top-4 z-10 rounded-full bg-[#c6f135] px-3 py-1 text-xs font-black uppercase text-[#101214]">Sale</span>
 
-                <button id="add-to-wishlist" data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition hover:text-[#c6f135] cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
-                    <span aria-hidden="true" class="group-hover:hidden">♡</span>
-                    <span aria-hidden="true" class="hidden text-red-500 group-hover:inline">♥</span>
+                <button id="add-to-wishlist" data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
+                    <span aria-hidden="true" class="font-sans text-[18px] leading-none [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_currentColor] [button[aria-pressed=true]_&]:[-webkit-text-fill-color:#ef4444] [button[aria-pressed=true]_&]:[-webkit-text-stroke-color:#ef4444]"> &hearts;&#xfe0e; </span>
                 </button>
 
                 <div id="product-image" class="grid w-full place-items-center">
@@ -126,6 +125,16 @@
         </section>
 
     <div id="site-footer"></div>
+
+    <div id="shop-toast" hidden class="group pointer-events-none fixed left-4 right-8 bottom-6 z-50">
+    <div class="pointer-events-auto ml-auto flex w-full max-w-[392px] group-data-[kind=wishlist]:max-w-[316px] flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-[#363d40] border-l-4 border-l-[#c6f135] bg-[#1b1f21] px-4 py-4 text-base text-white shadow-lg [html[data-theme=light]_&]:border-[#c7d8e6] [html[data-theme=light]_&]:border-l-[#c6f135] [html[data-theme=light]_&]:bg-[#e2f1fc] [html[data-theme=light]_&]:text-[#26343b]">
+      
+      <p id="shop-toast-message" role="status"></p>
+      <a id="shop-toast-cart" href="cart.html" hidden class="text-[#c6f135] underline underline-offset-2 [html[data-theme=light]_&]:text-[#5f6873]">View cart</a>
+      <a id="shop-toast-wishlist" href="wishlist.html" hidden class="text-[#c6f135] underline underline-offset-2 [html[data-theme=light]_&]:text-[#5f6873]">View wishlist</a>
+    
+    </div>
+  </div>
 
 </body>
 

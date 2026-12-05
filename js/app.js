@@ -6,6 +6,19 @@ document.querySelector("#site-header").innerHTML = Header();
 
 const currentPage = window.location.pathname.split("/").pop() || "index.html";
 
+const checkoutPages = ["checkoutinfo.html", "checkoutrev.html", "checkoutconf.html"];
+
+if (!checkoutPages.includes(currentPage)) {
+    function resetCheckout() {
+        sessionStorage.removeItem("suppzone_checkout_info");
+        sessionStorage.removeItem("suppzone_checkout_delivery");
+        sessionStorage.removeItem("suppzone_checkout_discount");
+    }
+
+    resetCheckout();
+    window.addEventListener("pageshow", resetCheckout);
+}
+
 document.querySelectorAll("#site-header nav a").forEach((link) => {
   const isActive = link.getAttribute("href") === currentPage;
 
@@ -226,6 +239,28 @@ function renderCart() {
     document.getElementById("total").textContent = `₪${subtotal.toFixed(2)}`;
 }
 
+const shopToast = document.getElementById("shop-toast");
+const shopToastMessage = document.getElementById("shop-toast-message");
+const shopToastCart = document.getElementById("shop-toast-cart");
+const shopToastWishlist = document.getElementById("shop-toast-wishlist");
+let shopToastTimer;
+
+function showShopToast(message, action) {
+    if (!shopToast) return;
+
+    window.clearTimeout(shopToastTimer);
+    
+    shopToast.dataset.kind = action === "cart" ? "cart" : "wishlist";
+    shopToast.hidden = false;
+    shopToastMessage.textContent = message;
+    shopToastCart.hidden = action !== "cart";
+    shopToastWishlist.hidden = action !== "wishlist";
+
+    shopToastTimer = window.setTimeout(() => {
+        shopToast.hidden = true;
+    }, 4500);
+}
+
 for (const button of document.querySelectorAll('[data-product-action="add-to-cart"]')) {
     const card = button.closest("[data-product-id]");
     const id = card?.dataset.productId;
@@ -240,6 +275,7 @@ for (const button of document.querySelectorAll('[data-product-action="add-to-car
         const quantity = quantityInput?.valueAsNumber || 1;
         const cart = readCart();
         const item = cart.find(entry => entry.id === id);
+        if (item && item.quantity >= MAX_CART_QUANTITY) return;
 
         if (item) {
           item.quantity = Math.min(item.quantity + quantity, MAX_CART_QUANTITY);
@@ -249,6 +285,7 @@ for (const button of document.querySelectorAll('[data-product-action="add-to-car
 
         saveCart(cart);
         renderCart();
+        showShopToast(`${cartProducts.get(id).name} added to your cart.`, "cart");
     });
 }
 
@@ -309,9 +346,11 @@ for (const button of favoriteButtons) {
         const ids = readFavorite();
 
         if (ids.includes(id)) {
-            saveFavorite(ids.filter(savedId => savedId !== id));
+          saveFavorite(ids.filter((savedId) => savedId !== id));
+          showShopToast("Removed from your wishlist.");
         } else {
-            saveFavorite([...ids, id]);
+          saveFavorite([...ids, id]);
+          showShopToast("Saved to your wishlist.", "wishlist");
         }
 
         renderFavorite();
