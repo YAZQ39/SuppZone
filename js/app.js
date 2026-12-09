@@ -146,13 +146,8 @@ for (const card of document.querySelectorAll("article[data-product-id]")) {
     }
 
     for (const link of card.querySelectorAll("[data-product-link]")) {
-      let productPage = "product.html";
 
-      if (currentPage === "index.html") {
-        productPage = "/product";
-      }
-
-      link.href = "/product?id=" + encodeURIComponent(id);
+      link.href = "/product?id=" + encodeURIComponent(product.id);
 
       if (link.hasAttribute("aria-label")) {
         link.setAttribute("aria-label", `View ${product.name}`);
