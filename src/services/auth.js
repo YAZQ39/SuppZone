@@ -9,11 +9,8 @@ const defaultProfile = {
     phone: "+1 (000) 000-0000"
 };
 
-const loginForm = document.getElementById("login-form");
-const registerForm = document.getElementById("register-form");
-const profileForm = document.getElementById("profile-form");
 const demoEmail = defaultProfile.email.trim().toLowerCase();
-const profileFields = Object.keys(defaultProfile);
+export const profileFields = Object.keys(defaultProfile);
 
 function accountKey(email) {
     return "suppzone_account:" + email;
@@ -21,9 +18,9 @@ function accountKey(email) {
 
 function readSaved(key) {
     try {
-        const savedText = localStorage.getItem(key);
-        if (savedText !== null) {
-            return JSON.parse(savedText);
+        const value = localStorage.getItem(key);
+        if (value !== null) {
+            return JSON.parse(value);
         }
     } catch {
         return null;
@@ -50,8 +47,7 @@ async function hashPassword(password, salt) {
         saltBytes[index] = saltText.charCodeAt(index);
     }
 
-    const encoder = new TextEncoder();
-    const passwordBytes = encoder.encode(password);
+    const passwordBytes = new TextEncoder().encode(password);
     const key = await crypto.subtle.importKey(
         "raw", passwordBytes, "PBKDF2", false, ["deriveBits"]
     );
@@ -67,131 +63,92 @@ async function hashPassword(password, salt) {
     return toBase64(new Uint8Array(result));
 }
 
-function startSession(user) {
-    sessionStorage.setItem(sessionKey, user);
-    window.location.replace("profile.html");
+export function getActiveUser() {
+    const user = sessionStorage.getItem(sessionKey);
+
+    if (user === null || user === "yes") {
+        return user;
+    }
+
+    const account = readSaved(accountKey(user));
+    if (account && account.profile) {
+        return user;
+    }
+
+    return null;
 }
 
-function checkSession() {
-    let user = sessionStorage.getItem(sessionKey);
-
-    if (user !== null && user !== "yes") {
-        const account = readSaved(accountKey(user));
-
-        if (account === null || !account.profile) {
-            user = null;
-        }
-    }
-
-    if (profileForm && user === null) {
-        window.location.replace("auth.html");
-    }
-
-    if (loginForm && user !== null) {
-        window.location.replace("profile.html");
-    }
-
-    return user;
-}
-
-async function login(event) {
-    event.preventDefault();
-
-    const email = loginForm.elements.email.value.trim().toLowerCase();
-    const password = loginForm.elements.password.value;
-    const message = document.getElementById("login-message");
-    message.textContent = "";
+export async function login(email, password) {
+    email = email.trim().toLowerCase();
 
     try {
         if (email === demoEmail && password === demoPassword) {
-            startSession("yes");
-            return;
+            sessionStorage.setItem(sessionKey, "yes");
+            return "";
         }
 
         const account = readSaved(accountKey(email));
-
-        if (account !== null) {
+        if (account) {
             const passwordHash = await hashPassword(password, account.salt);
 
             if (passwordHash === account.passwordHash) {
-                startSession(email);
-                return;
+                sessionStorage.setItem(sessionKey, email);
+                return "";
             }
         }
 
-        message.textContent = "Incorrect email or password.";
+        return "Incorrect email or password.";
     } catch {
-        message.textContent = "Sign in is unavailable right now.";
+        return "Sign in is unavailable right now.";
     }
 }
 
-async function register(event) {
-    event.preventDefault();
-
-    const name = registerForm.elements.name.value.trim();
-    const email = registerForm.elements.email.value.trim().toLowerCase();
-    const password = registerForm.elements.password.value;
-    const message = document.getElementById("register-message");
+export async function register(name, email, password) {
+    name = name.trim();
+    email = email.trim().toLowerCase();
     const key = accountKey(email);
-    message.textContent = "";
 
     if (name === "") {
-        message.textContent = "Enter your name.";
-        return;
+        return "Enter your name.";
     }
 
     if (password.length < 8) {
-        message.textContent = "Use at least 8 characters for your password.";
-        return;
+        return "Use at least 8 characters for your password.";
     }
 
     if (email === demoEmail || readSaved(key) !== null) {
-        message.textContent = "An account with this email already exists.";
-        return;
+        return "An account with this email already exists.";
     }
 
-    const nameParts = name.split(/\s+/);
-    const firstName = nameParts[0];
-    const lastName = nameParts.slice(1).join(" ");
-
+    const parts = name.split(/\s+/);
     const profile = {
-        "first-name": firstName,
-        "last-name": lastName,
+        "first-name": parts[0],
+        "last-name": parts.slice(1).join(" "),
         email: email,
         phone: ""
     };
 
-    const button = registerForm.querySelector('button[type="submit"]');
-    button.disabled = true;
-
     try {
-        const randomBytes = new Uint8Array(16);
-        crypto.getRandomValues(randomBytes);
+        const bytes = new Uint8Array(16);
+        crypto.getRandomValues(bytes);
 
-        const salt = toBase64(randomBytes);
+        const salt = toBase64(bytes);
         const passwordHash = await hashPassword(password, salt);
 
         if (readSaved(key) !== null) {
-            message.textContent = "An account with this email already exists.";
-            return;
+            return "An account with this email already exists.";
         }
 
-        const account = {
-            salt: salt,
-            passwordHash: passwordHash,
-            profile: profile
-        };
-
+        const account = { salt, passwordHash, profile };
         localStorage.setItem(key, JSON.stringify(account));
-        startSession(email);
+        sessionStorage.setItem(sessionKey, email);
+        return "";
     } catch {
-        message.textContent = "Could not create the account. Try again.";
-    } finally {
-        button.disabled = false;
+        return "Could not create the account. Try again.";
     }
 }
 
-function loadProfile(user) {
+export function loadProfile(user) {
     const profile = {};
     const isAdmin = user === "yes";
     let savedProfile;
@@ -200,6 +157,11 @@ function loadProfile(user) {
         savedProfile = readSaved(profileKey);
     } else {
         const account = readSaved(accountKey(user));
+
+        if (!account || !account.profile) {
+            return null;
+        }
+
         savedProfile = account.profile;
     }
 
@@ -210,11 +172,8 @@ function loadProfile(user) {
             continue;
         }
 
-        // The Admin gets a new default when that field changes in this file.
-        if (isAdmin) {
-            if (!savedProfile.defaults || savedProfile.defaults[field] !== defaultProfile[field]) {
-                continue;
-            }
+        if (isAdmin && (!savedProfile.defaults || savedProfile.defaults[field] !== defaultProfile[field])) {
+            continue;
         }
 
         profile[field] = savedProfile[field];
@@ -223,84 +182,38 @@ function loadProfile(user) {
     return profile;
 }
 
-function showProfile(profile) {
-    for (const field of profileFields) {
-        profileForm.elements[field].value = profile[field];
-    }
-
-    const firstName = profile["first-name"];
-    const lastName = profile["last-name"];
-    const fullName = firstName + " " + lastName;
-    const initials = firstName.charAt(0) + lastName.charAt(0);
-
-    document.getElementById("profile-display-name").textContent = fullName;
-    document.getElementById("profile-display-email").textContent = profile.email;
-    document.getElementById("profile-initials").textContent = initials.toUpperCase();
-}
-
-function saveProfile(event) {
-    event.preventDefault();
-
-    const profile = {};
-    const message = document.getElementById("profile-save-status");
-
-    for (const field of profileFields) {
-        profile[field] = profileForm.elements[field].value.trim();
-    }
-
+export function saveProfile(user, profile) {
     if (profile["first-name"] === "" || profile.email === "") {
-        message.textContent = "Enter your first name and email.";
-        return;
+        return "Enter your first name and email.";
     }
 
     try {
-        if (activeUser === "yes") {
-            profile.defaults = defaultProfile;
-            localStorage.setItem(profileKey, JSON.stringify(profile));
+        if (user === "yes") {
+            const saved = {};
+            for (const field of profileFields) {
+                saved[field] = profile[field];
+            }
+
+            saved.defaults = defaultProfile;
+            localStorage.setItem(profileKey, JSON.stringify(saved));
         } else {
-            const key = accountKey(activeUser);
+            const key = accountKey(user);
             const account = readSaved(key);
+
+            if (!account || !account.profile) {
+                return "Changes could not be saved.";
+            }
+
             account.profile = profile;
             localStorage.setItem(key, JSON.stringify(account));
         }
 
-        showProfile(profile);
-        message.textContent = "Changes saved.";
+        return "";
     } catch {
-        message.textContent = "Changes could not be saved.";
+        return "Changes could not be saved.";
     }
 }
 
-function signOut(event) {
-    event.preventDefault();
+export function signOut() {
     sessionStorage.removeItem(sessionKey);
-    window.location.replace("auth.html");
 }
-
-const activeUser = checkSession();
-
-if (loginForm && activeUser === null) {
-    loginForm.addEventListener("submit", login);
-}
-
-if (registerForm && activeUser === null) {
-    registerForm.addEventListener("submit", register);
-}
-
-if (profileForm && activeUser !== null) {
-    showProfile(loadProfile(activeUser));
-    profileForm.addEventListener("submit", saveProfile);
-    document.getElementById("sign-out").addEventListener("click", signOut);
-}
-
-window.addEventListener("pageshow", function (event) {
-    if (!event.persisted) {
-        return;
-    }
-
-    const user = checkSession();
-
-    if (profileForm && user !== null && user !== activeUser) {
-        window.location.reload();
-    }
-});

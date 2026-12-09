@@ -7,6 +7,9 @@ import { Footer } from "./components/footer.jsx";
 import { Home, HomeToast } from "./pages/Home.jsx";
 import { Product } from "./pages/Product.jsx";
 
+import { Auth } from "./pages/Auth.jsx";
+import { Profile } from "./pages/Profile.jsx";
+
 function App() {
     useEffect(function () {
         import("../js/app.js");
@@ -22,6 +25,8 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/index.html" element={<Home />} />
                 <Route path="/product" element={<Product />} />
+                <Route path="/auth" element={<Auth />} />
+                <Route path="/profile" element={<Profile />} />
             </Routes>
 
             <div id="site-footer">

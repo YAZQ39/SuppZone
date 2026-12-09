@@ -30,7 +30,7 @@ export function Footer() {
           <a href="wishlist.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Wishlist</a>
           <a href="cart.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Shopping cart</a>
           <a href="orders.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">My orders</a>
-          <a href="profile.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">My profile</a>
+          <a href="/profile" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">My profile</a>
         </div>
 
         <div className="flex flex-col items-start gap-2 text-sm text-[#a0a5ac]">

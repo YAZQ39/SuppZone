@@ -1,0 +1,214 @@
+import { useEffect, useState } from "react";
+import { Navigate, useNavigate } from "react-router";
+import { getActiveUser, loadProfile, profileFields, saveProfile, signOut } from "../services/auth.js";
+
+export function Profile() {
+    const navigate = useNavigate();
+    const user = getActiveUser();
+
+    const [profile, setProfile] = useState(function () {
+        if (user === null) return null;
+        return loadProfile(user);
+    });
+
+    const [fields, setFields] = useState(profile);
+    const [status, setStatus] = useState("Your profile changes are saved in this browser.");
+
+    useEffect(function () {
+        const previousTitle = document.title;
+        document.title = "My Profile | SuppZone";
+        document.body.classList.add("auth-page");
+
+        function checkRestoredSession(event) {
+            if (event.persisted && getActiveUser() !== user) {
+                window.location.reload();
+            }
+        }
+
+        window.addEventListener("pageshow", checkRestoredSession);
+
+        return function () {
+            window.removeEventListener("pageshow", checkRestoredSession);
+            document.body.classList.remove("auth-page");
+            document.title = previousTitle;
+        };
+    }, [user]);
+
+    function changeField(event) {
+        const name = event.target.name;
+        const value = event.target.value;
+
+        setFields(function (previous) {
+            const updated = { ...previous };
+            updated[name] = value;
+            return updated;
+        });
+    }
+
+    function handleSave(event) {
+        event.preventDefault();
+
+        const updated = {};
+        for (const field of profileFields) {
+            updated[field] = fields[field].trim();
+        }
+
+        const error = saveProfile(user, updated);
+        if (error) {
+            setStatus(error);
+            return;
+        }
+
+        setProfile(updated);
+        setFields(updated);
+        setStatus("Changes saved.");
+    }
+
+    function handleSignOut(event) {
+        event.preventDefault();
+        signOut();
+        navigate("/auth", { replace: true });
+    }
+
+    if (user === null || profile === null) {
+        return <Navigate to="/auth" replace />;
+    }
+
+    const firstName = profile["first-name"];
+    const lastName = profile["last-name"];
+    const fullName = (firstName + " " + lastName).trim();
+    const initials = (firstName.charAt(0) + lastName.charAt(0)).toUpperCase();
+
+    return (
+        <main className="group mx-auto w-full max-w-6xl px-4 py-10 md:px-5 font-[Inter]">
+
+            <div className="mb-7">
+                <p className="clarification text-xs font-bold uppercase tracking-wider text-[#c6f135]">YOUR ACCOUNT</p>
+                <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">My profile</h1>
+                <p className="mt-2 text-sm text-zinc-400">Manage your personal details, addresses, and orders.</p>
+
+            </div>
+
+            <div className="grid items-start gap-5 md:grid-cols-4">
+                <aside className="min-w-0 md:sticky md:top-5 md:self-start">
+                    <div className="profile-card rounded-2xl border border-zinc-800 bg-zinc-900">
+
+                    <section>
+
+                        <div className="profile-divider flex items-center gap-3 border-b border-zinc-800 p-4">
+                            <span id="profile-initials" aria-hidden="true" className="profile-selected grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-zinc-950 font-bold">{initials}</span>
+
+                            <div className="min-w-0">
+                                <p id="profile-display-name" className="text-sm font-bold">{fullName}</p>
+                                <p id="profile-display-email" className="profile-muted mt-1 break-all text-xs text-zinc-400">{profile.email}</p>
+                            </div>
+                        </div>
+
+                    </section>
+
+                   <nav aria-label="Profile sections" className="space-y-1 p-2">
+
+                        <a href="#personal-information" className="clarification profile-selected block rounded-lg px-3 py-2.5 text-sm font-semibold text-zinc-400 group-has-[#personal-information:target]:text-[#c6f135]">
+                            <span aria-hidden="true">◉</span> Personal information
+                        </a>
+
+                        <a href="#recent-orders" className="clarification profile-muted block rounded-lg px-3 py-2.5 text-sm font-semibold text-zinc-400 group-has-[#recent-orders:target]:text-[#c6f135]">
+                            <span aria-hidden="true">▤</span> Recent orders
+                        </a>
+
+                        <a id="sign-out" href="/auth" onClick={handleSignOut} className="profile-sign-out block rounded-lg px-3 py-2.5 text-sm font-semibold text-red-400">
+                            <span>Sign out</span>
+                        </a>
+
+                    </nav>
+
+                    <div className="space-y-2 border-t border-zinc-800 p-4">
+                        <p className="text-sm font-semibold">Need help?</p>
+                        <p className="text-xs leading-5 text-zinc-400">Our team is here if you have questions about your account.</p>
+                        <a href="about.html" className="clarification inline-block text-xs font-semibold text-[#c6f135] hover:underline">Contact support →</a>
+                    </div>
+
+
+                    </div>
+                </aside>
+
+                <div className="min-w-0 space-y-4 md:col-span-3">
+
+                    <section id="personal-information" aria-labelledby="personal-heading">
+
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+
+                            <div>
+                                <h2 id="personal-heading" className="text-xl font-bold">Personal information</h2>
+                                <p className="mt-1 text-sm text-zinc-400">Update the details associated with your account.</p>
+                            </div>
+                            <span className="text-xs font-medium text-zinc-400">Account details</span>
+
+                        </div>
+
+                        <form id="profile-form" method="post" onSubmit={handleSave} className="mt-5 grid gap-4 sm:grid-cols-2">
+
+                            <div className="min-w-0">
+                                <label htmlFor="first-name" className="mb-2 block text-sm font-semibold">First name</label>
+                                <input id="first-name" name="first-name" value={fields["first-name"]} onChange={changeField} type="text" autoComplete="given-name" className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 outline-none focus:border-[#c6f135] focus:ring-1 focus:ring-[#c6f135]" />
+                            </div>
+
+                            <div className="min-w-0">
+                                <label htmlFor="last-name" className="mb-2 block text-sm font-semibold">Last name</label>
+                                <input id="last-name" name="last-name" value={fields["last-name"]} onChange={changeField} type="text" autoComplete="family-name" className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 outline-none focus:border-[#c6f135] focus:ring-1 focus:ring-[#c6f135]" />
+                            </div>
+
+                            <div className="min-w-0">
+                                <label htmlFor="email" className="mb-2 block text-sm font-semibold">Email address</label>
+                                <input id="email" name="email" value={fields["email"]} onChange={changeField} type="email" autoComplete="email" className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 outline-none focus:border-[#c6f135] focus:ring-1 focus:ring-[#c6f135]" />
+                            </div>
+
+                            <div className="min-w-0">
+                                <label htmlFor="phone" className="mb-2 block text-sm font-semibold">Phone number</label>
+                                <input id="phone" name="phone" value={fields["phone"]} onChange={changeField} type="tel" autoComplete="tel" className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 outline-none focus:border-[#c6f135] focus:ring-1 focus:ring-[#c6f135]" />
+                            </div>
+
+                            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4 sm:col-span-2">
+                                <p id="profile-save-status" role="status" className="text-xs text-zinc-400">{status}</p>
+                                <button type="submit" className="ml-auto rounded-lg bg-[#c6f135] px-4 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-[#a8d02b]">Save changes</button>
+                            </div>
+
+                        </form>
+
+                    </section>
+
+                    <section id="recent-orders" aria-labelledby="orders-heading" className="scroll-mt-4 rounded-2xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+                            <div>
+                            <h2 id="orders-heading" className="text-xl font-bold">Recent orders</h2>
+                            <p className="mt-1 text-sm text-zinc-400">A quick look at your latest purchases.</p>
+                            </div>
+                            <a href="index.html" className="shop-again clarification rounded-xl border border-[#30363b] px-4 py-2 text-sm font-semibold text-[#c6f135] no-underline transition hover:border-[#c6f135]">Shop again</a>
+                        </div>
+
+                        <div className="mt-4 overflow-x-auto rounded-lg border border-zinc-800">
+                            <table className="w-full text-left text-sm">
+                                <thead className="border-b border-zinc-800 bg-zinc-950 text-zinc-400">
+                                    <tr>
+                                        <th scope="col" className="whitespace-nowrap px-3 py-2 text-xs font-semibold">Order</th>
+                                        <th scope="col" className="whitespace-nowrap px-3 py-2 text-xs font-semibold">Date</th>
+                                        <th scope="col" className="whitespace-nowrap px-3 py-2 text-xs font-semibold">Status</th>
+                                        <th scope="col" className="whitespace-nowrap px-3 py-2 text-xs font-semibold">Total</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="orders-list"><tr><td colSpan="4" className="px-3 py-4 text-zinc-400">No orders yet.</td></tr></tbody>
+                            </table>
+
+                        </div>
+
+                        <p className="mt-3 text-xs text-zinc-400">Orders completed on this device appear here.</p>
+                    </section>
+
+                </div>
+
+            </div>
+
+        </main>
+    );
+}

@@ -34,7 +34,7 @@ export function Header() {
         <a href="cart.html" className="header-action inline-flex min-h-[46px] items-center gap-2 rounded-2xl border border-[#30363b] bg-[#1c2024] px-3.5 py-2 text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">🛒 <span id="cart-count" className="header-accent w-[2ch] shrink-0 text-center tabular-nums font-bold text-[#c6f135]">0</span></a>
         
         <button id="theme-toggle" type="button" aria-label="Toggle theme" className="header-action inline-flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-2xl border border-[#30363b] bg-[#1c2024] text-base text-white hover:border-[#c6f135]">☼</button>
-        <a href="auth.html" className="header-action hidden h-[46px] items-center rounded-2xl border border-[#30363b] bg-[#1c2024] px-3.5 font-semibold text-white hover:border-[#c6f135] xl:inline-flex">Account</a>
+        <a href="/auth" className="header-action hidden h-[46px] items-center rounded-2xl border border-[#30363b] bg-[#1c2024] px-3.5 font-semibold text-white hover:border-[#c6f135] xl:inline-flex">Account</a>
 
         <details className="relative xl:hidden">
             <summary aria-label="Site menu" className="header-action flex h-[46px] w-[46px] shrink-0 cursor-pointer list-none items-center justify-center rounded-2xl border border-[#30363b] bg-[#1c2024] text-white">
@@ -50,7 +50,7 @@ export function Header() {
               <a href="equipment.html" className="block rounded-lg px-3 py-2">Equipment</a>
               <a href="accessories.html" className="block rounded-lg px-3 py-2">Accessories</a>
               <a href="wishlist.html" className="block rounded-lg px-3 py-2">Wishlist</a>
-              <a href="auth.html" className="block rounded-lg px-3 py-2">Account</a>
+              <a href="/auth" className="block rounded-lg px-3 py-2">Account</a>
             </nav>
           </details>
 
