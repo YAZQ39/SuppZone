@@ -21,7 +21,9 @@ const currentPage = window.location.pathname.split("/").pop() || "index.html";
 
 const checkoutPages = ["checkoutinfo.html", "checkoutrev.html", "checkoutconf.html"];
 
-if (!checkoutPages.includes(currentPage)) {
+const isReactCheckout = window.location.pathname.startsWith("/checkout/");
+
+if (!checkoutPages.includes(currentPage) && !isReactCheckout) {
     function resetCheckout() {
         sessionStorage.removeItem("suppzone_checkout_info");
         sessionStorage.removeItem("suppzone_checkout_delivery");
@@ -215,6 +217,12 @@ function renderCart() {
     const badge = document.getElementById("cart-count");
 
     if (badge) badge.textContent = count;
+
+    const checkoutLink = document.getElementById("proceed-to-checkout");
+
+    if (checkoutLink) {
+      checkoutLink.hidden = cart.length === 0;
+    }
 
     const list = document.getElementById("cart-items");
     if (!list) return;
@@ -411,19 +419,59 @@ function renderFavorite() {
         }
     }
 
-    const list = document.getElementById("wishlist-items");
-    if (!list) return;
+        const list = document.getElementById("wishlist-items");
+    const template = document.getElementById("wishlist-item-template");
+    if (!list || !template) return;
 
     list.replaceChildren();
 
     for (const id of ids) {
         const product = cartProducts.get(id);
-        const row = document.createElement("p");
-        const link = document.createElement("a");
+        const row = template.content.cloneNode(true);
 
-        link.href = "/product?id=" + encodeURIComponent(id);
-        link.textContent = `${product.name} — ₪${product.price.toFixed(2)}`;
-        row.append(link);
+        const name = row.querySelector("[data-wishlist-name]");
+        name.href = "/product?id=" + encodeURIComponent(id);
+        name.textContent = product.name;
+
+        const image = row.querySelector("[data-wishlist-image]");
+        if (product.image) {
+            image.src = product.image;
+            image.hidden = false;
+        }
+
+        row.querySelector("[data-wishlist-brand]").textContent = product.brand || "";
+        row.querySelector("[data-wishlist-price]").textContent = "₪" + product.price.toFixed(2);
+
+                const oldPrice = row.querySelector("[data-wishlist-old-price]");
+        if (Number.isFinite(product.originalPrice) && product.originalPrice > product.price) {
+            oldPrice.textContent = "₪" + product.originalPrice.toFixed(2);
+            oldPrice.hidden = false;
+        }
+
+        if (Number.isFinite(product.rating) && product.rating > 0) {
+            const stars = Math.min(5, Math.round(product.rating));
+
+            row.querySelector("[data-wishlist-stars]").textContent =
+                "★".repeat(stars) + "☆".repeat(5 - stars);
+            row.querySelector("[data-wishlist-score]").textContent =
+                product.rating.toFixed(1);
+            row.querySelector("[data-wishlist-reviews]").textContent =
+                "(" + (product.reviewCount ?? 0) + " reviews)";
+            row.querySelector("[data-wishlist-rating]").hidden = false;
+        }
+
+        const removeButton = row.querySelector("[data-wishlist-remove]");
+        removeButton.setAttribute("aria-label", "Remove " + product.name + " from wishlist");
+
+        removeButton.addEventListener("click", function () {
+            const remaining = readFavorite().filter(function (savedId) {
+                return savedId !== id;
+            });
+
+            saveFavorite(remaining);
+            renderFavorite();
+        });
+        
         list.append(row);
     }
 
@@ -458,3 +506,15 @@ for (const button of favoriteButtons) {
 }
 
 renderFavorite();
+
+window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+        renderFavorite();
+    }
+});
+
+window.addEventListener("storage", function (event) {
+    if (event.key === "suppzone_wishlist") {
+        renderFavorite();
+    }
+});

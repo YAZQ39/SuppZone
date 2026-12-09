@@ -16,29 +16,29 @@ export function Footer() {
         <div className="flex flex-col items-start gap-2 text-sm text-[#a0a5ac]">
             
           <h4 className="font-semibold text-white">Explore</h4>
-          <a href="shop.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Shop all</a>
-          <a href="vitamins.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Vitamins</a>
-          <a href="supplements.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Supplements</a>
-          <a href="sportswear.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Sportswear</a>
-          <a href="equipment.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Equipment</a>
-          <a href="accessories.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Accessories</a>
+          <a href="/shop.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Shop all</a>
+          <a href="/vitamins.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Vitamins</a>
+          <a href="/supplements.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Supplements</a>
+          <a href="/sportswear.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Sportswear</a>
+          <a href="/equipment.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Equipment</a>
+          <a href="/accessories.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Accessories</a>
           
         </div>
 
         <div className="flex flex-col items-start gap-2 text-sm text-[#a0a5ac]">
           <h4 className="font-semibold text-white">Your account</h4>
-          <a href="wishlist.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Wishlist</a>
-          <a href="cart.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Shopping cart</a>
-          <a href="orders.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">My orders</a>
+          <a href="/wishlist.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Wishlist</a>
+          <a href="/cart.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Shopping cart</a>
+          <a href="/orders.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">My orders</a>
           <a href="/profile" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">My profile</a>
         </div>
 
         <div className="flex flex-col items-start gap-2 text-sm text-[#a0a5ac]">
           <h4 className="font-semibold text-white">SuppZone</h4>
-          <a href="about.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">About &amp; FAQ</a>
-          <a href="contact.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Contact</a>
-          <a href="privacypolicy.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Privacy policy</a>
-          <a href="terms.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Terms</a>
+          <a href="/about.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">About &amp; FAQ</a>
+          <a href="/contact.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Contact</a>
+          <a href="/privacypolicy.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Privacy policy</a>
+          <a href="/terms.html" className="text-[#a0a5ac] no-underline transition-colors hover:text-[#c6f135]">Terms</a>
           <p className="mt-0">&copy; 2026 SuppZone.</p>
         </div>  
 
