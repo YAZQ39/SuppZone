@@ -8,6 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="css/styles.css" rel="stylesheet"/>
     <script src="js/app.js" type="module"></script>
+    <script src="js/auth.js" type="module"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet"/>
     <style></style>
 </head>
@@ -42,7 +43,7 @@
                     <h2 id="login-heading" class="mb-1 text-lg font-bold text-white">Welcome back</h2>
                     <p class="mb-5 text-sm text-[#a0a5ac]">Please sign in to continue.</p>
 
-                    <form>
+                    <form id="login-form" method="post">
                         <div class="space-y-4">
 
                             <div>
@@ -59,7 +60,8 @@
 
                         </div>
 
-                        <button type="button" class="mt-6 min-h-12 w-full rounded-lg bg-[#c6f135] px-4 py-3 text-sm font-black uppercase tracking-wide text-[#101214] transition hover:brightness-95"> Login </button>
+                        <button type="submit" class="mt-6 min-h-12 w-full rounded-lg bg-[#c6f135] px-4 py-3 text-sm font-black uppercase tracking-wide text-[#101214] transition hover:brightness-95"> Login </button>
+                        <p id="login-message" role="alert" class="mt-3 text-sm text-red-400"></p>
                     </form>
 
                 </section>
@@ -69,7 +71,7 @@
                     <h2 id="register-heading" class="mb-1 text-lg font-bold text-white"> Create your account </h2>
                     <p class="mb-5 text-sm text-[#a0a5ac]"> Enter your details to get started.</p>
 
-                    <form>
+                    <form id="register-form" method="post">
                         <div class="space-y-4">
 
                             <div>

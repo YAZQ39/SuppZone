@@ -363,13 +363,11 @@ html[data-theme="light"] .checkout-page #checkout-form .checkout-step {
 
 /*product pages style */
 
-/* خلفية الصفحة ولون العناوين والسعر */
 html[data-theme="light"] body.product-details-page {
   background-color: #bfd6eb;
   color: #141b21;
 }
 
-/* مسار الصفحة والوصف والنصوص الثانوية */
 html[data-theme="light"] #product-page :is(nav, [class~="text-[#a0a5ac]"]) {
   color: #5f6873;
 }
@@ -378,14 +376,12 @@ html[data-theme="light"] #product-page #product-breadcrumb-name {
   color: #141b21;
 }
 
-/* إطار صورة المنتج */
 html[data-theme="light"] #product-page .product-media {
   background-color: #f4f6f5;
   border-color: #dce3ea;
   box-shadow: 0 8px 24px -8px rgb(26 54 82 / 24%);
 }
 
-/* حقل الكمية وزر القلب */
 html[data-theme="light"] #product-page :is(#product-quantity, #add-to-wishlist) {
   background-color: #fff;
   border-color: #c6d0d9;
@@ -405,7 +401,75 @@ html[data-theme="light"] #product-page #add-to-wishlist:hover span {
   color: #c6f135;
 }
 
-/* الخطوط الفاصلة */
 html[data-theme="light"] #product-page .border-t {
   border-top-color: #91a8ba;
+}
+
+/* My profile — Light theme */
+html[data-theme="light"] main:has(#profile-form) {
+  --profile-text: #141b21;
+  --profile-muted: #5f6873;
+  --profile-border: #c6d0d9;
+
+  color: var(--profile-text);
+}
+
+html[data-theme="light"] main:has(#profile-form) :is(.profile-card, #recent-orders) {
+  background-color: #f4f6f5;
+  border-color: var(--profile-border);
+  box-shadow: 0 8px 24px -8px rgb(26 54 82 / 24%);
+}
+
+html[data-theme="light"] main:has(#profile-form) .border-zinc-800 {
+  border-color: var(--profile-border);
+}
+
+html[data-theme="light"] main:has(#profile-form) :is(.text-zinc-400, .profile-muted) {
+  color: var(--profile-muted);
+}
+
+html[data-theme="light"] main:has(#profile-form) :is(#profile-display-name, .profile-card p.font-semibold) {
+  color: var(--profile-text);
+}
+
+html[data-theme="light"] #profile-form input {
+  background-color: #fff;
+  border-color: var(--profile-border);
+  color: var(--profile-text);
+}
+
+html[data-theme="light"] #profile-form input:focus {
+  border-color: #57758e;
+  box-shadow: 0 0 0 2px rgb(87 117 142 / 22%);
+}
+
+html[data-theme="light"] main:has(#profile-form) :is(#recent-orders thead, #profile-initials) {
+  background-color: #e7edf3;
+  color: var(--profile-text);
+}
+
+html[data-theme="light"] main:has(#profile-form) a[class~="text-[#c6f135]"] {
+  color: #C6f135;
+}
+
+html[data-theme="light"] #sign-out {
+  color: #a92835;
+}
+
+html[data-theme="light"] main:has(#profile-form):not(:has(#recent-orders:target)) nav a[href="#personal-information"],
+html[data-theme="light"] main:has(#recent-orders:target) nav a[href="#recent-orders"] {
+  background-color: #e9f2ce;
+  color: #c6f135;
+}
+
+html[data-theme="light"] a.shop-again {
+  background-color: #cedbe0;
+  border: 1px solid #dce3ea;
+  color: #141b21;
+  box-shadow: 0 1px 2px rgb(20 27 33 / 45%);
+}
+
+html[data-theme="light"] a.shop-again:hover {
+  background-color: #e7edf3;
+  border-color: #c6f135;
 }

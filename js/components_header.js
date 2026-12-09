@@ -24,14 +24,33 @@ export function Header() {
 
       <div class="flex shrink-0 items-center gap-2">
       
-        <a href="wishlist.html" class="header-action inline-flex min-h-[46px] items-center gap-2 rounded-2xl border border-[#30363b] bg-[#1c2024] px-3.5 py-2 text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
-          <span>♡</span> 
-          <span id="favorite-count" class="header-accent w-[2ch] shrink-0 text-center tabular-nums font-bold text-[#c6f135]">0</span>
+        <a href="wishlist.html" aria-label="Wishlist" class="header-action hidden h-10 items-center gap-1 rounded-xl border border-[#30363b] bg-[#1c2024] px-1.5 text-sm font-semibold text-white hover:border-[#c6f135] xl:inline-flex xl:h-[46px] xl:gap-2 xl:px-3.5 xl:text-base">
+          <span aria-hidden="true">♡</span>
+          <span id="favorite-count" class="header-accent w-[2ch] text-center tabular-nums text-[#c6f135]">0</span>
         </a>
         <a href="cart.html" class="header-action inline-flex min-h-[46px] items-center gap-2 rounded-2xl border border-[#30363b] bg-[#1c2024] px-3.5 py-2 text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">🛒 <span id="cart-count" class="header-accent w-[2ch] shrink-0 text-center tabular-nums font-bold text-[#c6f135]">0</span></a>
         
         <button id="theme-toggle" type="button" aria-label="Toggle theme" class="header-action inline-flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-2xl border border-[#30363b] bg-[#1c2024] text-base text-white hover:border-[#c6f135]">☼</button>
-        <a href="auth.html" class="header-action inline-flex min-h-[46px] items-center gap-2 rounded-2xl border border-[#30363b] bg-[#1c2024] px-3.5 py-2 text-base font-semibold text-white no-underline transition hover:border-[#c6f135]"><span>Account</span></a>
+        <a href="auth.html" class="header-action hidden h-[46px] items-center rounded-xl border border-[#30363b] bg-[#1c2024] px-3.5 font-semibold text-white hover:border-[#c6f135] xl:inline-flex">Account</a>
+
+        <details class="relative xl:hidden">
+            <summary aria-label="Site menu" class="header-action flex h-[46px] w-[46px] shrink-0 cursor-pointer list-none items-center justify-center rounded-xl border border-[#30363b] bg-[#1c2024] text-white">
+              <span aria-hidden="true">☰</span>
+            </summary>
+
+            <nav aria-label="Mobile navigation" class="header-action absolute right-0 top-full z-50 mt-2 max-h-[65vh] w-52 overflow-y-auto rounded-xl border border-[#30363b] bg-[#1b1f21] p-2 text-sm shadow-lg">
+              <a href="index.html" class="block rounded-lg px-3 py-2">Home</a>
+              <a href="shop.html" class="block rounded-lg px-3 py-2">Shop</a>
+              <a href="vitamins.html" class="block rounded-lg px-3 py-2">Vitamins</a>
+              <a href="supplements.html" class="block rounded-lg px-3 py-2">Supplements</a>
+              <a href="sportswear.html" class="block rounded-lg px-3 py-2">Sportswear</a>
+              <a href="equipment.html" class="block rounded-lg px-3 py-2">Equipment</a>
+              <a href="accessories.html" class="block rounded-lg px-3 py-2">Accessories</a>
+              <a href="auth.html" class="block rounded-lg px-3 py-2">Account</a>
+              <a href="wishlist.html" class="block rounded-lg px-3 py-2">Wishlist</a>
+              <a href="auth.html" class="block rounded-lg px-3 py-2">Account</a>
+            </nav>
+          </details>
 
       </div>
 
