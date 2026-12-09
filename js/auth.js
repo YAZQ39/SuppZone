@@ -1,11 +1,11 @@
 const sessionKey = "suppzone_demo_user";
 const profileKey = "suppzone_demo_profile";
-const demoPassword = "SuppZone123!";
+const demoPassword = "SuppZone123";
 const defaultProfile = {
-    "first-name": "Demo",
-    "last-name": "Customer",
-    email: "demo@suppzone.test",
-    phone: ""
+    "first-name": "SUPPZONE",
+    "last-name": "ADMIN",
+    email: "admin@suppzone.test",
+    phone: "+1 (000) 000-0000",
 };
 
 const loginForm = document.getElementById("login-form");
