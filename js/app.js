@@ -34,38 +34,28 @@ if (!checkoutPages.includes(currentPage) && !isReactCheckout) {
     window.addEventListener("pageshow", resetCheckout);
 }
 
-for (const link of document.querySelectorAll("#site-header nav a")) {
-  const isActive = link.getAttribute("href") === currentPage;
-
-  link.classList.remove("text-[#c6f135]", "text-[#a0a5ac]");
-
-  if (isActive) {
-    link.classList.add("text-[#c6f135]");
-  } else {
-    link.classList.add("text-[#a0a5ac]");
-  }
-}
-
-
 import { Footer } from "../src/components/footer.jsx";
 mountComponent("site-footer", Footer);
 
 //theme toggle
 
+const currentPath = window.location.pathname === "/"
+    ? "/index.html"
+    : window.location.pathname;
+
 const navLinks = document.querySelectorAll("#site-header nav a");
 
-for (let i = 0; i < navLinks.length; i++) {
-  const link = navLinks[i];
-  const linkPage = link.getAttribute("href");
+for (const link of navLinks) {
+    link.classList.remove("text-[#c6f135]", "text-[#a0a5ac]");
 
-  link.classList.remove("text-[#c6f135]", "text-[#a0a5ac]");
-
-  if (linkPage === currentPage) {
-    link.classList.add("text-[#c6f135]");
-    link.setAttribute("aria-current", "page");
-  } else {
-    link.classList.add("text-[#a0a5ac]");
-  }
+    if (link.pathname === currentPath) {
+        link.classList.remove("hover:text-white");
+        link.classList.add("text-[#c6f135]");
+        link.setAttribute("aria-current", "page");
+    } else {
+        link.classList.add("text-[#a0a5ac]");
+        link.removeAttribute("aria-current");
+    }
 }
 
 const themeButton = document.getElementById("theme-toggle");
@@ -471,7 +461,7 @@ function renderFavorite() {
             saveFavorite(remaining);
             renderFavorite();
         });
-        
+
         list.append(row);
     }
 
