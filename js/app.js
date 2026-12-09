@@ -1,8 +1,21 @@
 // Header & Footer functions
 
-import { Header } from "./components_header.js";
-document.querySelector("#site-header").innerHTML = Header();
+import { createElement } from "react";
+import { createRoot } from "react-dom/client";
+import { flushSync } from "react-dom";
+import { Header } from "../src/components/header.jsx";
 
+function mountComponent(id, Component) {
+    const container = document.getElementById(id);
+
+    if (container && !container.firstElementChild) {
+        flushSync(function () {
+            createRoot(container).render(createElement(Component));
+        });
+    }
+}
+
+mountComponent("site-header", Header);
 
 const currentPage = window.location.pathname.split("/").pop() || "index.html";
 
@@ -32,8 +45,8 @@ for (const link of document.querySelectorAll("#site-header nav a")) {
 }
 
 
-import { Footer } from "./components_footer.js";
-document.querySelector("#site-footer").innerHTML = Footer();
+import { Footer } from "../src/components/footer.jsx";
+mountComponent("site-footer", Footer);
 
 //theme toggle
 
@@ -133,11 +146,17 @@ for (const card of document.querySelectorAll("article[data-product-id]")) {
     }
 
     for (const link of card.querySelectorAll("[data-product-link]")) {
-        link.href = `product.html?id=${encodeURIComponent(product.id)}`;
+      let productPage = "product.html";
 
-        if (link.hasAttribute("aria-label")) {
-            link.setAttribute("aria-label", `View ${product.name}`);
-        }
+      if (currentPage === "index.html") {
+        productPage = "/product";
+      }
+
+      link.href = "/product?id=" + encodeURIComponent(id);
+
+      if (link.hasAttribute("aria-label")) {
+        link.setAttribute("aria-label", `View ${product.name}`);
+      }
     }
 
     const onSale = product.originalPrice > product.price;
@@ -177,7 +196,7 @@ for (const card of document.querySelectorAll("article[data-product-id]")) {
 
 //create cart count
 
-import { readCart, saveCart, MAX_CART_QUANTITY } from "./services_storage.js";
+import { readCart, saveCart, MAX_CART_QUANTITY } from "../src/services/services_storage.js";
 
 const cartProducts = new Map();
 
@@ -223,7 +242,7 @@ function renderCart() {
 
       const name = row.querySelector("[data-cart-name]");
       name.textContent = product.name;
-      name.href = `product.html?id=${encodeURIComponent(item.id)}`;
+      name.href = "/product?id=" + encodeURIComponent(item.id);
 
       const details = [];
       if (product.brand) details.push(product.brand);
@@ -358,7 +377,7 @@ renderCart();
 
 //create favorite count
 
-import { readFavorite, saveFavorite } from "./services_storage.js";
+import { readFavorite, saveFavorite } from "../src/services/services_storage.js";
 
 const favoriteButtons = document.querySelectorAll(
     'button[data-product-action="wishlist"]'
@@ -407,7 +426,7 @@ function renderFavorite() {
         const row = document.createElement("p");
         const link = document.createElement("a");
 
-        link.href = `product.html?id=${encodeURIComponent(id)}`;
+        link.href = "/product?id=" + encodeURIComponent(id);
         link.textContent = `${product.name} — ₪${product.price.toFixed(2)}`;
         row.append(link);
         list.append(row);
