@@ -47,7 +47,7 @@
                         <div class="space-y-4">
 
                             <div>
-                                <label for="login-email" class="mb-2 block text-sm font-semibold text-[#e5e7e8]">Email</label>
+                                <label for="login-email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Enter an email address like name@example.com" class="mb-2 block text-sm font-semibold text-[#e5e7e8]">Email</label>
 
                                 <input id="login-email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required class="min-h-12 w-full rounded-lg border border-[#30363b] bg-[#101214] px-4 py-3 text-sm text-white outline-none transition placeholder:text-[#737b83] focus:border-[#c6f135]">
                             </div>
@@ -83,18 +83,19 @@
                             <div>
                                 <label for="register-email" class="mb-2 block text-sm font-semibold text-[#e5e7e8]"> Email </label>
 
-                                <input id="register-email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required class="min-h-12 w-full rounded-lg border border-[#30363b] bg-[#101214] px-4 py-3 text-sm text-white outline-none transition placeholder:text-[#737b83] focus:border-[#c6f135]">
+                                <input id="register-email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Enter an email address like name@example.com" class="min-h-12 w-full rounded-lg border border-[#30363b] bg-[#101214] px-4 py-3 text-sm text-white outline-none transition placeholder:text-[#737b83] focus:border-[#c6f135]">
                             </div>
 
                             <div>
-                                <label for="register-password" class="mb-2 block text-sm font-semibold text-[#e5e7e8]"> Password </label>
+                                <label for="register-password" minlength="8" class="mb-2 block text-sm font-semibold text-[#e5e7e8]"> Password </label>
 
                                 <input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="Create a password" required class="min-h-12 w-full rounded-lg border border-[#30363b] bg-[#101214] px-4 py-3 text-sm text-white outline-none transition placeholder:text-[#737b83] focus:border-[#c6f135]">
                             </div>
 
                         </div>
 
-                        <button type="button" class="mt-6 min-h-12 w-full rounded-lg bg-[#c6f135] px-4 py-3 text-sm font-black uppercase tracking-wide text-[#101214] transition hover:brightness-95">Create account </button>
+                        <button type="submit" class="mt-6 min-h-12 w-full rounded-lg bg-[#c6f135] px-4 py-3 text-sm font-black uppercase tracking-wide text-[#101214] transition hover:brightness-95">Create account </button>
+                        <p id="register-message" role="alert" class="mt-3 text-sm text-red-400"></p>
                     </form>
 
                 </section>

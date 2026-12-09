@@ -15,21 +15,35 @@ const discountKey = "suppzone_checkout_discount";
 const discountInput = document.getElementById("discount-code");
 const discountButton = document.getElementById("apply-discount");
 const discountMessage = document.getElementById("discount-message");
-const discountHint = discountMessage?.textContent.trim() ?? "";
+let discountHint = "";
+
+if (discountMessage) {
+    discountHint = discountMessage.textContent.trim();
+}
 
 function formatPrice(agorot) {
     return `₪${(agorot / 100).toFixed(2)}`;
 }
 
 function renderOrderSummary() {
-  orderItems?.replaceChildren();
+  if (orderItems) {
+    orderItems.replaceChildren();
+  }
 
   let itemCount = 0;
   let subtotal = 0;
 
   for (const item of readCart()) {
-    const product = products.find((product) => product.id === item.id);
-    if (!product?.name?.trim() || !Number.isFinite(product.price)) continue;
+    let product = null;
+
+    for (const entry of products) {
+      if (entry.id === item.id) {
+        product = entry;
+        break;
+      }
+    }
+
+    if (!product || !product.name || !product.name.trim() || !Number.isFinite(product.price)) continue;
 
     const lineTotal = Math.round(product.price * 100) * item.quantity;
     itemCount += item.quantity;
@@ -53,11 +67,22 @@ function renderOrderSummary() {
   }
 
   const delivery = document.querySelector('input[name="delivery"]:checked');
-  const method =
-    delivery?.value ?? sessionStorage.getItem(deliveryKey) ?? "standard";
-  if (delivery) sessionStorage.setItem(deliveryKey, method);
+  let method = "standard";
 
-  const shipping = itemCount > 0 ? (shippingPrices[method] ?? 0) : 0;
+  if (delivery) {
+    method = delivery.value;
+    sessionStorage.setItem(deliveryKey, method);
+  } else {
+    const savedMethod = sessionStorage.getItem(deliveryKey);
+    if (savedMethod !== null) {
+      method = savedMethod;
+    }
+  }
+
+  let shipping = 0;
+  if (itemCount > 0 && shippingPrices[method] !== undefined) {
+    shipping = shippingPrices[method];
+  }
   const emptyMessage = document.getElementById("empty-order-items");
   if (emptyMessage) emptyMessage.hidden = itemCount > 0;
 
@@ -66,9 +91,10 @@ function renderOrderSummary() {
   document.getElementById("shipping-cost").textContent = formatPrice(shipping);
 
   const discountApplied = sessionStorage.getItem(discountKey) === discountCode;
-  const discount = discountApplied
-    ? Math.round((subtotal * discountPercent) / 100)
-    : 0;
+  let discount = 0;
+  if (discountApplied) {
+    discount = Math.round((subtotal * discountPercent) / 100);
+  }
   const discountedSubtotal = subtotal - discount;
   const tax = Math.round((discountedSubtotal * taxPercent) / 100);
   const total = discountedSubtotal + shipping + tax;
@@ -76,16 +102,22 @@ function renderOrderSummary() {
   const taxOutput = document.getElementById("tax");
   if (taxOutput) taxOutput.textContent = formatPrice(tax);
 
-  document.getElementById("discount").textContent =
-    discount > 0 ? `−${formatPrice(discount)}` : formatPrice(0);
+  const discountOutput = document.getElementById("discount");
+  if (discount > 0) {
+    discountOutput.textContent = "−" + formatPrice(discount);
+  } else {
+    discountOutput.textContent = formatPrice(0);
+  }
 
   if (discountMessage) {
     delete discountMessage.dataset.state;
 
-    discountMessage.textContent = discountApplied
-        ? `${discountCode} applied. Clear the field and select Apply to remove it.`
-        : discountHint;
-}
+    if (discountApplied) {
+      discountMessage.textContent = discountCode + " applied. Clear the field and select Apply to remove it.";
+    } else {
+      discountMessage.textContent = discountHint;
+    }
+  }
 
   document.getElementById("order-total").textContent = formatPrice(total);
 }
@@ -99,12 +131,13 @@ for (const option of deliveryOptions) {
 
 function restoreDiscountInput() {
     if (discountInput) {
-        discountInput.value = sessionStorage.getItem(discountKey) ?? "";
+        const savedCode = sessionStorage.getItem(discountKey);
+        discountInput.value = savedCode || "";
     }
 }
 
 if (discountInput && discountButton) {
-    discountButton.addEventListener("click", () => {
+    discountButton.addEventListener("click", function () {
         const code = discountInput.value.trim().toUpperCase();
 
         if (code && code !== discountCode) {
@@ -123,7 +156,7 @@ if (discountInput && discountButton) {
         renderOrderSummary();
     });
 
-    discountInput.addEventListener("keydown", event => {
+    discountInput.addEventListener("keydown", function (event) {
         if (event.key === "Enter") {
             event.preventDefault();
             discountButton.click();
@@ -131,14 +164,17 @@ if (discountInput && discountButton) {
     });
 }
 
-window.addEventListener("pageshow", event => {
+window.addEventListener("pageshow", function (event) {
     if (!event.persisted) return;
 
     const startFresh = sessionStorage.getItem(deliveryKey) === null;
 
-    setTimeout(() => {
+    setTimeout(function () {
         if (startFresh) {
-            document.getElementById("checkout-form")?.reset();
+            const form = document.getElementById("checkout-form");
+            if (form) {
+                form.reset();
+            }
         }
 
         restoreDiscountInput();
@@ -158,35 +194,42 @@ const infoFields = [
 
 function readCheckoutInfo() {
     try {
-        return JSON.parse(sessionStorage.getItem(checkoutInfoKey) ?? "null");
+        const savedInfo = sessionStorage.getItem(checkoutInfoKey);
+        if (savedInfo === null) {
+            return null;
+        }
+        return JSON.parse(savedInfo);
     } catch {
         return null;
     }
 }
 
-const infoForm = deliveryOptions.length > 0
-    ? document.getElementById("checkout-form")
-    : null;
+let infoForm = null;
+if (deliveryOptions.length > 0) {
+    infoForm = document.getElementById("checkout-form");
+}
 
 if (infoForm) {
   const savedInfo = readCheckoutInfo();
 
   for (const name of infoFields) {
-    if (typeof savedInfo?.[name] === "string") {
+    if (savedInfo && typeof savedInfo[name] === "string") {
       infoForm.elements.namedItem(name).value = savedInfo[name];
     }
   }
 
-  infoForm.addEventListener("submit", () => {
+  infoForm.addEventListener("submit", function () {
     const info = {};
 
     for (const name of infoFields) {
       info[name] = infoForm.elements.namedItem(name).value.trim();
     }
 
-    const method =
-      document.querySelector('input[name="delivery"]:checked')?.value ??
-      "standard";
+    const selectedDelivery = document.querySelector('input[name="delivery"]:checked');
+    let method = "standard";
+    if (selectedDelivery) {
+      method = selectedDelivery.value;
+    }
 
     sessionStorage.setItem(deliveryKey, method);
     sessionStorage.setItem(checkoutInfoKey, JSON.stringify(info));
@@ -210,20 +253,24 @@ function renderDeliveryDetails() {
 
   recipient.textContent = [info["first-name"], info["last-name"]].join(" ");
 
-  address.textContent = [
+  const addressParts = [
     info.address,
     info["Address 2"],
     info.city,
     info["postal-code"],
     info.country,
-  ]
-    .filter(Boolean)
-    .join(", ");
+  ];
+  const filledParts = [];
+  for (const part of addressParts) {
+    if (part) filledParts.push(part);
+  }
+  address.textContent = filledParts.join(", ");
 
-  delivery.textContent =
-    sessionStorage.getItem(deliveryKey) === "express"
-      ? "Express delivery"
-      : "Standard delivery";
+  if (sessionStorage.getItem(deliveryKey) === "express") {
+    delivery.textContent = "Express delivery";
+  } else {
+    delivery.textContent = "Standard delivery";
+  }
 }
 
 renderDeliveryDetails();

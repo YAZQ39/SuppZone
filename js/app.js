@@ -19,12 +19,17 @@ if (!checkoutPages.includes(currentPage)) {
     window.addEventListener("pageshow", resetCheckout);
 }
 
-document.querySelectorAll("#site-header nav a").forEach((link) => {
+for (const link of document.querySelectorAll("#site-header nav a")) {
   const isActive = link.getAttribute("href") === currentPage;
 
   link.classList.remove("text-[#c6f135]", "text-[#a0a5ac]");
-  link.classList.add(isActive ? "text-[#c6f135]" : "text-[#a0a5ac]");
-});
+
+  if (isActive) {
+    link.classList.add("text-[#c6f135]");
+  } else {
+    link.classList.add("text-[#a0a5ac]");
+  }
+}
 
 
 import { Footer } from "./components_footer.js";
@@ -90,19 +95,35 @@ themeButton.addEventListener("click", function () {
 import { products } from "./data_products.js";
 
 for (const card of document.querySelectorAll("article[data-product-id]")) {
-    const product = products.find(item => item.id === card.dataset.productId);
-    if (!product?.name?.trim() || !Number.isFinite(product.price)) continue;
+    let product = null;
 
-    const get = field => card.querySelector(`[data-product-${field}]`);
+    for (const item of products) {
+        if (item.id === card.dataset.productId) {
+            product = item;
+            break;
+        }
+    }
+
+    if (!product || !product.name || !product.name.trim() || !Number.isFinite(product.price)) continue;
+
+    function get(field) {
+        return card.querySelector("[data-product-" + field + "]");
+    }
 
     function setText(field, value) {
         const element = get(field);
-        if (element) element.textContent = value;
+        if (element) {
+            if (value === undefined || value === null) {
+                element.textContent = "";
+            } else {
+                element.textContent = value;
+            }
+        }
     }
 
     setText("name", product.name);
-    setText("brand", product.brand ?? "");
-    setText("category", product.category ?? "");
+    setText("brand", product.brand);
+    setText("category", product.category);
     setText("price", `₪${product.price.toFixed(2)}`);
 
     const image = get("image");
@@ -131,7 +152,11 @@ for (const card of document.querySelectorAll("article[data-product-id]")) {
     if (sale) sale.hidden = !onSale;
 
     const ratingRow = get("rating-row");
-    const rating = product.rating ?? 0;
+    let rating = product.rating;
+
+    if (rating === undefined || rating === null) {
+        rating = 0;
+    }
 
     if (ratingRow) {
         ratingRow.hidden = rating <= 0;
@@ -141,7 +166,11 @@ for (const card of document.querySelectorAll("article[data-product-id]")) {
             const stars = Math.min(5, Math.round(rating));
             setText("stars", "★".repeat(stars) + "☆".repeat(5 - stars));
             setText("rating", rating.toFixed(1));
-            setText("review-count", `(${product.reviewCount ?? 0})`);
+            let reviewCount = product.reviewCount;
+            if (reviewCount === undefined || reviewCount === null) {
+                reviewCount = 0;
+            }
+            setText("review-count", "(" + reviewCount + ")");
         }
     }
 }
@@ -150,15 +179,25 @@ for (const card of document.querySelectorAll("article[data-product-id]")) {
 
 import { readCart, saveCart, MAX_CART_QUANTITY } from "./services_storage.js";
 
-const cartProducts = new Map(
-    products
-        .filter(product => product.name?.trim() && Number.isFinite(product.price))
-        .map(product => [product.id, product])
-);
+const cartProducts = new Map();
+
+for (const product of products) {
+    if (product.name && product.name.trim() && Number.isFinite(product.price)) {
+        cartProducts.set(product.id, product);
+    }
+}
 
 function renderCart() {
-    const cart = readCart().filter(item => cartProducts.has(item.id));
-    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const cart = [];
+    let count = 0;
+
+    for (const item of readCart()) {
+        if (cartProducts.has(item.id)) {
+            cart.push(item);
+            count += item.quantity;
+        }
+    }
+
     const badge = document.getElementById("cart-count");
 
     if (badge) badge.textContent = count;
@@ -186,12 +225,10 @@ function renderCart() {
       name.textContent = product.name;
       name.href = `product.html?id=${encodeURIComponent(item.id)}`;
 
-      row.querySelector("[data-cart-meta]").textContent = [
-        product.brand,
-        product.category,
-      ]
-        .filter(Boolean)
-        .join(" · ");
+      const details = [];
+      if (product.brand) details.push(product.brand);
+      if (product.category) details.push(product.category);
+      row.querySelector("[data-cart-meta]").textContent = details.join(" · ");
 
       row.querySelector("[data-cart-unit-price]").textContent =
         `₪${product.price.toFixed(2)}`;
@@ -203,11 +240,21 @@ function renderCart() {
 
       for (const button of row.querySelectorAll("[data-cart-quantity-step]")) {
         const step = Number(button.dataset.cartQuantityStep);
-        button.disabled = step === -1 ? item.quantity <= 1 : item.quantity >= MAX_CART_QUANTITY;
+        if (step === -1) {
+          button.disabled = item.quantity <= 1;
+        } else {
+          button.disabled = item.quantity >= MAX_CART_QUANTITY;
+        }
 
-        button.addEventListener("click", () => {
+        button.addEventListener("click", function () {
           const updatedCart = readCart();
-          const cartItem = updatedCart.find((entry) => entry.id === item.id);
+          let cartItem = null;
+          for (const entry of updatedCart) {
+            if (entry.id === item.id) {
+              cartItem = entry;
+              break;
+            }
+          }
           if (!cartItem) return;
 
           const nextQuantity = cartItem.quantity + step;
@@ -225,8 +272,11 @@ function renderCart() {
         `Remove ${product.name} from cart`,
       );
 
-      removeButton.addEventListener("click", () => {
-        const updatedCart = readCart().filter((entry) => entry.id !== item.id);
+      removeButton.addEventListener("click", function () {
+        const updatedCart = [];
+        for (const entry of readCart()) {
+          if (entry.id !== item.id) updatedCart.push(entry);
+        }
         saveCart(updatedCart);
         renderCart();
       });
@@ -250,37 +300,52 @@ function showShopToast(message, action) {
 
     window.clearTimeout(shopToastTimer);
     
-    shopToast.dataset.kind = action === "cart" ? "cart" : "wishlist";
+    if (action === "cart") {
+        shopToast.dataset.kind = "cart";
+    } else {
+        shopToast.dataset.kind = "wishlist";
+    }
     shopToast.hidden = false;
     shopToastMessage.textContent = message;
     shopToastCart.hidden = action !== "cart";
     shopToastWishlist.hidden = action !== "wishlist";
 
-    shopToastTimer = window.setTimeout(() => {
+    shopToastTimer = window.setTimeout(function () {
         shopToast.hidden = true;
     }, 4500);
 }
 
 for (const button of document.querySelectorAll('[data-product-action="add-to-cart"]')) {
     const card = button.closest("[data-product-id]");
-    const id = card?.dataset.productId;
+    let id;
+    if (card) id = card.dataset.productId;
 
     button.disabled = !cartProducts.has(id);
     if (button.disabled) continue;
 
-    button.addEventListener("click", () => {
+    button.addEventListener("click", function () {
         const quantityInput = card.querySelector("#product-quantity");
         if (quantityInput && !quantityInput.reportValidity()) return;
 
-        const quantity = quantityInput?.valueAsNumber || 1;
+        let quantity = 1;
+        if (quantityInput && quantityInput.valueAsNumber) {
+          quantity = quantityInput.valueAsNumber;
+        }
+
         const cart = readCart();
-        const item = cart.find(entry => entry.id === id);
+        let item = null;
+        for (const entry of cart) {
+          if (entry.id === id) {
+            item = entry;
+            break;
+          }
+        }
         if (item && item.quantity >= MAX_CART_QUANTITY) return;
 
         if (item) {
           item.quantity = Math.min(item.quantity + quantity, MAX_CART_QUANTITY);
         } else {
-          cart.push({ id, quantity: Math.min(quantity, MAX_CART_QUANTITY) });
+          cart.push({ id: id, quantity: Math.min(quantity, MAX_CART_QUANTITY) });
         }
 
         saveCart(cart);
@@ -300,13 +365,21 @@ const favoriteButtons = document.querySelectorAll(
 );
 
 function renderFavorite() {
-    const ids = readFavorite().filter(id => cartProducts.has(id));
+    const ids = [];
+
+    for (const id of readFavorite()) {
+        if (cartProducts.has(id)) ids.push(id);
+    }
+
     const badge = document.getElementById("favorite-count");
 
     if (badge) badge.textContent = ids.length;
 
     for (const button of favoriteButtons) {
-        const id = button.closest("[data-product-id]")?.dataset.productId;
+        const card = button.closest("[data-product-id]");
+        let id;
+        if (card) id = card.dataset.productId;
+
         const isFavorite = ids.includes(id);
 
         button.disabled = !cartProducts.has(id);
@@ -314,8 +387,13 @@ function renderFavorite() {
 
         const heart = button.querySelector("[data-wishlist-heart]");
         if (heart) {
-            heart.textContent = isFavorite ? "♥" : "♡";
-            heart.classList.toggle("text-red-500", isFavorite);
+            if (isFavorite) {
+                heart.textContent = "♥";
+                heart.classList.add("text-red-500");
+            } else {
+                heart.textContent = "♡";
+                heart.classList.remove("text-red-500");
+            }
         }
     }
 
@@ -339,17 +417,25 @@ function renderFavorite() {
 }
 
 for (const button of favoriteButtons) {
-    button.addEventListener("click", () => {
-        const id = button.closest("[data-product-id]")?.dataset.productId;
+    button.addEventListener("click", function () {
+        const card = button.closest("[data-product-id]");
+        let id;
+        if (card) id = card.dataset.productId;
+
         if (!cartProducts.has(id)) return;
 
         const ids = readFavorite();
 
         if (ids.includes(id)) {
-          saveFavorite(ids.filter((savedId) => savedId !== id));
+          const updatedIds = [];
+          for (const savedId of ids) {
+            if (savedId !== id) updatedIds.push(savedId);
+          }
+          saveFavorite(updatedIds);
           showShopToast("Removed from your wishlist.");
         } else {
-          saveFavorite([...ids, id]);
+          ids.push(id);
+          saveFavorite(ids);
           showShopToast("Saved to your wishlist.", "wishlist");
         }
 

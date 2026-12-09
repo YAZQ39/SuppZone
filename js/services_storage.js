@@ -4,16 +4,29 @@ export const MAX_CART_QUANTITY = 10;
 
 export function readCart() {
     try {
-      const cart = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+        const cart = JSON.parse(localStorage.getItem(storageKey));
 
-      if (!Array.isArray(cart)) return [];
+        if (!Array.isArray(cart)) {
+            return [];
+        }
 
-      return cart.filter(
-          (item) => typeof item?.id === "string" && Number.isSafeInteger(item.quantity) && item.quantity > 0,
-        )
-        .map((item) => ({...item,quantity: Math.min(item.quantity, MAX_CART_QUANTITY),}));
+        const validItems = [];
+
+        for (const item of cart) {
+            if (item && typeof item.id === "string" &&
+                Number.isSafeInteger(item.quantity) && item.quantity > 0) {
+
+                if (item.quantity > MAX_CART_QUANTITY) {
+                    item.quantity = MAX_CART_QUANTITY;
+                }
+
+                validItems.push(item);
+            }
+        }
+
+        return validItems;
     } catch {
-      return [];
+        return [];
     }
 }
 
@@ -26,10 +39,18 @@ const favoriteKey = "suppzone_wishlist";
 
 export function readFavorite() {
     try {
-        const ids = JSON.parse(localStorage.getItem(favoriteKey) ?? "[]");
+        const ids = JSON.parse(localStorage.getItem(favoriteKey));
 
         if (Array.isArray(ids)) {
-            return [...new Set(ids.filter(id => typeof id === "string"))];
+            const favorites = [];
+
+            for (const id of ids) {
+                if (typeof id === "string" && !favorites.includes(id)) {
+                    favorites.push(id);
+                }
+            }
+
+            return favorites;
         }
     } catch {
         return [];
