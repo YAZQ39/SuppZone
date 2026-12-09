@@ -9,6 +9,15 @@ html[data-theme="light"] #site-header {
   --header-border: #dce6ec;
 }
 
+#site-header a.header-action[aria-current="page"] {
+  color: #c6f135;
+  border-color: #c6f135;
+}
+
+html[data-theme="light"] #site-header a.header-action[aria-current="page"] {
+  color: #c6f135;
+}
+
 html[data-theme="light"] #site-header header {
   background-color: #a1c6e5;
 }

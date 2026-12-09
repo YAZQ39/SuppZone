@@ -48,7 +48,7 @@ const navLinks = document.querySelectorAll("#site-header nav a");
 for (const link of navLinks) {
     link.classList.remove("text-[#c6f135]", "text-[#a0a5ac]");
 
-    if (link.pathname === currentPath) {
+    if (link.pathname === currentPath || (link.pathname === "/auth" && currentPath === "/profile")) {
         link.classList.remove("hover:text-white");
         link.classList.add("text-[#c6f135]");
         link.setAttribute("aria-current", "page");
@@ -56,6 +56,17 @@ for (const link of navLinks) {
         link.classList.add("text-[#a0a5ac]");
         link.removeAttribute("aria-current");
     }
+}
+
+const accountLink = document.querySelector('#site-header a.header-action[href="/auth"]');
+const cartLink = document.querySelector('#site-header a.header-action[href="/cart.html"]');
+
+if (accountLink && (currentPath === "/auth" || currentPath === "/profile")) {
+    accountLink.setAttribute("aria-current", "page");
+}
+
+if (cartLink && currentPath === "/cart.html") {
+    cartLink.setAttribute("aria-current", "page");
 }
 
 const themeButton = document.getElementById("theme-toggle");
