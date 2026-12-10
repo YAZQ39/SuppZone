@@ -13,6 +13,7 @@ import { CheckoutInfo } from "./pages/CheckoutInfo.jsx";
 import { CheckoutReview } from "./pages/CheckoutReview.jsx";
 import { CheckoutPayment } from "./pages/CheckoutPayment.jsx";
 import { CheckoutConfirmation } from "./pages/CheckoutConfirmation.jsx";
+import { Contact } from "./pages/Contact.jsx";
 
 function App() {
     useEffect(function () {
@@ -35,6 +36,7 @@ function App() {
                 <Route path="/checkout/review" element={<CheckoutReview />} />
                 <Route path="/checkout/payment" element={<CheckoutPayment />} />
                 <Route path="/checkout/confirmation" element={<CheckoutConfirmation />} />
+                <Route path="/contact-us" element={<Contact />} />
             </Routes>
 
             <div id="site-footer">

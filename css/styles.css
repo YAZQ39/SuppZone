@@ -490,3 +490,53 @@ html[data-theme="light"] a.shop-again:hover {
   background-color: #e7edf3;
   border-color: #c6f135;
 }
+
+/*contact page styles*/
+
+html[data-theme="light"] .contact-page {
+  color: #141b21;
+}
+
+html[data-theme="light"] .contact-page h1 span {
+  color: #c6f135;
+  text-shadow: 0 1px 2px rgb(20 27 33 / 55%);
+}
+
+html[data-theme="light"] .contact-page :is(section:has(> form), aside > div) {
+  background-color: #f4f6f5;
+  border-color: #dce3ea;
+  box-shadow: 0 8px 24px -8px rgb(26 54 82 / 24%);
+}
+
+html[data-theme="light"] .contact-page p:is(.text-gray-300, .text-gray-400) {
+  color: #5f6873;
+}
+
+html[data-theme="light"] .contact-page :is(label) {
+  color: #141b21;
+}
+
+html[data-theme="light"] .contact-page :is( aside h3, aside a) {
+  color: #c6f135;
+}
+
+html[data-theme="light"] .contact-page form :is(input, select, textarea) {
+  background-color: #fff;
+  border-color: #c6d0d9;
+  color: #141b21;
+  color-scheme: light;
+}
+
+html[data-theme="light"] .contact-page form :is(input, textarea)::placeholder {
+  color: #6b7683;
+}
+
+html[data-theme="light"] .contact-page form :is(input, select, textarea):focus {
+  border-color: #57758e;
+  box-shadow: 0 0 0 2px rgb(87 117 142 / 22%);
+}
+
+html[data-theme="light"] .contact-page button[type="submit"] {
+  background-color: #c6f135;
+  color: #141b21;
+}
