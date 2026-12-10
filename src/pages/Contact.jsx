@@ -113,7 +113,7 @@ export function Contact() {
                             wishlists, or orders?
                         </p>
 
-                        <a href="/about.html#faq" className="clarification inline-block text-sm text-white underline mt-3 hover:text-[#b9f227]">Visit FAQ →</a>
+                        <a href="/about#faq" className="clarification inline-block text-sm text-white underline mt-3 hover:text-[#b9f227]">Visit FAQ →</a>
                     </div>
 
                 </aside>

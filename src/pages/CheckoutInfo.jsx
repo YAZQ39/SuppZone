@@ -47,7 +47,7 @@ export function CheckoutInfo() {
 
     useEffect(function () {
         if (isEmpty) {
-            window.location.replace("/cart.html");
+            window.location.replace("/cart");
         }
     }, [isEmpty]);
 
@@ -121,7 +121,7 @@ export function CheckoutInfo() {
         event.preventDefault();
 
         if (calculateTotals(readCart(), delivery, appliedCode).count === 0) {
-            window.location.replace("/cart.html");
+            window.location.replace("/cart");
             return;
         }
 

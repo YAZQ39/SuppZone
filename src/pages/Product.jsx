@@ -44,21 +44,21 @@ export function Product() {
         return (
             <section id="product-not-found" className="mx-auto w-full max-w-[1250px] px-4 py-16 md:px-5">
                 <h1 className="text-2xl font-bold">Product unavailable</h1>
-                <a href="shop.html" className="clarification mt-4 inline-block text-sm font-bold text-[#c6f135]">Back to shop</a>
+                <a href="/shop" className="clarification mt-4 inline-block text-sm font-bold text-[#c6f135]">Back to shop</a>
             </section>
         );
     }
 
     const categoryPages = {
-        Vitamins: "vitamins.html",
-        Supplements: "supplements.html",
-        Sportswear: "sportswear.html",
-        Equipment: "equipment.html",
-        Accessories: "accessories.html"
+        Vitamins: "/shop/vitamins",
+        Supplements: "/shop/supplements",
+        Sportswear: "/shop/sport-wear",
+        Equipment: "/shop/equipment",
+        Accessories: "/shop/accessories"
     };
 
     const categoryPage = categoryPages[product.category];
-    const categoryHref = categoryPage || "shop.html";
+    const categoryHref = categoryPage || "/shop";
     const onSale = product.originalPrice > product.price;
     const reviewCount = product.reviewCount || 0;
     const specifications = product.specifications;
@@ -85,9 +85,9 @@ export function Product() {
 
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-[#a0a5ac]">
 
-                <a href="index.html" className="hover:text-[#c6f135]">Home</a>
+                <a href="/" className="hover:text-[#c6f135]">Home</a>
                 <span aria-hidden="true">/</span>
-                <a href="shop.html" className="hover:text-[#c6f135]">Shop</a>
+                <a href="/shop" className="hover:text-[#c6f135]">Shop</a>
 
                 <span id="product-category-crumb" hidden={!categoryPage}>
 

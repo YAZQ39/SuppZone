@@ -54,7 +54,7 @@ export function CheckoutReview() {
 
     useEffect(function () {
         if (isEmpty) {
-            window.location.replace("/cart.html");
+            window.location.replace("/cart");
         } else if (!hasInfo) {
             window.location.replace("/checkout/info");
         }

@@ -125,7 +125,7 @@ export function Profile() {
                     <div className="space-y-2 border-t border-zinc-800 p-4">
                         <p className="text-sm font-semibold">Need help?</p>
                         <p className="text-xs leading-5 text-zinc-400">Our team is here if you have questions about your account.</p>
-                        <a href="about.html" className="clarification inline-block text-xs font-semibold text-[#c6f135] hover:underline">Contact support →</a>
+                        <a href="/about" className="clarification inline-block text-xs font-semibold text-[#c6f135] hover:underline">Contact support →</a>
                     </div>
 
 
@@ -183,7 +183,7 @@ export function Profile() {
                             <h2 id="orders-heading" className="text-xl font-bold">Recent orders</h2>
                             <p className="mt-1 text-sm text-zinc-400">A quick look at your latest purchases.</p>
                             </div>
-                            <a href="index.html" className="shop-again clarification rounded-xl border border-[#30363b] px-4 py-2 text-sm font-semibold text-[#c6f135] no-underline transition hover:border-[#c6f135]">Shop again</a>
+                            <a href="/" className="shop-again clarification rounded-xl border border-[#30363b] px-4 py-2 text-sm font-semibold text-[#c6f135] no-underline transition hover:border-[#c6f135]">Shop again</a>
                         </div>
 
                         <div className="mt-4 overflow-x-auto rounded-lg border border-zinc-800">

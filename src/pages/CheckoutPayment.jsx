@@ -42,7 +42,7 @@ export function CheckoutPayment() {
 
     useEffect(function () {
         if (isEmpty) {
-            window.location.replace("/cart.html");
+            window.location.replace("/cart");
         } else if (needsInfo) {
             window.location.replace("/checkout/info");
         }
@@ -92,7 +92,7 @@ export function CheckoutPayment() {
     const orderTotals = calculateTotals(readCart(), delivery, appliedCode);
 
     if (orderTotals.count === 0) {
-        window.location.replace("/cart.html");
+        window.location.replace("/cart");
         return;
     }
 
@@ -245,7 +245,7 @@ export function CheckoutPayment() {
 
                             <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-gray-300">
                                 <input type="checkbox" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#c5f52b]" />
-                                <span>I agree to the <a href="/terms.html" className="clarification text-[#c5f52b] underline">Terms</a> and <a href="/privacypolicy.html" className="clarification text-[#c5f52b] underline">Privacy Policy</a>.</span>
+                                <span>I agree to the <a href="/terms-of-service" className="clarification text-[#c5f52b] underline">Terms</a> and <a href="/privacy-policy" className="clarification text-[#c5f52b] underline">Privacy Policy</a>.</span>
                             </label>
 
                             <button type="submit" className="mt-5 block w-full rounded-lg bg-[#c5f52b] px-4 py-3.5 text-center text-xs font-black uppercase tracking-wide text-[#101213] no-underline transition hover:bg-[#d4ff45]">Place order</button>

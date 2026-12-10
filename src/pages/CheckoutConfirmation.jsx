@@ -22,7 +22,7 @@ export function CheckoutConfirmation() {
 
     useEffect(function () {
         if (!order) {
-            window.location.replace("/cart.html");
+            window.location.replace("/cart");
             return;
         }
 
@@ -129,7 +129,7 @@ export function CheckoutConfirmation() {
 
             <div>
                 <a href="/">Continue Shopping </a>
-                <a href="/orders.html">View My Orders</a>
+                <a href="/order-history">View My Orders</a>
             </div>
 
         </main>

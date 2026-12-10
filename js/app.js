@@ -17,13 +17,9 @@ function mountComponent(id, Component) {
 
 mountComponent("site-header", Header);
 
-const currentPage = window.location.pathname.split("/").pop() || "index.html";
-
-const checkoutPages = ["checkoutinfo.html", "checkoutrev.html", "checkoutconf.html"];
-
 const isReactCheckout = window.location.pathname.startsWith("/checkout/");
 
-if (!checkoutPages.includes(currentPage) && !isReactCheckout) {
+if (!isReactCheckout) {
     function resetCheckout() {
         sessionStorage.removeItem("suppzone_checkout_info");
         sessionStorage.removeItem("suppzone_checkout_delivery");
@@ -39,9 +35,16 @@ mountComponent("site-footer", Footer);
 
 //theme toggle
 
-const currentPath = window.location.pathname === "/"
-    ? "/index.html"
+const currentPath = window.location.pathname === "/index.html"
+    ? "/"
     : window.location.pathname;
+
+document.body.classList.toggle("wishlist-page", currentPath === "/wishlist");
+
+if (currentPath === "/about" && window.location.hash) {
+    const section = document.getElementById(window.location.hash.slice(1));
+    if (section) section.scrollIntoView();
+}
 
 const navLinks = document.querySelectorAll("#site-header nav a");
 
@@ -59,13 +62,13 @@ for (const link of navLinks) {
 }
 
 const accountLink = document.querySelector('#site-header a.header-action[href="/auth"]');
-const cartLink = document.querySelector('#site-header a.header-action[href="/cart.html"]');
+const cartLink = document.querySelector('#site-header a.header-action[href="/cart"]');
 
 if (accountLink && (currentPath === "/auth" || currentPath === "/profile")) {
     accountLink.setAttribute("aria-current", "page");
 }
 
-if (cartLink && currentPath === "/cart.html") {
+if (cartLink && currentPath === "/cart") {
     cartLink.setAttribute("aria-current", "page");
 }
 
@@ -204,6 +207,20 @@ for (const product of products) {
     }
 }
 
+function cloneItemTemplate(template) {
+    if (template.content.childElementCount > 0) {
+        return template.content.cloneNode(true);
+    }
+
+    const fragment = document.createDocumentFragment();
+
+    for (const item of template.children) {
+        fragment.append(item.cloneNode(true));
+    }
+
+    return fragment;
+}
+
 function renderCart() {
     const cart = [];
     let count = 0;
@@ -236,7 +253,7 @@ function renderCart() {
       const product = cartProducts.get(item.id);
       const lineTotal = product.price * item.quantity;
       subtotal += lineTotal;
-      const row = template.content.cloneNode(true);
+      const row = cloneItemTemplate(template);
 
       const image = row.querySelector("[data-cart-image]");
       if (product.image) {
@@ -428,7 +445,7 @@ function renderFavorite() {
 
     for (const id of ids) {
         const product = cartProducts.get(id);
-        const row = template.content.cloneNode(true);
+        const row = cloneItemTemplate(template);
 
         const name = row.querySelector("[data-wishlist-name]");
         name.href = "/product?id=" + encodeURIComponent(id);

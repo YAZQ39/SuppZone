@@ -13,7 +13,7 @@ export function Home() {
           </p>
 
           <div className="mt-7 flex flex-wrap gap-4">
-            <a href="shop.html" className="rounded-xl bg-[#c6f135] px-5 py-3 font-bold text-[#101214] no-underline transition hover:bg-lime-300">Shop Now</a>
+            <a href="/shop" className="rounded-xl bg-[#c6f135] px-5 py-3 font-bold text-[#101214] no-underline transition hover:bg-lime-300">Shop Now</a>
             <a href="#categories" className="rounded-xl bg-[#30363b] px-5 py-3 font-bold text-white no-underline transition hover:bg-[#4a5055]">Explore Categories</a>
           </div>
         </div>
@@ -34,7 +34,7 @@ export function Home() {
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
-          <a href="vitamins.html" className="group relative flex min-h-[345px] overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] text-white no-underline transition hover:-translate-y-1 hover:border-[#c6f135]">
+          <a href="/shop/vitamins" className="group relative flex min-h-[345px] overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] text-white no-underline transition hover:-translate-y-1 hover:border-[#c6f135]">
             <img alt="Vitamins" src="img\exec-f3d774c9-c089-48e7-82f9-b57804fa4791.png" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"/>
             <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/5"></span>
             <span className="relative z-10 mt-auto flex flex-col items-start gap-2 p-5">
@@ -45,7 +45,7 @@ export function Home() {
             </span>
           </a>
 
-          <a href="supplements.html" className="group relative flex min-h-[345px] overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] text-white no-underline transition hover:-translate-y-1 hover:border-[#c6f135]">
+          <a href="/shop/supplements" className="group relative flex min-h-[345px] overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] text-white no-underline transition hover:-translate-y-1 hover:border-[#c6f135]">
             <img alt="Supplements" src="img\Cinematic Fitness Supplement Still Life-1.png" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"/>
             <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/5"></span>
             <span className="relative z-10 mt-auto flex flex-col items-start gap-2 p-5">
@@ -56,7 +56,7 @@ export function Home() {
             </span>
           </a>
 
-          <a href="sportswear.html" className="group relative flex min-h-[345px] overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] text-white no-underline transition hover:-translate-y-1 hover:border-[#c6f135]">
+          <a href="/shop/sport-wear" className="group relative flex min-h-[345px] overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] text-white no-underline transition hover:-translate-y-1 hover:border-[#c6f135]">
             <img alt="Sportswear" src="img\exec-4d918a82-f56c-4714-927a-4da2d67db85f.png" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"/>
             <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/5"></span>
             <span className="relative z-10 mt-auto flex flex-col items-start gap-2 p-5">
@@ -67,7 +67,7 @@ export function Home() {
             </span>
           </a>
 
-          <a href="equipment.html" className="group relative flex min-h-[345px] overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] text-white no-underline transition hover:-translate-y-1 hover:border-[#c6f135]">
+          <a href="/shop/equipment" className="group relative flex min-h-[345px] overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] text-white no-underline transition hover:-translate-y-1 hover:border-[#c6f135]">
             <img alt="Equipment" src="img\dumbbell-training.jpg" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"/>
             <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/5"></span>
             <span className="relative z-10 mt-auto flex flex-col items-start gap-2 p-5">
@@ -78,7 +78,7 @@ export function Home() {
             </span>
           </a>
 
-          <a href="accessories.html" className="group relative flex min-h-[345px] overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] text-white no-underline transition hover:-translate-y-1 hover:border-[#c6f135]">
+          <a href="/shop/accessories" className="group relative flex min-h-[345px] overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] text-white no-underline transition hover:-translate-y-1 hover:border-[#c6f135]">
             <img alt="Accessories" src="img\sport accessories.jpg" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"/>
             <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/5"></span>
             <span className="relative z-10 mt-auto flex flex-col items-start gap-2 p-5">
@@ -101,7 +101,7 @@ export function Home() {
             <div className="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">POPULAR PICKS</div>
             <h2 className="clarificationtext-2xl font-semibold md:text-3xl">Best sellers</h2>
           </div>
-          <a href="shop.html" className="view-all rounded-xl border border-[#30363b] px-4 py-2 text-sm font-semibold text-white no-underline transition hover:border-[#c6f135]">View all</a>
+          <a href="/shop" className="view-all rounded-xl border border-[#30363b] px-4 py-2 text-sm font-semibold text-white no-underline transition hover:border-[#c6f135]">View all</a>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -497,8 +497,8 @@ export function HomeToast() {
         <div id="shop-toast" hidden className="group pointer-events-none fixed left-4 right-8 bottom-6 z-50">
             <div className="pointer-events-auto ml-auto flex w-full max-w-[392px] group-data-[kind=wishlist]:max-w-[316px] flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-[#363d40] border-l-4 border-l-[#c6f135] bg-[#1b1f21] px-4 py-4 text-base text-white shadow-lg [html[data-theme=light]_&]:border-[#c7d8e6] [html[data-theme=light]_&]:border-l-[#c6f135] [html[data-theme=light]_&]:bg-[#e2f1fc] [html[data-theme=light]_&]:text-[#26343b]">
                 <p id="shop-toast-message" role="status"></p>
-                <a id="shop-toast-cart" href="cart.html" hidden className="text-[#c6f135] underline underline-offset-2 [html[data-theme=light]_&]:text-[#5f6873]">View cart</a>
-                <a id="shop-toast-wishlist" href="wishlist.html" hidden className="text-[#c6f135] underline underline-offset-2 [html[data-theme=light]_&]:text-[#5f6873]">View wishlist</a>
+                <a id="shop-toast-cart" href="/cart" hidden className="text-[#c6f135] underline underline-offset-2 [html[data-theme=light]_&]:text-[#5f6873]">View cart</a>
+                <a id="shop-toast-wishlist" href="/wishlist" hidden className="text-[#c6f135] underline underline-offset-2 [html[data-theme=light]_&]:text-[#5f6873]">View wishlist</a>
                 
             </div>
         </div>

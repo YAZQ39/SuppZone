@@ -106,14 +106,14 @@ html[data-theme="light"] .home a[href="#categories"]:hover {
   background-color: #e7edf3;
 }
 
-html[data-theme="light"] .home a[href="shop.html"] {
+html[data-theme="light"] .home a[href="/shop"] {
   background-color: #c6f135;
   border: 1px solid #c6d0d9;
   color: #141b21;
   box-shadow: 0 1px 2px rgb(20 27 33 / 45%);
 }
 
-html[data-theme="light"] .home a[href="shop.html"]:hover {
+html[data-theme="light"] .home a[href="/shop"]:hover {
   background-color: #e7edf3;
 }
 
@@ -187,7 +187,7 @@ html[data-theme="light"] #products-card article h3 a:hover {
   text-shadow: 0 1px 2px rgb(20 27 33 / 45%);
 }
 
-html[data-theme="light"] #products-card a[href="shop.html"],
+html[data-theme="light"] #products-card a[href="/shop"],
 html[data-theme="light"] #products-card article button.border {
   border-color: var(--seller-border);
   color: var(--seller-text);
@@ -199,7 +199,7 @@ html[data-theme="light"] #products-card button[aria-label="Add to wishlist"] {
 }
 
 html[data-theme="light"] #products-card article:hover,
-html[data-theme="light"] #products-card a[href="shop.html"]:hover,
+html[data-theme="light"] #products-card a[href="/shop"]:hover,
 html[data-theme="light"] #products-card article button.border:hover {
   border-color: #c6f135;
 }
