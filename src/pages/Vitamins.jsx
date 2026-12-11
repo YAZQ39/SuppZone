@@ -66,6 +66,6 @@ export function Vitamins() {
             </section>
 
 
-            </main>
+        </main>
     );
 }
