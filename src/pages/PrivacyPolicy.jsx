@@ -22,6 +22,7 @@ export function PrivacyPolicy() {
                     <h2 className="text-base font-bold text-white">
                         Data stored on this device
                     </h2>
+                    
 
                     <p className="text-[13px] leading-relaxed text-[#a0a5ac]">
                         This version uses browser storage for shopping preferences,
