@@ -73,40 +73,43 @@ export const products = [
 
 {
     id: "s1p001",
-    name: "Whey Protein 2kg",
+    name: "Gold Standard Whey 2.27 kg",
     brand: "Optimum Nutrition",
     category: "Supplements",
-    price: 249.99,
-    originalPrice: 299.99,
+    price: 409.99,
+    originalPrice: 459.99,
     image: "img/eOYwo0EkRt8Sf2lTZOIHVBaz6pwUgp9sXR6pvrFa-cutout.png",
     description: "Optimum Nutrition, Gold Standard® 100% Whey Protein, Mocha Cappuccino, 5 lb (2.27 kg)",
     ingredients: "See the package for ingredients and allergens",
     specifications: {
-        Package: "2 kg",
-        Type: "Powder"
+        Package: "2.27 kg",
+        Type: "Powder",
+        Servings: "75",
     },
-    rating: 4.8,
-    reviewCount: 126
+    rating: 4.6,
+    reviewCount: 3605
 },
 {
     "id": "s1p002",
-    name: "",
-    brand: "",
-    category: "",
-    price: 0,
-    originalPrice: 0,
-    image: "",
-    description: "",
-    ingredients: "",
-    specifications: {
-        Package: "",
-        Type: ""
-    },
-    rating: 0,
-    reviewCount: 0
+    name: " Creatine Monohydrate",
+        brand: "Optimum Nutrition",
+        category: "Supplements",
+        price: 129.99,
+        originalPrice: 129.99,
+        image: "img/on creatine.png",
+        description: "Unflavored micronized creatine monohydrate powder in a 300 g tub.",
+        ingredients: "Creatine monohydrate.",
+        specifications: {
+            Package: "300 g",
+            Type: "Creatine Powder",
+            Flavor: "Unflavored",
+            Servings: "60"
+        },
+        rating: 4.7,
+        reviewCount: 1469
 },
 {
-    "id": "s1p003",
+    id: "s1p003",
     name: "",
     brand: "",
     category: "",
@@ -144,7 +147,20 @@ export const products = [
 
 {
     id: "s2p001",
-    
+    name: "Training T-Shirt",
+    brand: "Adidas",
+    category: "Sportwear",
+    price: 79.99,
+    originalPrice: 79.99,
+    image: "img/Training T-Shirt.jpg",
+    description: "",
+    ingredients: "",
+    specifications: {
+        Package: "",
+        Type: ""
+    },
+    rating: 4.3,
+    reviewCount: 126
 },
 {
     id: "s2p002",

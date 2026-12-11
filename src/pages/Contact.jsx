@@ -22,7 +22,8 @@ export function Contact() {
 
             <section className="max-w-2xl">
 
-                <h1 className="text-4xl font-extrabold"> Contact <span className="text-[#b9f227]">Us</span></h1>
+                <div className="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">Support Center</div>
+                <h1 className="text-4xl font-extrabold text-white"> Contact <span className="text-[#b9f227]">Us</span></h1>
 
                 <p className="mt-4 text-lg leading-relaxed text-gray-300">Have a question about an order, supplement ingredients, or shipping?</p>
                 <p className="mt-4 text-lg leading-relaxed text-gray-300">Send us a message and our team will get back to you.</p>
