@@ -496,6 +496,8 @@ function renderFavorite() {
     }
 
     document.getElementById("empty-wishlist").hidden = ids.length > 0;
+    document.getElementById("wishlist-section").hidden = ids.length === 0;
+
 }
 
 for (const button of favoriteButtons) {
