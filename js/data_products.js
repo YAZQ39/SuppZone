@@ -7,7 +7,7 @@ export const products = [
     category: "Vitamins",
     price: 79.99,
     originalPrice: 79.99,
-    image: "img/Daily-Multivitamin (1).png",
+    image: "img/Daily-Multivitamin-(1).png",
     description: "Illustrative vitamin-category catalog item. Product details, ingredients and suitability must be checked on the actual manufacturer label.",
     ingredients: "One Capsule Daily, With Fruit & Veggie Blend, Lutein & Lycopene, Kosher, A Dietary Supplement, Vegetarian/Vegan, Vitamins, Family Owned Since 1968 and GMP Quality Assured",
     specifications: {
