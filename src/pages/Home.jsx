@@ -28,7 +28,7 @@ export function Home() {
         <div className="flex items-end justify-between gap-4">
           <div>
             <div className="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">BROWSE COLLECTIONS</div>
-            <h2 className="text-2xl font-semibold md:text-3xl">Explore by category</h2>
+            <h2 className="mb-2 font-sans text-3xl font-black tracking-tight">Explore by category</h2>
           </div>
         </div>
 
@@ -99,7 +99,7 @@ export function Home() {
         <div className="flex items-end justify-between gap-4">
           <div>
             <div className="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">POPULAR PICKS</div>
-            <h2 className="clarificationtext-2xl font-semibold md:text-3xl">Best sellers</h2>
+            <h2 className="mb-2 font-sans text-3xl font-black tracking-tight">Best sellers</h2>
           </div>
           <a href="/shop" className="view-all rounded-xl border border-[#30363b] px-4 py-2 text-sm font-semibold text-white no-underline transition hover:border-[#c6f135]">View all</a>
         </div>
@@ -292,7 +292,7 @@ export function Home() {
         <div className="flex items-end justify-between gap-4">
           <div>
             <div className="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">HAND PICKED</div>
-            <h2 className="text-2xl font-semibold md:text-3xl">Featured products</h2>
+            <h2 className="mb-2 font-sans text-3xl font-black tracking-tight">Featured products</h2>
           </div>
         </div>
 

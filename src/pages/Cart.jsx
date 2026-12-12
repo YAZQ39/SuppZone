@@ -1,10 +1,17 @@
 export function Cart() {
     return (
         <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
-        <div>
-        <h1 className="text-3xl font-bold mb-2">Shopping Cart</h1>
-        <p className="text-gray-400">Review your items before checkout</p>
-        </div>
+        <section aria-labelledby="cart-heading">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#c6f135]">
+                Your selection
+            </p>
+            <h1 id="cart-heading" className="mb-2 font-sans text-4xl font-black tracking-tight">
+                Shopping cart
+            </h1>
+            <p className="text-sm text-[#9ca3af]">
+                Review your products and quantities before checkout.
+            </p>
+        </section>
 
         <section id="cart-section">
             <h2  className="text-xl font-bold mb-4">Cart Items</h2>
