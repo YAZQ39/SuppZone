@@ -3,14 +3,14 @@ export function Vitamins() {
         <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
 
         <section id="products-card" className="space-y-5">
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <div className="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">HAND-PICKED</div>
-          <h2 className="text-2xl font-semibold md:text-3xl">Featured products</h2>
-        </div>
-      </div>
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <div className="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">HAND-PICKED</div>
+                <h2 className="text-2xl font-semibold md:text-3xl">Featured products</h2>
+              </div>
+            </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
             <article data-product-id="s0p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
             
