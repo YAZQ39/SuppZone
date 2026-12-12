@@ -1,18 +1,18 @@
 export function Supplements() {
     return (
-        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5">
+        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
   
         <section id="products-card" className="space-y-5">
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <div className="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">HAND-PICKED</div>
-          <h2 className="text-2xl font-semibold md:text-3xl">Featured products</h2>
-        </div>
-      </div>
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <div className="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">HAND-PICKED</div>
+              <h2 className="text-2xl font-semibold md:text-3xl">Featured products</h2>
+            </div>
+          </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
-            <article data-product-id="s1p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
+          <article data-product-id="s1p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
             
             <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
               <span data-product-sale className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -32,7 +32,7 @@ export function Supplements() {
               <div data-product-brand className="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]"></div>
           
                 <h3 className="text-base font-bold">
-                  <a data-product-link data-product-name href="/product?id=s1p001" className="text-white hover:text-[#c6f135]">Whey Protein 2kg</a>
+                  <a data-product-link data-product-name href="/product?id=s1p001" className="text-white hover:text-[#c6f135]"></a>
                 </h3>
           
               <div data-product-rating-row className="flex items-center gap-2 text-sm">
