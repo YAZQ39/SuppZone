@@ -1,14 +1,60 @@
 export function Supplements() {
     return (
         <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
+
+          <nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-2 text-sm text-[#74808c]">
+            <a href="/" class="hover:text-[#c6f135]">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/shop" class="hover:text-[#c6f135]">Shop</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Supplements</span>
+          </nav>
+
+          <section aria-labelledby="catalog-products-heading">
+            <form id="catalog-controls" role="search" class="grid items-end gap-4 rounded-2xl border border-[] bg-[#] p-4 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr]">
+                
+                <label for="catalog-search" class="grid gap-1.5 text-sm font-semibold sm:col-span-2 lg:col-span-1"> Search products
+                    <input id="catalog-search" type="search" placeholder="Product or brand" class="min-h-[44px] min-w-0 rounded-lg border border-[] bg-[#f8fafc] px-3 py-2 font-medium placeholder:text-[#74808c]"/>
+                </label>
+
+                <label for="catalog-brand" class="grid gap-1.5 text-sm font-semibold">
+                    Brand
+                    <select id="catalog-brand"
+                        class="min-h-[44px] min-w-0 rounded-lg border border-[color:var(--catalog-border)] bg-[var(--catalog-inset)] px-3 py-2 font-medium">
+                        <option value="">All brands</option>
+                        <option value="Active Stacks">Active Stacks</option>
+                        <option value="Nuun">Nuun</option>
+                        <option value="Optimum Nutrition">Optimum Nutrition</option>
+                    </select>
+                </label>
+
+                <label for="catalog-sort" class="grid gap-1.5 text-sm font-semibold">
+                    Sort by
+                    <select id="catalog-sort"
+                        class="min-h-[44px] min-w-0 rounded-lg border border-[color:var(--catalog-border)] bg-[var(--catalog-inset)] px-3 py-2 font-medium">
+                        <option value="recommended">Recommended</option>
+                        <option value="price-low">Price: low to high</option>
+                        <option value="price-high">Price: high to low</option>
+                        <option value="name">Name: A to Z</option>
+                        <option value="rating">Highest rated</option>
+                    </select>
+                </label>
+            </form>
+
+            <div class="mb-4 mt-7 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 id="catalog-products-heading" class="text-2xl font-bold">Shop supplements</h2>
+                    <p id="catalog-count" role="status" class="mt-1 text-sm text-[color:var(--catalog-muted)]">4 products</p>
+                </div>
+
+                <button id="catalog-clear" type="button" hidden
+                    class="min-h-[40px] rounded-lg border border-[color:var(--catalog-border)] px-3 py-2 text-sm font-semibold hover:border-[color:var(--catalog-accent-text)]">
+                    Clear filters
+                </button>
+            </div>
+          </section>
   
         <section id="products-card" className="space-y-5">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <div className="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">HAND-PICKED</div>
-              <h2 className="text-2xl font-semibold md:text-3xl">Featured products</h2>
-            </div>
-          </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
