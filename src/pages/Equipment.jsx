@@ -1,6 +1,6 @@
 export function Equipment() {
     return (
-        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5">
+        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
 
             <section id="products-card" className="space-y-5">
       <div className="flex items-end justify-between gap-4">

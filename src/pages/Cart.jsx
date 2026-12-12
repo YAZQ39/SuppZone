@@ -1,6 +1,6 @@
 export function Cart() {
     return (
-        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5">
+        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
         <div>
         <h1 className="text-3xl font-bold mb-2">Shopping Cart</h1>
         <p className="text-gray-400">Review your items before checkout</p>

@@ -81,7 +81,7 @@ export function Product() {
     }
 
     return (
-        <main id="product-page" data-product-id={product.id} className="mx-auto flex w-full max-w-[1250px] flex-col gap-10 px-4 py-10 md:px-5 font-[Inter]">
+        <main id="product-page" data-product-id={product.id} className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
 
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-[#a0a5ac]">
 

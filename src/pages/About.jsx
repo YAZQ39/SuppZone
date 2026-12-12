@@ -1,6 +1,6 @@
 export function About() {
     return (
-        <main className="max-w-[1250px] mx-auto px-5 py-10">
+        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
 
             <section className="max-w-3xl mb-14">
 

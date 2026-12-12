@@ -80,7 +80,7 @@ export function Profile() {
     const initials = (firstName.charAt(0) + lastName.charAt(0)).toUpperCase();
 
     return (
-        <main className="group mx-auto w-full max-w-6xl px-4 py-10 md:px-5 font-[Inter]">
+        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
 
             <div className="mb-7">
                 <p className="clarification text-xs font-bold uppercase tracking-wider text-[#c6f135]">YOUR ACCOUNT</p>

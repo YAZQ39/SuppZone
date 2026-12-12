@@ -18,7 +18,7 @@ export function Contact() {
     }
 
     return (
-        <main className="contact-page font-sans max-w-[1250px] mx-auto px-5 py-10 flex flex-col gap-14">
+        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
 
             <section className="max-w-2xl">
 
