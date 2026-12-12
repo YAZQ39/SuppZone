@@ -325,6 +325,8 @@ function renderCart() {
     }
 
     document.getElementById("empty-cart").hidden = cart.length > 0;
+    document.getElementById("cart-section").hidden = cart.length === 0;
+    document.getElementById("summary-section").hidden = cart.length === 0;
     document.getElementById("subtotal").textContent = `₪${subtotal.toFixed(2)}`;
     document.getElementById("total").textContent = `₪${subtotal.toFixed(2)}`;
 }
