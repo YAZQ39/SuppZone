@@ -108,6 +108,7 @@ export function CheckoutPayment() {
 
     const order = {
         number: "SZ-" + Date.now(),
+        date: new Date().toISOString(),
         items: orderTotals.items,
         total: orderTotals.total,
         name: info["first-name"] + " " + info["last-name"],
@@ -115,9 +116,19 @@ export function CheckoutPayment() {
         delivery: delivery,
         payment: payment
     };
-
+    const orderHistoryKey = "suppzone_orders";
+    const savedOrders = JSON.parse(localStorage.getItem(orderHistoryKey) || "[]");
+    
+    savedOrders.unshift({
+    number: order.number,
+    date: order.date,
+    items: order.items,
+    total: order.total,
+    status: "Placed"
+    });
+    localStorage.setItem(orderHistoryKey, JSON.stringify(savedOrders));
     sessionStorage.setItem("suppzone_checkout_confirmation", JSON.stringify(order));
-
+    
     saveCart([]);
     sessionStorage.removeItem(infoKey);
     sessionStorage.removeItem(deliveryKey);
@@ -293,7 +304,6 @@ export function CheckoutPayment() {
                             <span className="text-gray-400">Subtotal</span>
                             <span id="subtotal" className="text-white"> {formatPrice(totals.subtotal)} </span>
                         </div>
-
                         <div className="flex justify-between text-sm">
                             <span className="text-gray-400">Shipping</span>
                             <span id="shipping-cost" className="text-white"> {formatPrice(totals.shipping)} </span>
