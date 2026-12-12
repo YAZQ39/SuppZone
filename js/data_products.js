@@ -18,7 +18,7 @@ export const products = [
     reviewCount: 34
 },
 {
-    "id": "s0p002",
+    id: "s0p002",
     name: "Vitamin C",
     brand: "WellSpring",
     category: "Vitamins",
@@ -35,7 +35,7 @@ export const products = [
     reviewCount: 21
 },
 {
-    "id": "s0p003",
+    id: "s0p003",
     name: "Vitamin D",
     brand: "VitaBalance",
     category: "Vitamins",
@@ -52,7 +52,7 @@ export const products = [
     reviewCount: 18
 },
 {
-    "id": "s0p004",
+    id: "s0p004",
     name: "Vitamin B Complex",
     brand: "DailyWell",
     category: "Vitamins",
@@ -89,7 +89,7 @@ export const products = [
     reviewCount: 126
 },
 {
-    "id": "s1p002",
+    id: "s1p002",
     name: "Creatine Monohydrate",
     brand: "IronPeak",
     category: "Supplements",
@@ -106,7 +106,7 @@ export const products = [
     reviewCount: 87
 },
 {
-    "id": "s1p003",
+    id: "s1p003",
     name: "BCAA Powder",
     brand: "Optimum Nutrition",
     category: "Supplements",
@@ -123,7 +123,7 @@ export const products = [
     reviewCount: 65
 },
 {
-    "id": "s1p004",
+    id: "s1p004",
     name: "Pre-Workout",
     brand: "Kaged",
     category: "Supplements",
@@ -143,7 +143,7 @@ export const products = [
     //2 Sportwear
 
 {
-    "id": "s2p001",
+    id: "s2p001",
     name: "",
     brand: "",
     category: "Sportwear",
@@ -160,7 +160,7 @@ export const products = [
     reviewCount: 0
 },
 {
-    "id": "s2p002",
+    id: "s2p002",
     name: "",
     brand: "",
     category: "Sportwear",
@@ -177,7 +177,7 @@ export const products = [
     reviewCount: 0
 },
 {
-    "id": "s2p003",
+    id: "s2p003",
     name: "",
     brand: "",
     category: "Sportwear",
@@ -194,7 +194,7 @@ export const products = [
     reviewCount: 0
 },
 {
-    "id": "s2p004",
+    id: "s2p004",
     name: "",
     brand: "",
     category: "Sportwear",
@@ -214,7 +214,7 @@ export const products = [
 //3 Equipment
 
 {
-    "id": "s3p001",
+    id: "s3p001",
     name: "Select-A-Weight Adjustable Dumbbells",
     brand: "NordicTrack",
     category: "Equipment",
@@ -231,7 +231,7 @@ export const products = [
     reviewCount: 26
 },
 {
-    "id": "s3p002",
+    id: "s3p002",
     name: "TRX Exercise Bands",
     brand: "TRX",
     category: "Equipment",
@@ -248,7 +248,7 @@ export const products = [
     reviewCount: 42
 },
 {
-    "id": "s3p003",
+    id: "s3p003",
     name: "Gaiam Yoga Mat",
     brand: "Gaiam",
     category: "Equipment",
@@ -265,7 +265,7 @@ export const products = [
     reviewCount: 15
 },
 {
-    "id": "s3p004",
+    id: "s3p004",
     name: "DEGOL Skipping Rope",
     brand: "DEGOL",
     category: "Equipment",
@@ -285,7 +285,7 @@ export const products = [
 //4 Accessories
 
 {
-    "id": "s4p001",
+    id: "s4p001",
     name: "",
     brand: "",
     category: "Accessories",
@@ -302,7 +302,7 @@ export const products = [
     reviewCount: 0
 },
 {
-    "id": "s4p002",
+    id: "s4p002",
     name: "",
     brand: "",
     category: "Accessories",
@@ -319,7 +319,7 @@ export const products = [
     reviewCount: 0
 },
 {
-    "id": "s4p003",
+    id: "s4p003",
     name: "",
     brand: "",
     category: "Accessories",
@@ -336,7 +336,7 @@ export const products = [
     reviewCount: 0
 },
 {
-    "id": "s4p004",
+    id: "s4p004",
     name: "",
     brand: "",
     category: "Accessories",

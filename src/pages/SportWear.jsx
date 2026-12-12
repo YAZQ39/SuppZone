@@ -67,12 +67,12 @@ export function SportWear() {
 
                 <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
-                <article data-product-id="s2p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-                    
+                <article data-product-id="s1p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
+            
                     <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                     <span data-product-sale className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
                 
-                    <a data-product-link href="/product?id=s2p001" aria-label="View">
+                    <a data-product-link href="/product?id=s1p001" aria-label="View">
                         <img data-product-image alt="" className="h-full w-full object-contain"/>
                     </a>
                 
@@ -87,7 +87,7 @@ export function SportWear() {
                     <div data-product-brand className="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]"></div>
                 
                         <h3 className="text-base font-bold">
-                        <a data-product-link data-product-name href="/product?id=s2p001" className="text-white hover:text-[#c6f135]"></a>
+                        <a data-product-link data-product-name href="/product?id=s1p001" className="text-white hover:text-[#c6f135]"></a>
                         </h3>
                 
                     <div data-product-rating-row className="flex items-center gap-2 text-sm">
