@@ -83,16 +83,16 @@ export function Profile() {
     const orders = readOrders();
 
     return (
-        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
+        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-10 px-4 py-10 md:px-5 font-[Inter]">
 
-          <div className="mb-7">
+          <div>
             <p className="clarification text-xs font-bold uppercase tracking-wider text-[#c6f135]">YOUR ACCOUNT</p>
-            <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">My profile</h1>
+            <h1 className="mb-2 font-sans text-4xl font-black tracking-tight">My profile</h1>
             <p className="mt-2 text-sm text-zinc-400">Manage your personal details, addresses, and orders.</p>
           </div>
 
           <div className="grid items-start gap-5 md:grid-cols-4">
-            <aside className="min-w-0 md:sticky md:top-5 md:self-start">
+            <aside className="min-w-0 md:sticky md:top-5 md:grid md:self-stretch">
               <div className="profile-card rounded-2xl border border-zinc-800 bg-zinc-900">
 
                 <section>
@@ -126,9 +126,9 @@ export function Profile() {
               </div>
             </aside>
 
-            <div className="min-w-0 space-y-4 md:col-span-3">
+            <div className="min-w-0 space-y-4 md:contents md:space-y-0">
 
-              <section id="personal-information" aria-labelledby="personal-heading">
+              <section id="personal-information" aria-labelledby="personal-heading" className="profile-card flex min-w-0 scroll-mt-4 flex-col rounded-2xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6 md:col-span-3 md:self-stretch">
 
                 <div className="flex flex-wrap items-start justify-between gap-3">
 
@@ -139,36 +139,38 @@ export function Profile() {
                   <span className="text-xs font-medium text-zinc-400">Account details</span>
                 </div>
 
-                <form id="profile-form" method="post" onSubmit={handleSave} className="mt-5 grid gap-4 sm:grid-cols-2">
+                <form id="profile-form" method="post" onSubmit={handleSave} className="mt-5 flex flex-1 flex-col gap-4">
 
-                  <div className="min-w-0">
-                    <label htmlFor="first-name" className="mb-2 block text-sm font-semibold">First name</label>
-                    <input id="first-name" name="first-name" value={fields["first-name"]} onChange={changeField} type="text" autoComplete="given-name" className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 outline-none focus:border-[#c6f135] focus:ring-1 focus:ring-[#c6f135]" />
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="min-w-0">
+                      <label htmlFor="first-name" className="mb-2 block text-sm font-semibold">First name</label>
+                      <input id="first-name" name="first-name" value={fields["first-name"]} onChange={changeField} type="text" autoComplete="given-name" className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 outline-none focus:border-[#c6f135] focus:ring-1 focus:ring-[#c6f135]" />
+                    </div>
+
+                    <div className="min-w-0">
+                      <label htmlFor="last-name" className="mb-2 block text-sm font-semibold">Last name</label>
+                      <input id="last-name" name="last-name" value={fields["last-name"]} onChange={changeField} type="text" autoComplete="family-name" className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 outline-none focus:border-[#c6f135] focus:ring-1 focus:ring-[#c6f135]" />
+                    </div>
+
+                    <div className="min-w-0">
+                      <label htmlFor="email" className="mb-2 block text-sm font-semibold">Email address</label>
+                      <input id="email" name="email" value={fields["email"]} onChange={changeField} type="email" autoComplete="email" className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 outline-none focus:border-[#c6f135] focus:ring-1 focus:ring-[#c6f135]" />
+                    </div>
+
+                    <div className="min-w-0">
+                      <label htmlFor="phone" className="mb-2 block text-sm font-semibold">Phone number</label>
+                      <input id="phone" name="phone" value={fields["phone"]} onChange={changeField} type="tel" autoComplete="tel" className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 outline-none focus:border-[#c6f135] focus:ring-1 focus:ring-[#c6f135]" />
+                    </div>
                   </div>
 
-                  <div className="min-w-0">
-                    <label htmlFor="last-name" className="mb-2 block text-sm font-semibold">Last name</label>
-                    <input id="last-name" name="last-name" value={fields["last-name"]} onChange={changeField} type="text" autoComplete="family-name" className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 outline-none focus:border-[#c6f135] focus:ring-1 focus:ring-[#c6f135]" />
-                  </div>
-
-                  <div className="min-w-0">
-                    <label htmlFor="email" className="mb-2 block text-sm font-semibold">Email address</label>
-                    <input id="email" name="email" value={fields["email"]} onChange={changeField} type="email" autoComplete="email" className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 outline-none focus:border-[#c6f135] focus:ring-1 focus:ring-[#c6f135]" />
-                  </div>
-
-                  <div className="min-w-0">
-                    <label htmlFor="phone" className="mb-2 block text-sm font-semibold">Phone number</label>
-                    <input id="phone" name="phone" value={fields["phone"]} onChange={changeField} type="tel" autoComplete="tel" className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-sm text-zinc-100 outline-none focus:border-[#c6f135] focus:ring-1 focus:ring-[#c6f135]" />
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4 sm:col-span-2">
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
                     <p id="profile-save-status" role="status" className="text-xs text-zinc-400">{status}</p>
                     <button type="submit" className="ml-auto rounded-lg bg-[#c6f135] px-4 py-2.5 text-sm font-bold text-zinc-950 transition hover:bg-[#a8d02b]">Save changes</button>
                   </div>
                 </form>
               </section>
 
-              <section id="recent-orders" aria-labelledby="orders-heading" className="scroll-mt-4 rounded-2xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6">
+              <section id="recent-orders" aria-labelledby="orders-heading" className="min-w-0 scroll-mt-4 rounded-2xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6 md:col-span-3 md:col-start-2">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h2 id="orders-heading" className="text-xl font-bold">Recent orders</h2>

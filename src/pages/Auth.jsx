@@ -86,9 +86,9 @@ export function Auth() {
           <section className="w-full max-w-[520px]">
 
             <div className="mb-6">
-              <p className="clarification mb-2 text-xs font-black uppercase tracking-[0.18em] text-[#c6f135]">Welcome</p>
+              <p className="clarification mb-2 text-xs font-black uppercase tracking-[0.20em] text-[#c6f135]">Welcome</p>
 
-              <h1 className="text-3xl font-black tracking-tight text-white sm:text-4xl">Account access</h1>
+              <h1 className="mb-2 font-sans text-4xl font-black tracking-tight">Account access</h1>
 
               <p className="mt-3 text-sm leading-6 text-[#a0a5ac]">{message}</p>
             </div>
