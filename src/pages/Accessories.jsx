@@ -1,6 +1,8 @@
+import { CatalogFilterBox } from "../components/CatalogFilterBox.jsx";
+
 export function Accessories() {
     return (
-        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]" id="app">
+        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-6 px-4 py-10 md:px-5 font-[Inter]" id="app">
 
           <section>
 
@@ -13,48 +15,41 @@ export function Accessories() {
 
           <section>
 
-            <form>
+            <form role="search">
+              <CatalogFilterBox searchId="accessories-search" searchName="search" placeholder="Search products or brands">
+                
+                <label className="catalog-filter-label">
+                  Brand
+                  <select name="brand">
+                    <option>All brands</option>
+                    <option>SUPPZONE</option>
+                    <option>NIKE</option>
+                    <option>EVERLAST</option>
+                    <option>HYDRO FLASK</option>
+                  </select>
+                </label>
 
-              <input type="search" name="search" placeholder="Search products or brands" />
-
-              <select name="category">
-
-                <option>Accessories</option>
-                <option>Supplements</option>
-                <option>Sportswear</option>
-                <option>Equipment</option>
-              </select>
-
-              <select name="brand">
-
-                <option>All brands</option>
-                <option>SUPPZONE</option>
-                <option>NIKE</option>
-                <option>EVERLAST</option>
-                <option>HYDRO FLASK</option>
-              </select>
-
-              <select name="sort">
-
-                <option>Featured order</option>
-                <option>Price: low to high</option>
-                <option>Price: high to low</option>
-                <option>Highest rated</option>
-              </select>
+                <label className="catalog-filter-label">
+                  Sort by
+                  <select name="sort">
+                    <option>Featured order</option>
+                    <option>Price: low to high</option>
+                    <option>Price: high to low</option>
+                    <option>Highest rated</option>
+                  </select>
+                </label>
+              </CatalogFilterBox>
             </form>
           </section>
 
-          <section>
-
-            <p>
-              Showing a curated demo catalog
-              <span>4 products</span>
-            </p>
-          </section>
-
-          <section>
-
-            <h2>Products</h2>
+          <section className="space-y-6">
+            <div className="space-y-2">
+              <p className="flex flex-wrap gap-x-2">
+                Showing a curated demo catalog
+                <span>4 products</span>
+              </p>
+              <h2>Products</h2>
+            </div>
 
             <article>
 

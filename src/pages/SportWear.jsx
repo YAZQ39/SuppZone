@@ -1,54 +1,48 @@
+import { CatalogFilterBox } from "../components/CatalogFilterBox.jsx";
+
 export function SportWear() {
     return (
-        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
+        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-6 px-4 py-10 md:px-5 font-[Inter]">
 
-          <div className="eyebrow">STORE</div>
-
-          <h1 className="page-title">Sportswear</h1>
-
-          <p className="muted">Browse the Sportswear collection.</p>
-
-          <div className="toolbar shop-toolbar">
-
-            <input type="search" id="search" placeholder="Search products or brands" aria-label="Search products or brands" />
-
-            <select id="category" aria-label="Filter by category" defaultValue="Sportswear">
-
-              <option value="">All categories</option>
-              <option value="Vitamins">Vitamins</option>
-              <option value="Supplements">Supplements</option>
-              <option value="Sportswear">Sportswear</option>
-              <option value="Equipment">Equipment</option>
-              <option value="Accessories">Accessories</option>
-            </select>
-
-            <select id="brand" aria-label="Filter by brand">
-
-              <option value="">All brands</option>
-              <option>UNDER ARMOUR</option>
-              <option>ADIDAS</option>
-              <option>MOTIONLAB</option>
-            </select>
-
-            <select id="sort" aria-label="Sort products">
-
-              <option value="">Featured order</option>
-              <option value="low">Price: low to high</option>
-              <option value="high">Price: high to low</option>
-              <option value="name">Name A-Z</option>
-            </select>
+          <div className="space-y-2">
+            <div className="eyebrow">STORE</div>
+            <h1 className="page-title">Sportswear</h1>
+            <p className="muted">Browse the Sportswear collection.</p>
           </div>
 
-          <div className="shop-intro-strip">
+          <div role="search">
+            <CatalogFilterBox searchId="search" placeholder="Search products or brands">
+              
+              <label className="catalog-filter-label">
+                Brand
+                <select id="brand" aria-label="Filter by brand">
+                  <option value="">All brands</option>
+                  <option>UNDER ARMOUR</option>
+                  <option>ADIDAS</option>
+                  <option>MOTIONLAB</option>
+                </select>
+              </label>
 
-            <span>Showing a curated demo catalog</span>
-
-            <span>3 products</span>
+              <label className="catalog-filter-label">
+                Sort by
+                <select id="sort" aria-label="Sort products">
+                  <option value="">Featured order</option>
+                  <option value="low">Price: low to high</option>
+                  <option value="high">Price: high to low</option>
+                  <option value="name">Name A-Z</option>
+                </select>
+              </label>
+            </CatalogFilterBox>
           </div>
 
-          <section id="products-card" className="space-y-5">
+          <section id="products-card" className="space-y-6">
 
-            <div className="flex items-end justify-between gap-4">
+            <div className="space-y-2">
+              <div className="shop-intro-strip flex flex-wrap gap-x-2">
+                <span>Showing a curated demo catalog</span>
+                <span>3 products</span>
+              </div>
+
               <div>
                 <div className="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">POPULAR PICKS</div>
                 <h2 className="clarificationtext-2xl font-semibold md:text-3xl">Best sellers</h2>

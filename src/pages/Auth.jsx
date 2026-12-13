@@ -76,9 +76,7 @@ export function Auth() {
         return <Navigate to={destination} replace />;
     }
 
-    const message = next === "checkout"
-        ? "Sign in or create an account to continue to checkout."
-        : "Sign in or create an account to continue.";
+    const message = next === "checkout" ? "Sign in or create an account to continue to checkout." : "Sign in or create an account to continue.";
 
     return (
         <main className="mx-auto flex min-h-[580px] w-full max-w-[1250px] items-center justify-center px-4 py-12 sm:px-5 sm:py-16 font-[Inter]">
@@ -162,6 +160,6 @@ export function Auth() {
               <p className="col-span-2 mt-6 border-t border-[#30363b] pt-5 text-center text-xs leading-6 text-[#a0a5ac]"> Your account, all in one place. Sign in to access your personal dashboard.</p>
             </div>
           </section>
-        </main>
+       </main>
     );
 }
