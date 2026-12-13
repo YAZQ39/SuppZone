@@ -334,8 +334,8 @@ function updateCountBadge(id, count, flashCartIcon = false) {
   }
 }
 
-function renderCart(flashCartIcon = false) {  
-const cart = [];
+function renderCart(flashCartIcon = false) {
+  const cart = [];
   let count = 0;
 
   for (const item of readCart()) {
