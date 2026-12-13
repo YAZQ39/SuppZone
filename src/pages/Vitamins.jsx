@@ -48,7 +48,7 @@ export function Vitamins() {
       <p id="catalog-count" role="status" className="mt-1 text-sm text-[#74808c]">4 products</p>
     </div>
 
-    <button id="catalog-clear" type="button" hidden
+    <button id="catalog-clear" type="button" 
       className="min-h-[40px] rounded-lg border border-[#30363b] px-3 py-2 text-sm font-semibold hover:border-[#c6f135]">
       Clear filters
     </button>
