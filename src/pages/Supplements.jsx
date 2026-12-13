@@ -10,7 +10,6 @@ export function Supplements() {
             <span aria-current="page">Supplements</span>
           </nav>
 
-<<<<<<< HEAD
   <section aria-labelledby="catalog-products-heading">
   <form id="catalog-controls" role="search" className="grid items-end gap-4 rounded-2xl border border-[#30363b] bg-[#1c2024] p-4 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr]">
 
@@ -52,48 +51,6 @@ export function Supplements() {
 </section>
   
         <section id="products-card" className="space-y-5">
-=======
-          <section aria-labelledby="catalog-products-heading">
-            <form id="catalog-controls" role="search" class="grid items-end gap-4 rounded-2xl border border-[] bg-[#] p-4 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr]">
-
-              <label for="catalog-search" class="grid gap-1.5 text-sm font-semibold sm:col-span-2 lg:col-span-1"> Search products
-                <input id="catalog-search" type="search" placeholder="Product or brand" class="min-h-[44px] min-w-0 rounded-lg border border-[] bg-[#f8fafc] px-3 py-2 font-medium placeholder:text-[#74808c]" />
-              </label>
-
-              <label for="catalog-brand" class="grid gap-1.5 text-sm font-semibold">
-                Brand
-                <select id="catalog-brand" class="min-h-[44px] min-w-0 rounded-lg border border-[color:var(--catalog-border)] bg-[var(--catalog-inset)] px-3 py-2 font-medium">
-                  <option value="">All brands</option>
-                  <option value="Active Stacks">Active Stacks</option>
-                  <option value="Nuun">Nuun</option>
-                  <option value="Optimum Nutrition">Optimum Nutrition</option>
-                </select>
-              </label>
-
-              <label for="catalog-sort" class="grid gap-1.5 text-sm font-semibold">
-                Sort by
-                <select id="catalog-sort" class="min-h-[44px] min-w-0 rounded-lg border border-[color:var(--catalog-border)] bg-[var(--catalog-inset)] px-3 py-2 font-medium">
-                  <option value="recommended">Recommended</option>
-                  <option value="price-low">Price: low to high</option>
-                  <option value="price-high">Price: high to low</option>
-                  <option value="name">Name: A to Z</option>
-                  <option value="rating">Highest rated</option>
-                </select>
-              </label>
-            </form>
-
-            <div class="mb-4 mt-7 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 id="catalog-products-heading" class="text-2xl font-bold">Shop supplements</h2>
-                <p id="catalog-count" role="status" class="mt-1 text-sm text-[color:var(--catalog-muted)]">4 products</p>
-              </div>
-
-              <button id="catalog-clear" type="button" hidden class="min-h-[40px] rounded-lg border border-[color:var(--catalog-border)] px-3 py-2 text-sm font-semibold hover:border-[color:var(--catalog-accent-text)]">Clear filters</button>
-            </div>
-          </section>
->>>>>>> 3ac5b6beaa1a8c52c7ffc13d6556986a47cc3b26
-
-          <section id="products-card" className="space-y-5">
 
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 

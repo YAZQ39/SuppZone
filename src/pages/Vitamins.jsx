@@ -2,7 +2,6 @@ export function Vitamins() {
     return (
         <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
 
-<<<<<<< HEAD
          <nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-2 text-sm text-[#74808c]">
             <a href="/" class="hover:text-[#c6f135]">Home</a>
             <span aria-hidden="true">/</span>
@@ -10,15 +9,6 @@ export function Vitamins() {
             <span aria-hidden="true">/</span>
             <span aria-current="page">Vitamins</span>
           </nav>
-=======
-          <section id="products-card" className="space-y-5">
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <div className="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">HAND-PICKED</div>
-                <h2 className="text-2xl font-semibold md:text-3xl">Featured products</h2>
-              </div>
-            </div>
->>>>>>> 3ac5b6beaa1a8c52c7ffc13d6556986a47cc3b26
 
           <section aria-labelledby="catalog-products-heading">
   <form id="catalog-controls" role="search" className="grid items-end gap-4 rounded-2xl border border-[#30363b] bg-[#1c2024] p-4 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr]">
