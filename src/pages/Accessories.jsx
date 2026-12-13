@@ -78,7 +78,7 @@ export function Accessories() {
 
               <button type="button">🛒 Add to Cart</button>
 
-              <button type="button">⇄</button>
+              <button type="button" data-product-action="compare" aria-label="Compare product">⇄</button>
             </article>
 
             <article>
@@ -103,7 +103,7 @@ export function Accessories() {
 
               <button type="button">🛒 Add to Cart</button>
 
-              <button type="button">⇄</button>
+              <button type="button" data-product-action="compare" aria-label="Compare product">⇄</button>
             </article>
 
             <article>
@@ -128,7 +128,7 @@ export function Accessories() {
 
               <button type="button">🛒 Add to Cart</button>
 
-              <button type="button">⇄</button>
+              <button type="button" data-product-action="compare" aria-label="Compare product">⇄</button>
             </article>
 
             <article>
@@ -153,7 +153,7 @@ export function Accessories() {
 
               <button type="button">🛒 Add to Cart</button>
 
-              <button type="button">⇄</button>
+              <button type="button" data-product-action="compare" aria-label="Compare product">⇄</button>
             </article>
           </section>
         </main>

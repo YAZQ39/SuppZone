@@ -337,24 +337,27 @@ const shopToast = document.getElementById("shop-toast");
 const shopToastMessage = document.getElementById("shop-toast-message");
 const shopToastCart = document.getElementById("shop-toast-cart");
 const shopToastWishlist = document.getElementById("shop-toast-wishlist");
+const shopToastGmail = document.getElementById("shop-toast-gmail");
 let shopToastTimer;
 let shopToastHideTimer;
 
-function showShopToast(message, action) {
+function showShopToast(message, action, gmailLink = "") {
     if (!shopToast) return;
 
     window.clearTimeout(shopToastTimer);
     window.clearTimeout(shopToastHideTimer);
 
-    if (action === "cart") {
-        shopToast.dataset.kind = "cart";
-    } else {
-        shopToast.dataset.kind = "wishlist";
-    }
-
+    shopToast.dataset.kind = action || "wishlist";
     shopToastMessage.textContent = message;
     shopToastCart.hidden = action !== "cart";
     shopToastWishlist.hidden = action !== "wishlist";
+    shopToastGmail.hidden = !gmailLink;
+
+    if (gmailLink) {
+        shopToastGmail.href = gmailLink;
+    } else {
+        shopToastGmail.removeAttribute("href");
+    }
 
     if (shopToast.hidden) {
         shopToast.hidden = false;
@@ -368,9 +371,21 @@ function showShopToast(message, action) {
 
         shopToastHideTimer = window.setTimeout(function () {
             shopToast.hidden = true;
+            shopToastGmail.removeAttribute("href");
         }, 220);
-    }, 4500);
+    }, gmailLink ? 10000 : 4500);
 }
+
+window.addEventListener("suppzone:contact-submitted", function (event) {
+    showShopToast(event.detail.message, "contact", event.detail.gmailLink);
+});
+
+document.addEventListener("click", function (event) {
+    const button = event.target.closest?.('button[data-product-action="compare"]');
+    if (button) {
+        window.alert("Product comparison is still under development.");
+    }
+});
 
 for (const button of document.querySelectorAll(
     '[data-product-action="add-to-cart"]',

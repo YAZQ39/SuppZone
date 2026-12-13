@@ -66,7 +66,6 @@ export function Contact() {
 
                 <p id="formResult" role="status" hidden={!feedback.message} className="text-sm text-gray-400">
                   {feedback.message}
-                  {feedback.emailLink && <a href={feedback.emailLink} className="ml-1 font-semibold underline">Open email draft</a>}
                 </p>
               </form>
             </section>

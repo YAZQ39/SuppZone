@@ -3,6 +3,12 @@ import { useState } from "react";
 const formEndpoint = import.meta.env.VITE_CONTACT_FORM_ENDPOINT?.trim();
 const supportEmail = "support@suppzone.com";
 
+function showContactToast(message, gmailLink = "") {
+    window.dispatchEvent(new CustomEvent("suppzone:contact-submitted", {
+        detail: { message, gmailLink }
+    }));
+}
+
 export function useContactForm() {
     const [feedback, setFeedback] = useState({ message: "" });
     const [sending, setSending] = useState(false);
@@ -30,9 +36,14 @@ export function useContactForm() {
             const subject = form.elements.subject;
             const title = subject ? subject.options[subject.selectedIndex].text : "SuppZone support request";
             const body = name + " (" + email + ")\n\n" + message;
-            const emailLink = "mailto:" + supportEmail + "?subject=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+            const gmailLink = new URL("https://mail.google.com/mail/?view=cm&fs=1");
+            gmailLink.searchParams.set("to", supportEmail);
+            gmailLink.searchParams.set("su", title);
+            gmailLink.searchParams.set("body", body);
 
-            setFeedback({ message: "Your email draft is ready.", emailLink: emailLink });
+            form.reset();
+            setFeedback({ message: "" });
+            showContactToast("Message submitted.", gmailLink.href);
             return;
         }
 
@@ -57,7 +68,8 @@ export function useContactForm() {
             }
 
             form.reset();
-            setFeedback({ message: "Thanks! Your message was sent." });
+            setFeedback({ message: "" });
+            showContactToast("Thanks! Your message was sent.");
         } catch {
             setFeedback({ message: "Could not send your message. Please try again." });
         } finally {
