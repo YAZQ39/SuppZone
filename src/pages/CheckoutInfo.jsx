@@ -242,7 +242,7 @@ export function CheckoutInfo() {
                             </div>
 
                             <div>
-                                <label htmlFor="postal-code" className="mb-1.5 block text-xs font-semibold text-gray-300">Postal code</label>
+                                <label htmlFor="postal-code" className="mb-1.5 block text-xs font-semibold text-gray-300">Postal code <span className="font-normal text-gray-500">(optional)</span></label>
                                 <input id="postal-code" name="postal-code" defaultValue={savedInfo["postal-code"] || ""} type="text" autoComplete="postal-code" placeholder="Postal code" className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
                             </div>
 
