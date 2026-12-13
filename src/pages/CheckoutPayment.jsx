@@ -155,7 +155,7 @@ export function CheckoutPayment() {
 
           <div>
             <p className="clarification mb-2 text-[12px] font-bold tracking-[0.25em] text-[#c5f52b]">SECURE CHECKOUT</p>
-            <h1 className="text-2xl mb-2 text-[18px] font-black tracking-tight text-white sm:text-3xl">Payment &amp; confirmation</h1>
+            <h1 className="mb-2 font-sans text-3xl font-black tracking-tight">Payment &amp; confirmation</h1>
             <p className="mt-2 text-sm text-gray-400">Choose how you would like to pay and complete your order.</p>
           </div>
 

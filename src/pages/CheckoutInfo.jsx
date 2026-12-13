@@ -162,7 +162,7 @@ export function CheckoutInfo() {
             <div className="mb-0 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div>
                     <p className="clarification mb-2 text-[12px] font-bold tracking-[0.25em] text-[#c5f52b]">SECURE CHECKOUT</p>
-                    <h1 className="text-2xl mb-2 text-[18px] font-black tracking-tight text-white sm:text-3xl">Complete your order</h1>
+                    <h1 className="mb-2 font-sans text-3xl font-black tracking-tight">Complete your order</h1>
                     <p className="mt-2 text-sm text-gray-400">Review your details and get your essentials on the way.</p>
                 </div>
                 <p className="text-xs text-gray-500"><span className="clarification text-[#c5f52b]">01</span> Information <span className="mx-2 text-[#596064]">/</span> 02 Review <span className="mx-2 text-[#596064]">/</span> 03 Confirmation</p>

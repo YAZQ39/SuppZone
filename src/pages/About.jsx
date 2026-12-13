@@ -129,20 +129,24 @@ export function About() {
             How ordering works
           </h2>
 
-          <ol className="grid list-inside list-decimal gap-3 text-sm leading-6 text-gray-400 marker:font-bold marker:text-[#c5f52b] sm:grid-cols-2 lg:grid-cols-4">
-            <li className="rounded-lg border border-[#30373a] bg-[#15191d] px-4 py-3">
+          <ol role="list" className="grid list-none gap-3 text-sm leading-6 text-gray-400 sm:grid-cols-2 lg:grid-cols-4">
+           <li className="rounded-lg border border-[#30373a] bg-[#15191d] px-4 py-3">
+              <span aria-hidden="true" className="clarification mr-1 font-bold text-[#c5f52b]">1.</span>
               Pick what you want and press add to cart.
             </li>
 
             <li className="rounded-lg border border-[#30373a] bg-[#15191d] px-4 py-3">
+              <span aria-hidden="true" className="clarification mr-1 font-bold text-[#c5f52b]">2.</span>
               Check your cart and change quantities if you need to.
             </li>
 
             <li className="rounded-lg border border-[#30373a] bg-[#15191d] px-4 py-3">
+              <span aria-hidden="true" className="clarification mr-1 font-bold text-[#c5f52b]">3.</span>
               Fill in your name and address, then confirm.
             </li>
 
             <li className="rounded-lg border border-[#30373a] bg-[#15191d] px-4 py-3">
+              <span aria-hidden="true" className="clarification mr-1 font-bold text-[#c5f52b]">4.</span>
               Follow the order from the
               <a href="/order-history" className="mx-1 inline-block whitespace-nowrap font-bold text-white hover:text-[#c6f135] hover:underline">
                 My orders

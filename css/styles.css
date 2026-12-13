@@ -125,14 +125,12 @@ html[data-theme="light"] .home-image {
 /* category section styles */
 
 html[data-theme="light"] .clarification {
-  color: #c6f135;
-  font-weight: 800;
-  text-shadow: 0 1px 2px rgb(20 27 33 / 50%);
+    font-weight: 800;
+    text-shadow: 0 1px 2px rgb(20 27 33 / 65%);
 }
 
 html[data-theme="light"] #categories h2 {
   color: #141b21;
-  font-weight: 600;
 }
 
 html[data-theme="light"] #categories a.group {
