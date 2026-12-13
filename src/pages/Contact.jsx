@@ -1,39 +1,8 @@
 import { useEffect } from "react";
-import { submitContact } from "./check";
+import { useContactForm } from "../Hooks/usecontactFrom.js";
 
 export function Contact() {
-    //  للتحقق من نموذج التواصل
-    function submitContact(event) {
-        // منع إعادة تحميل الصفحة
-        event.preventDefault();
-
-        // لاختيار العناصر
-        const nameInput = document.getElementById("name");
-        const emailInput = document.getElementById("email");
-        const messageInput = document.getElementById("message");
-        const result = document.getElementById("formResult");
-
-        // عشان اقرء القيم
-        const name = nameInput.value.trim();
-        const email = emailInput.value.trim();
-        const message = messageInput.value.trim();
-
-        if (name === "" || email === "" || message === "") {
-            result.textContent = "All fields are required!";
-            result.style.color = "red";
-        } else if (!emailInput.validity.valid) {
-            result.textContent = "Enter a valid email address!";
-            result.style.color = "red";
-        } else {
-            result.textContent = "Thank you, " + name + "! Your message is valid.";
-            result.style.color = "#c5f52b";
-
-            // تفريغ الخانات
-            nameInput.value = "";
-            emailInput.value = "";
-            messageInput.value = "";
-        }
-    }
+    const { feedback, sending, handleSubmit } = useContactForm();
 
     useEffect(function () {
         const previousTitle = document.title;
@@ -53,7 +22,7 @@ export function Contact() {
             <h1 className="mb-2 font-sans text-4xl font-black tracking-tight"> Contact <span className="text-[#b9f227]">Us</span></h1>
 
             <p className="mt-4 text-md leading-relaxed text-gray-300">Have a question about an order, supplement ingredients, or shipping?</p>
-            <p className="mt-4 text-md leading-relaxed text-gray-300">Send us a message and our team will get back to you.</p>
+            <p className="mt-4 text-md leading-relaxed text-gray-300">Use the form below or contact us directly by email.</p>
           </section>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -61,9 +30,8 @@ export function Contact() {
             <section className="lg:col-span-2 bg-[#15181c] border border-white/10 rounded-2xl p-6 md:p-8">
 
               <h2 className="text-2xl font-bold"> Send a message </h2>
-              <form onSubmit={submitContact} noValidate></form> 
 
-              <form onSubmit={submitContact} noValidate className="flex flex-col gap-5 mt-6">
+              <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5 mt-6">
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
 
@@ -94,9 +62,12 @@ export function Contact() {
                   <textarea id="message" name="message" rows={5} placeholder="Write your message here..." required className="w-full bg-[#101214] border border-white/15 rounded-lg p-3 focus:outline-none focus:border-[#b9f227]"></textarea>
                 </div>
 
-                <button type="submit" className="self-start bg-[#b9f227] text-black font-bold rounded-lg px-7 py-2.5 hover:brightness-110"> Send Message </button>
+                <button type="submit" disabled={sending} className="self-start bg-[#b9f227] text-black font-bold rounded-lg px-7 py-2.5 hover:brightness-110"> Send Message </button>
 
-                <p id="formResult" className="text-sm"></p>
+                <p id="formResult" role="status" hidden={!feedback.message} className="text-sm text-gray-400">
+                  {feedback.message}
+                  {feedback.emailLink && <a href={feedback.emailLink} className="ml-1 font-semibold underline">Open email draft</a>}
+                </p>
               </form>
             </section>
 

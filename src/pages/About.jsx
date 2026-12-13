@@ -1,12 +1,12 @@
+import { useContactForm } from "../Hooks/usecontactFrom.js";
 
-import { useContactForm } from "./useContactForm";
 export function About() {
-    const { status, handleSubmit } = useContactForm();
+    const { feedback, sending, handleSubmit } = useContactForm();
 
     return (
         <main className="about-page mx-auto grid w-full max-w-[1250px] grid-cols-1 gap-6 px-4 py-10 md:px-5 lg:grid-cols-12 font-[Inter,system-ui,sans-serif] font-[Inter]">
           <section className="rounded-xl border border-[#30373a] bg-gradient-to-br from-[#27302a] via-[#1b1f21] to-[#1b1f21] p-6 sm:p-8 lg:col-span-7">
-            <h1 className="mb-3 font-sans text-3xl font-black tracking-tight text-white sm:text-4xl">About <span className="about-highlight">Supp<span><spam className=" text-[#c6f135]">Zone</spam></span></span></h1>
+            <h1 className="mb-3 font-sans text-3xl font-black tracking-tight text-white sm:text-4xl">About <span className="about-highlight">Supp<span className="text-[#c6f135]">Zone</span></span></h1>
 
             <p className="mb-4 text-base font-medium leading-relaxed text-gray-200 sm:text-lg">A complete destination for sports nutrition, supplements, and fitness essentials.</p>
 
@@ -37,7 +37,7 @@ export function About() {
 
           <section className="rounded-xl border border-[#30373a] bg-[#1b1f21] p-5 sm:p-6 lg:col-span-12">
             <h2 className="mb-4 text-xl font-bold tracking-tight text-white sm:text-2xl">What you can find here</h2>
-<form onSubmit={submitContact} noValidate></form>
+
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               <a href="/shop" className="group block rounded-lg border border-[#30373a] bg-[#15191d] p-4 transition hover:border-[#c5f52b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c5f52b]">
                 <h3 className="mb-1 text-base font-bold text-white transition group-hover:text-[#c5f52b]">Shop all</h3>
@@ -138,7 +138,7 @@ export function About() {
           <section id="contact" className="rounded-xl border border-[#30373a] bg-[#1b1f21] p-5 sm:p-6 scroll-mt-6 lg:col-span-5 lg:self-start">
             <h2 className="mb-4 text-xl font-bold tracking-tight text-white sm:text-2xl">Send us a message</h2>
 
-            <form action="#" method="post" className="grid gap-4 sm:grid-cols-2">
+            <form onSubmit={handleSubmit} noValidate className="grid gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="name" className="text-sm text-gray-300">Name</label>
 
@@ -157,7 +157,12 @@ export function About() {
                 <textarea id="message" name="message" rows="4" required className="resize-y rounded-lg border border-[#363d40] bg-[#101213] px-3 py-2.5 text-sm text-white transition focus:border-[#c5f52b] focus:outline-none focus:ring-1 focus:ring-[#c5f52b]"></textarea>
               </div>
 
-              <button type="submit" className="justify-self-start rounded-lg bg-[#c5f52b] px-6 py-2.5 text-sm font-bold text-[#101213] transition hover:bg-[#d4ff45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c5f52b]">Send</button>
+              <button type="submit" disabled={sending} className="justify-self-start rounded-lg bg-[#c5f52b] px-6 py-2.5 text-sm font-bold text-[#101213] transition hover:bg-[#d4ff45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c5f52b]">Send</button>
+
+              <p role="status" hidden={!feedback.message} className="text-sm text-gray-400 sm:col-span-2">
+                {feedback.message}
+                {feedback.emailLink && <a href={feedback.emailLink} className="ml-1 font-semibold underline">Open email draft</a>}
+              </p>
             </form>
           </section>
         </main>
