@@ -91,11 +91,11 @@ export const products = [
 {
     id: "s1p002",
     name: "Creatine Monohydrate",
-    brand: "IronPeak",
+    brand: "Optimum Nutrition",
     category: "Supplements",
     price: 94.99,
     originalPrice: 94.99,
-    image: "/img/IronPeak-Creatine-Monohydrate (1).png",
+    image: "img/on creatine.png",
     description: "Pure micronized creatine monohydrate to support strength and power during high-intensity workouts.",
     ingredients: "5,000 mg of Micronized Creatine Powder`, Dietary Supplement, Power Strength and Muscle Growth",
     specifications: {
@@ -144,20 +144,20 @@ export const products = [
 
 {
     id: "s2p001",
-    name: "",
-    brand: "",
+    name: "Training T-Shirt",
+    brand: "Adidas",
     category: "Sportwear",
-    price: 0,
-    originalPrice: 0,
-    image: "",
-    description: "",
-    ingredients: "",
+    price: 59.99,
+    originalPrice: 59.99,
+    image: "img/Training T-Shirt.jpg",
+    description: "A comfortable and breathable training t-shirt for everyday workouts.",
+    ingredients: " The Adidas Training T-Shirt is made from lightweight, moisture-wicking fabric that keeps you dry and comfortable during workouts. Its classic design and relaxed fit make it suitable for various training activities, while the iconic Adidas logo adds a stylish touch. Perfect for both indoor and outdoor exercise sessions.",
     specifications: {
-        Package: "",
-        Type: ""
+        Package: " 1 T-Shirt",
+        Type: "T-Shirt"
     },
-    rating: 0,
-    reviewCount: 0
+    rating: 4.4,
+    reviewCount: 38
 },
 {
     id: "s2p002",
@@ -286,20 +286,20 @@ export const products = [
 
 {
     id: "s4p001",
-    name: "",
-    brand: "",
+    name: "Premium Shaker Bottle",
+    brand: "Optimum Nutrition",
     category: "Accessories",
-    price: 0,
-    originalPrice: 0,
-    image: "",
-    description: "",
-    ingredients: "",
+    price: 24.99,
+    originalPrice: 24.99,
+    image: "img/C101268_Image_01_aligned.png",
+    description: "High-quality shaker bottle for mixing supplements.",
+    ingredients: "The Optimum Nutrition Premium Shaker Bottle is designed for mixing protein shakes, pre-workouts, and other supplements. It features a leak-proof lid, a built-in mixing mechanism, and a convenient carrying loop. The bottle is made from durable, BPA-free plastic and is easy to clean, making it an essential accessory for fitness enthusiasts.",
     specifications: {
-        Package: "",
-        Type: ""
+        Package: "1 Bottle",
+        Type: "Shaker Bottle"
     },
-    rating: 0,
-    reviewCount: 0
+    rating: 4.5,
+    reviewCount: 143
 },
 {
     id: "s4p002",
