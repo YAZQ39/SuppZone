@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
 import { formatPrice } from "../services/checkoutTotals.js";
 
-const confirmationKey = "suppzone_checkout_confirmation";
+import { getActiveUser, checkoutConfirmationKey } from "../services/services_storage.js";
 
 function readConfirmation() {
     try {
-        const order = JSON.parse(sessionStorage.getItem(confirmationKey));
+        const user = getActiveUser();
+        const confirmation = JSON.parse(sessionStorage.getItem(checkoutConfirmationKey));
+        if (user === null || !confirmation || confirmation.user !== user) return null;
 
+        const order = confirmation.order;
         if (order && Array.isArray(order.items) && order.items.length > 0 && Number.isFinite(order.total)) {
             return order;
         }

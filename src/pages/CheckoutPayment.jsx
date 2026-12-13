@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { readCart, saveCart } from "../services/services_storage.js";
+import { useEffect, useRef, useState } from "react";
+import { getActiveUser, readCart, saveCheckoutOrder, clearCheckoutDraft, checkoutConfirmationKey } from "../services/services_storage.js";
 import { calculateTotals, formatPrice } from "../services/checkoutTotals.js";
 
 const infoKey = "suppzone_checkout_info";
@@ -28,7 +28,10 @@ function hasDeliveryDetails() {
 
 export function CheckoutPayment() {
     const [payment, setPayment] = useState("card");
-    const [confirmedOrder, setConfirmedOrder] = useState(null);
+    const [placingOrder, setPlacingOrder] = useState(false);
+    const [orderError, setOrderError] = useState("");
+    const submitting = useRef(false);
+    const checkoutUser = getActiveUser();
 
     let delivery = "standard";
     if (sessionStorage.getItem(deliveryKey) === "express") {
@@ -36,17 +39,19 @@ export function CheckoutPayment() {
     }
 
     const appliedCode = sessionStorage.getItem(discountKey);
-    const totals = confirmedOrder || calculateTotals(readCart(), delivery, appliedCode);
+    const totals = calculateTotals(readCart(), delivery, appliedCode);
     const isEmpty = totals.count === 0;
-    const needsInfo = !confirmedOrder && !hasDeliveryDetails();
+    const needsInfo = !hasDeliveryDetails();
 
     useEffect(function () {
+        if (placingOrder) return;
+
         if (isEmpty) {
             window.location.replace("/cart");
         } else if (needsInfo) {
             window.location.replace("/checkout/info");
         }
-    }, [isEmpty, needsInfo]);
+    }, [isEmpty, needsInfo, placingOrder]);
 
     useEffect(function () {
         const previousTitle = document.title;
@@ -81,8 +86,11 @@ export function CheckoutPayment() {
         setPayment(event.target.value);
     }
 
-    function placeOrder(event) {
-        event.preventDefault();
+    function finishOrder() {
+        if (checkoutUser === null || getActiveUser() !== checkoutUser) {
+            window.location.replace("/checkout/info");
+            return;
+        }
 
         if (!hasDeliveryDetails()) {
             window.location.replace("/checkout/info");
@@ -116,28 +124,53 @@ export function CheckoutPayment() {
             delivery: delivery,
             payment: payment
         };
-        const orderHistoryKey = "suppzone_orders";
-        const savedOrders = JSON.parse(localStorage.getItem(orderHistoryKey) || "[]");
-
-        savedOrders.unshift({
+        const saved = saveCheckoutOrder({
             number: order.number,
             date: order.date,
             items: order.items,
             total: order.total,
             status: "Placed"
-        });
-        localStorage.setItem(orderHistoryKey, JSON.stringify(savedOrders));
-        sessionStorage.setItem("suppzone_checkout_confirmation", JSON.stringify(order));
+        }, checkoutUser);
 
-        saveCart([]);
-        sessionStorage.removeItem(infoKey);
-        sessionStorage.removeItem(deliveryKey);
-        sessionStorage.removeItem(discountKey);
+        if (!saved) {
+            window.location.replace("/checkout/info");
+            return;
+        }
+
+        try {
+            const confirmation = { user: checkoutUser, order: order };
+            sessionStorage.setItem(checkoutConfirmationKey, JSON.stringify(confirmation));
+            clearCheckoutDraft();
+        } catch {
+            window.location.replace("/order-history#order-" + encodeURIComponent(order.number));
+            return;
+        }
 
         window.location.replace("/checkout/confirmation");
     }
 
-    if (isEmpty || needsInfo) return null;
+    async function placeOrder(event) {
+        event.preventDefault();
+        if (submitting.current) return;
+
+        submitting.current = true;
+        setPlacingOrder(true);
+        setOrderError("");
+
+        try {
+            if (navigator.locks) {
+                await navigator.locks.request("suppzone-checkout:" + checkoutUser, finishOrder);
+            } else {
+                finishOrder();
+            }
+        } catch {
+            submitting.current = false;
+            setPlacingOrder(false);
+            setOrderError("Could not save your order. Please try again.");
+        }
+    }
+
+    if (!placingOrder && (isEmpty || needsInfo)) return null;
 
     let discountText = formatPrice(totals.discount);
     if (totals.discount > 0) {
@@ -245,7 +278,8 @@ export function CheckoutPayment() {
                   </span>
                 </label>
 
-                <button type="submit" className="mt-5 block w-full rounded-lg bg-[#c5f52b] px-4 py-3.5 text-center text-xs font-black uppercase tracking-wide text-[#101213] no-underline transition hover:bg-[#d4ff45]">Place order</button>
+                {orderError && <p role="alert" className="mt-4 text-sm text-red-400">{orderError}</p>}
+                <button type="submit" disabled={placingOrder} className="mt-5 block w-full rounded-lg bg-[#c5f52b] px-4 py-3.5 text-center text-xs font-black uppercase tracking-wide text-[#101213] no-underline transition hover:bg-[#d4ff45] disabled:opacity-60">{placingOrder ? "Placing order..." : "Place order"}</button>
                 <a href="/checkout/review" className="mt-5 flex items-center justify-center gap-2 text-xs font-semibold text-gray-400 no-underline transition hover:text-[#c5f52b]"><span aria-hidden="true">←</span>Back to review</a>
               </section>
             </section>

@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { products } from "../../js/data_products.js";
-import { readCart, saveCart, MAX_CART_QUANTITY } from "../services/services_storage.js";
+import { readCart, saveCart, getCartStorageKey, MAX_CART_QUANTITY } from "../services/services_storage.js";
 
 export function useCart() {
     const [cart, setCart] = useState(readCart);
 
     useEffect(function () {
         function syncCart(event) {
-            if (event.type === "storage" && event.key !== "suppzone_cart" && event.key !== null) {
+            if (event.type === "storage" && event.key !== getCartStorageKey() && event.key !== null) {
                 return;
             }
 

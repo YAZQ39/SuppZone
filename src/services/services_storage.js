@@ -1,10 +1,56 @@
-// Read cart from local storage
-const storageKey = "suppzone_cart";
+export const sessionKey = "suppzone_demo_user";
+export const checkoutConfirmationKey = "suppzone_checkout_confirmation";
 export const MAX_CART_QUANTITY = 10;
 
-export function readCart() {
+const guestCartKey = "suppzone_cart";
+const guestFavoriteKey = "suppzone_wishlist";
+
+export function accountKey(email) {
+    return "suppzone_account:" + email;
+}
+
+export function readSaved(key) {
     try {
-        const cart = JSON.parse(localStorage.getItem(storageKey));
+        const value = localStorage.getItem(key);
+        if (value !== null) {
+            return JSON.parse(value);
+        }
+    } catch {
+        return null;
+    }
+
+    return null;
+}
+
+export function getActiveUser() {
+    const user = sessionStorage.getItem(sessionKey);
+
+    if (user === null || user === "yes") {
+        return user;
+    }
+
+    const account = readSaved(accountKey(user));
+    if (account && account.profile) {
+        return user;
+    }
+
+    return null;
+}
+
+export function getCartStorageKey(user = getActiveUser()) {
+    if (user === null) return guestCartKey;
+    return guestCartKey + ":" + user;
+}
+
+export function getFavoriteStorageKey(user = getActiveUser()) {
+    if (user === null) return guestFavoriteKey;
+    return guestFavoriteKey + ":" + user;
+}
+
+// Read cart from local storage
+export function readCart(user = getActiveUser()) {
+    try {
+        const cart = readSaved(getCartStorageKey(user));
 
         if (!Array.isArray(cart)) {
             return [];
@@ -31,15 +77,13 @@ export function readCart() {
 }
 
 // Save cart to local storage
-export function saveCart(cart) {
-    localStorage.setItem(storageKey, JSON.stringify(cart));
+export function saveCart(cart, user = getActiveUser()) {
+    localStorage.setItem(getCartStorageKey(user), JSON.stringify(cart));
 }
 
-const favoriteKey = "suppzone_wishlist";
-
-export function readFavorite() {
+export function readFavorite(user = getActiveUser()) {
     try {
-        const ids = JSON.parse(localStorage.getItem(favoriteKey));
+        const ids = readSaved(getFavoriteStorageKey(user));
 
         if (Array.isArray(ids)) {
             const favorites = [];
@@ -59,17 +103,83 @@ export function readFavorite() {
     return [];
 }
 
-export function saveFavorite(ids) {
-    localStorage.setItem(favoriteKey, JSON.stringify(ids));
+export function saveFavorite(ids, user = getActiveUser()) {
+    localStorage.setItem(getFavoriteStorageKey(user), JSON.stringify(ids));
+}
+
+export function moveGuestShopping(user) {
+    const guestCart = readCart(null);
+    if (guestCart.length > 0) {
+        const accountCart = readCart(user);
+
+        for (const guestItem of guestCart) {
+            const accountItem = accountCart.find(function (item) {
+                return item.id === guestItem.id;
+            });
+
+            if (accountItem) {
+                accountItem.quantity = Math.min(accountItem.quantity + guestItem.quantity, MAX_CART_QUANTITY);
+            } else {
+                accountCart.push(guestItem);
+            }
+        }
+
+        saveCart(accountCart, user);
+        localStorage.removeItem(guestCartKey);
+    }
+
+    const guestFavorites = readFavorite(null);
+    if (guestFavorites.length > 0) {
+        const accountFavorites = readFavorite(user);
+
+        for (const id of guestFavorites) {
+            if (!accountFavorites.includes(id)) accountFavorites.push(id);
+        }
+
+        saveFavorite(accountFavorites, user);
+        localStorage.removeItem(guestFavoriteKey);
+    }
+}
+
+function getOrdersStorageKey(user) {
+    return "suppzone_orders:" + user;
 }
 
 export function readOrders() {
-    try {
-        const orders = JSON.parse(localStorage.getItem("suppzone_orders") || "[]");
-        if (Array.isArray(orders)) return orders;
-    } catch {
-        return [];
-    }
+    const user = getActiveUser();
+    if (user === null) return [];
+
+    const orders = readSaved(getOrdersStorageKey(user));
+    if (Array.isArray(orders)) return orders;
 
     return [];
+}
+
+export function saveCheckoutOrder(order, user) {
+    if (user === null || getActiveUser() !== user) return false;
+
+    const key = getOrdersStorageKey(user);
+    const previousOrders = localStorage.getItem(key);
+    const orders = readOrders();
+    orders.unshift(order);
+    localStorage.setItem(key, JSON.stringify(orders));
+
+    try {
+        localStorage.removeItem(getCartStorageKey(user));
+    } catch (error) {
+        if (previousOrders === null) {
+            localStorage.removeItem(key);
+        } else {
+            localStorage.setItem(key, previousOrders);
+        }
+        throw error;
+    }
+
+    return true;
+}
+
+export function clearCheckoutDraft() {
+    sessionStorage.removeItem("suppzone_checkout_info");
+    sessionStorage.removeItem("suppzone_checkout_delivery");
+    sessionStorage.removeItem("suppzone_checkout_discount");
 }

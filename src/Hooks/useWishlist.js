@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { products } from "../../js/data_products.js";
-import { readCart, saveCart, readFavorite, saveFavorite, MAX_CART_QUANTITY } from "../services/services_storage.js";
+import { readCart, saveCart, readFavorite, saveFavorite, getFavoriteStorageKey, MAX_CART_QUANTITY } from "../services/services_storage.js";
 
 function findProduct(id) {
     const product = products.find(function (product) {
@@ -22,7 +22,7 @@ export function useWishlist() {
         const timers = removalTimers.current;
 
         function syncWishlist(event) {
-            if (event.type === "storage" && event.key !== "suppzone_wishlist" && event.key !== null) {
+            if (event.type === "storage" && event.key !== getFavoriteStorageKey() && event.key !== null) {
                 return;
             }
 

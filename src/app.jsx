@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Routes, Route } from "react-router";
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useMatch } from "react-router";
 import { loadProducts } from "../js/data_products.js";
+import { getActiveUser } from "./services/auth.js";
 
 import { Header } from "./components/header.jsx";
 import { Footer } from "./components/footer.jsx";
@@ -33,6 +34,31 @@ import { Accessories } from "./pages/Accessories.jsx";
 
 import { Compare } from "./pages/Compare.jsx";
 
+function RequireAccount() {
+    const isOrderHistory = useMatch("/order-history");
+    const user = getActiveUser();
+
+    useEffect(function () {
+        function checkRestoredAccount(event) {
+            if (event.persisted && getActiveUser() !== user) {
+                window.location.reload();
+            }
+        }
+
+        window.addEventListener("pageshow", checkRestoredAccount);
+        return function () {
+            window.removeEventListener("pageshow", checkRestoredAccount);
+        };
+    }, [user]);
+
+    if (user === null) {
+        const next = isOrderHistory ? "orders" : "checkout";
+        return <Navigate to={"/auth?next=" + next} replace />;
+    }
+
+    return <Outlet />;
+}
+
 function App() {
     useEffect(function () {
         import("../js/app.js");
@@ -48,10 +74,13 @@ function App() {
                 <Route path="/product" element={<Product />} />
                 <Route path="/auth" element={<Auth />} />
                 <Route path="/profile" element={<Profile />} />
-                <Route path="/checkout/info" element={<CheckoutInfo />} />
-                <Route path="/checkout/review" element={<CheckoutReview />} />
-                <Route path="/checkout/payment" element={<CheckoutPayment />} />
-                <Route path="/checkout/confirmation" element={<CheckoutConfirmation />} />
+                <Route element={<RequireAccount />}>
+                    <Route path="/checkout/info" element={<CheckoutInfo />} />
+                    <Route path="/checkout/review" element={<CheckoutReview />} />
+                    <Route path="/checkout/payment" element={<CheckoutPayment />} />
+                    <Route path="/checkout/confirmation" element={<CheckoutConfirmation />} />
+                    <Route path="/order-history" element={<OrderHistory />} />
+                </Route>
 
                 <Route path="/about" element={<About />} />
                 <Route path="/contact-us" element={<Contact />} />
@@ -60,7 +89,6 @@ function App() {
 
                 <Route path="/wishlist" element={<Wishlist />} />
                 <Route path="/cart" element={<Cart />} />
-                <Route path="/order-history" element={<OrderHistory />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/compare" element={<Compare />} />
 

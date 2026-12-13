@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { Header } from "../src/components/header.jsx";
+import { clearCheckoutDraft } from "../src/services/services_storage.js";
 
 function mountComponent(id, Component) {
     const container = document.getElementById(id);
@@ -16,18 +17,14 @@ function mountComponent(id, Component) {
 
 mountComponent("site-header", Header);
 
-const isReactCheckout = window.location.pathname.startsWith("/checkout/");
-
-if (!isReactCheckout) {
-    function resetCheckout() {
-        sessionStorage.removeItem("suppzone_checkout_info");
-        sessionStorage.removeItem("suppzone_checkout_delivery");
-        sessionStorage.removeItem("suppzone_checkout_discount");
+function resetCheckout() {
+    if (!window.location.pathname.startsWith("/checkout/")) {
+        clearCheckoutDraft();
     }
-
-    resetCheckout();
-    window.addEventListener("pageshow", resetCheckout);
 }
+
+resetCheckout();
+window.addEventListener("pageshow", resetCheckout);
 
 import { Footer } from "../src/components/footer.jsx";
 mountComponent("site-footer", Footer);
@@ -221,6 +218,7 @@ for (const card of document.querySelectorAll("article[data-product-id]")) {
 import {
     readCart,
     saveCart,
+    getCartStorageKey,
     MAX_CART_QUANTITY,
 } from "../src/services/services_storage.js";
 
@@ -423,6 +421,7 @@ renderCart();
 import {
     readFavorite,
     saveFavorite,
+    getFavoriteStorageKey,
 } from "../src/services/services_storage.js";
 
 const favoriteButtons = document.querySelectorAll(
@@ -513,6 +512,11 @@ window.addEventListener("suppzone:wishlist-moved", function (event) {
 
 renderFavorite();
 
+window.addEventListener("suppzone:shopping-account-changed", function () {
+    renderCart();
+    renderFavorite();
+});
+
 window.addEventListener("pageshow", function (event) {
     if (event.persisted) {
         renderCart();
@@ -521,11 +525,11 @@ window.addEventListener("pageshow", function (event) {
 });
 
 window.addEventListener("storage", function (event) {
-    if (event.key === "suppzone_cart" || event.key === null) {
+    if (event.key === getCartStorageKey() || event.key === null) {
         renderCart();
     }
 
-    if (event.key === "suppzone_wishlist" || event.key === null) {
+    if (event.key === getFavoriteStorageKey() || event.key === null) {
         renderFavorite();
     }
 });
