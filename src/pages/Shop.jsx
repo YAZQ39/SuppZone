@@ -2,14 +2,61 @@ export function Shop() {
     return (
         <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
 
-        <section id="products-card" className="space-y-5">
+          <nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-2 text-sm text-[#74808c]">
+            <a href="/" class="hover:text-[#c6f135]">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Shop</span>
+          </nav>
 
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <div className="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">HAND-PICKED</div>
-              <h2 className="text-2xl font-semibold md:text-3xl">Featured products</h2>
-            </div>
-          </div>
+          <section aria-labelledby="catalog-products-heading">
+  <form id="catalog-controls" role="search" className="grid items-end gap-4 rounded-2xl border border-[#30363b] bg-[#1c2024] p-4 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr]">
+
+    <label htmlFor="catalog-search" className="grid gap-1.5 text-sm font-semibold sm:col-span-2 lg:col-span-1"> Search products
+      <input id="catalog-search" type="search" placeholder="Product or brand" className="min-h-[44px] min-w-0 rounded-lg border border-[#30363b] bg-[#f8fafc] px-3 py-2 font-medium text-[#101214] placeholder:text-[#74808c]" />
+    </label>
+
+    <label htmlFor="catalog-brand" className="grid gap-1.5 text-sm font-semibold">
+      Brand
+      <select id="catalog-brand" className="min-h-[44px] min-w-0 rounded-lg border border-[#30363b] bg-[#15191d] px-3 py-2 font-medium text-white">
+        <option className="bg-[#15191d] text-white" value="">All brands</option>
+        <option className="bg-[#15191d] text-white" value="NutriCore">NutriCore</option>
+        <option className="bg-[#15191d] text-white" value="WellSpring">WellSpring</option>
+        <option className="bg-[#15191d] text-white" value="VitaBalance">VitaBalance</option>
+        <option className="bg-[#15191d] text-white" value="DailyWell">DailyWell</option>
+        <option className="bg-[#15191d] text-white" value="Optimum Nutrition">Optimum Nutrition</option>
+        <option className="bg-[#15191d] text-white" value="Kaged">Kaged</option>
+        <option className="bg-[#15191d] text-white" value="NordicTrack">NordicTrack</option>
+        <option className="bg-[#15191d] text-white" value="TRX">TRX</option>
+        <option className="bg-[#15191d] text-white" value="Gaiam">Gaiam</option>
+        <option className="bg-[#15191d] text-white" value="DEGOL">DEGOL</option>
+      </select>
+    </label>
+
+    <label htmlFor="catalog-sort" className="grid gap-1.5 text-sm font-semibold">
+      Sort by
+      <select id="catalog-sort" className="min-h-[44px] min-w-0 rounded-lg border border-[#30363b] bg-[#15191d] px-3 py-2 font-medium text-white">
+        <option className="bg-[#15191d] text-white" value="recommended">Recommended</option>
+        <option className="bg-[#15191d] text-white" value="price-low">Price: low to high</option>
+        <option className="bg-[#15191d] text-white" value="price-high">Price: high to low</option>
+        <option className="bg-[#15191d] text-white" value="name">Name: A to Z</option>
+        <option className="bg-[#15191d] text-white" value="rating">Highest rated</option>
+      </select>
+    </label>
+  </form>
+
+  <div className="mb-4 mt-7 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h2 id="catalog-products-heading" className="text-2xl font-bold">Shop Products</h2>
+      <p id="catalog-count" role="status" className="mt-1 text-sm text-[#74808c]">20 products</p>
+    </div>
+
+    <button id="catalog-clear" type="button" hidden className="min-h-[40px] rounded-lg border border-[#30363b] px-3 py-2 text-sm font-semibold hover:border-[#c6f135]">
+      Clear filters
+    </button>
+  </div>
+</section>
+
+        <section id="products-card" className="space-y-5">
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 

@@ -95,7 +95,7 @@ export const products = [
     category: "Supplements",
     price: 94.99,
     originalPrice: 94.99,
-    image: "img/on creatine.png",
+    image: "/img/on creatine.png",
     description: "Pure micronized creatine monohydrate to support strength and power during high-intensity workouts.",
     ingredients: "5,000 mg of Micronized Creatine Powder`, Dietary Supplement, Power Strength and Muscle Growth",
     specifications: {
