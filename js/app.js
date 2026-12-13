@@ -145,8 +145,7 @@ for (const card of document.querySelectorAll("article[data-product-id]")) {
         !product.name ||
         !product.name.trim() ||
         !Number.isFinite(product.price)
-    )
-        continue;
+    ) continue;
 
     function get(field) {
         return card.querySelector("[data-product-" + field + "]");

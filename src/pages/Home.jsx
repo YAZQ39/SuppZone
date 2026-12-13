@@ -1,7 +1,7 @@
 export function Home() {
     return (
     <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
-  
+
       <section className="home grid items-center gap-8 rounded-3xl border border-[#30363b] bg-gradient-to-br from-[#1c2024] to-[#15191d] p-6 shadow-xl md:grid-cols-[0.9fr_1.1fr] md:gap-10 md:p-10">
 
         <div className="space-y-5 md:space-y-7">
@@ -107,41 +107,41 @@ export function Home() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
           <article data-product-id="s1p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-            
+
             <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
               <span data-product-sale className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
-          
+
               <a data-product-link href="/product?id=s1p001" aria-label="View">
                 <img data-product-image alt="" className="h-full w-full object-contain"/>
               </a>
-          
+
               <button id="add-to-wishlist" data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
                 <span aria-hidden="true" className="font-sans text-[18px] leading-none [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_currentColor] [button[aria-pressed=true]_&]:[-webkit-text-fill-color:#ef4444] [button[aria-pressed=true]_&]:[-webkit-text-stroke-color:#ef4444]"> &hearts;&#xfe0e; </span>
               </button>
 
             </div>
-          
+
             <div className="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
 
               <div data-product-brand className="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]"></div>
-          
+
                 <h3 className="text-base font-bold">
                   <a data-product-link data-product-name href="/product?id=s1p001" className="text-white hover:text-[#c6f135]"></a>
                 </h3>
-          
+
               <div data-product-rating-row className="flex items-center gap-2 text-sm">
                   <span data-product-stars className="text-amber-400"></span>
                   <span data-product-rating></span>
                   <small data-product-review-count className="text-xs text-[#74808c]"></small>
               </div>
-          
+
               <div data-product-category className="text-xs text-[#74808c]"></div>
-          
+
               <div className="flex items-center gap-2 text-lg font-bold">
                 <strong data-product-price></strong>
                 <span data-product-old-price className="ml-1 text-sm font-normal text-[#74808c] line-through"></span>
               </div>
-          
+
               <div className="flex gap-2">
                 <button type="button" data-product-action="add-to-cart" disabled className="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
                 <button type="button" aria-label="Compare product" className="rounded-xl border border-[#30363b] px-4 py-3 text-white transition hover:border-[#c6f135]">⇄</button>
@@ -152,40 +152,40 @@ export function Home() {
           </article>
 
           <article data-product-id="s1p002" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-            
+
             <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
-          
+
               <a data-product-link href="/product?id=s1p002" aria-label="View Creatine Monohydrate">
                 <img data-product-image alt="Creatine Monohydrate" className="h-full w-full object-contain"/>
               </a>
-          
+
               <button id="add-to-wishlist" data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
                 <span aria-hidden="true" className="font-sans text-[18px] leading-none [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_currentColor] [button[aria-pressed=true]_&]:[-webkit-text-fill-color:#ef4444] [button[aria-pressed=true]_&]:[-webkit-text-stroke-color:#ef4444]"> &hearts;&#xfe0e; </span>
               </button>
 
             </div>
-          
+
             <div className="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
 
               <div data-product-brand className="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]"></div>
-          
+
                 <h3 className="text-base font-bold">
                   <a data-product-link data-product-name href="/product?id=s1p002" className="text-white hover:text-[#c6f135]"></a>
                 </h3>
-          
+
               <div data-product-rating-row className="flex items-center gap-2 text-sm">
                 <span data-product-stars className="text-amber-400"></span>
                 <span data-product-rating></span>
                 <small data-product-review-count className="text-xs text-[#74808c]"></small>
               </div>
-          
+
               <div data-product-category className="text-xs text-[#74808c]"></div>
-          
+
               <div className="flex items-center gap-2 text-lg font-bold">
                 <strong data-product-price></strong>
                 <span data-product-old-price className="ml-1 text-sm font-normal text-[#74808c] line-through"></span>
               </div>
-          
+
               <div className="flex gap-2">
                 <button type="button" data-product-action="add-to-cart" disabled className="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
                 <button type="button" aria-label="Compare product" className="rounded-xl border border-[#30363b] px-4 py-3 text-white transition hover:border-[#c6f135]">⇄</button>
@@ -196,40 +196,40 @@ export function Home() {
           </article>
 
           <article data-product-id="s3p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-            
+
             <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
-          
+
               <a data-product-link href="/product?id=s3p001" aria-label="View Adjustable Dumbbell">
                 <img data-product-image alt="Adjustable Dumbbell" className="h-full w-full object-contain"/>
               </a>
-          
+
             <button id="add-to-wishlist" data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
                 <span aria-hidden="true" className="font-sans text-[18px] leading-none [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_currentColor] [button[aria-pressed=true]_&]:[-webkit-text-fill-color:#ef4444] [button[aria-pressed=true]_&]:[-webkit-text-stroke-color:#ef4444]"> &hearts;&#xfe0e; </span>
               </button>
 
             </div>
-          
+
             <div className="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
 
               <div data-product-brand className="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]"></div>
-          
+
                 <h3 className="text-base font-bold">
                   <a data-product-link data-product-name href="/product?id=s3p001" className="text-white hover:text-[#c6f135]"></a>
                 </h3>
-          
+
               <div data-product-rating-row className="flex items-center gap-2 text-sm">
                 <span data-product-stars className="text-amber-400"></span>
                 <span data-product-rating></span>
                 <small data-product-review-count className="text-xs text-[#74808c]"></small>
               </div>
-          
+
               <div data-product-category className="text-xs text-[#74808c]"></div>
-          
+
               <div className="flex items-center gap-2 text-lg font-bold">
                 <strong data-product-price></strong>
                 <span data-product-old-price className="ml-1 text-sm font-normal text-[#74808c] line-through"></span>
               </div>
-          
+
               <div className="flex gap-2">
                 <button type="button" data-product-action="add-to-cart" disabled className="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
                 <button type="button" aria-label="Compare product" className="rounded-xl border border-[#30363b] px-4 py-3 text-white transition hover:border-[#c6f135]">⇄</button>
@@ -240,40 +240,40 @@ export function Home() {
           </article>
 
           <article data-product-id="s4p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-            
+
             <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
-          
+
               <a data-product-link href="/product?id=s4p001" aria-label="View Premium Shaker">
                 <img data-product-image alt="Premium Shaker" className="h-full w-full object-contain"/>
               </a>
-          
+
               <button id="add-to-wishlist" data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
                 <span aria-hidden="true" className="font-sans text-[18px] leading-none [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_currentColor] [button[aria-pressed=true]_&]:[-webkit-text-fill-color:#ef4444] [button[aria-pressed=true]_&]:[-webkit-text-stroke-color:#ef4444]"> &hearts;&#xfe0e; </span>
               </button>
 
             </div>
-          
+
             <div className="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
 
               <div data-product-brand className="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]"></div>
-          
+
                 <h3 className="text-base font-bold">
                   <a data-product-link data-product-name href="/product?id=s4p001" className="text-white hover:text-[#c6f135]"></a>
                 </h3>
-          
+
               <div data-product-rating-row className="flex items-center gap-2 text-sm">
                 <span data-product-stars className="text-amber-400"></span>
                 <span data-product-rating></span>
                 <small data-product-review-count className="text-xs text-[#74808c]"></small>
               </div>
-          
+
               <div data-product-category className="text-xs text-[#74808c]"></div>
-          
+
               <div className="flex items-center gap-2 text-lg font-bold">
                 <strong data-product-price></strong>
                 <span data-product-old-price className="ml-1 text-sm font-normal text-[#74808c] line-through"></span>
               </div>
-          
+
               <div className="flex gap-2">
                 <button type="button" data-product-action="add-to-cart" disabled className="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
                 <button type="button" aria-label="Compare product" className="rounded-xl border border-[#30363b] px-4 py-3 text-white transition hover:border-[#c6f135]">⇄</button>
@@ -299,41 +299,41 @@ export function Home() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
           <article data-product-id="s1p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-            
+
             <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
               <span data-product-sale className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
-          
+
               <a data-product-link href="/product?id=s1p001" aria-label="View Whey Protein 2kg">
                 <img data-product-image alt="Whey Protein 2kg" className="h-full w-full object-contain"/>
               </a>
-          
+
               <button id="add-to-wishlist" data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
                 <span aria-hidden="true" className="font-sans text-[18px] leading-none [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_currentColor] [button[aria-pressed=true]_&]:[-webkit-text-fill-color:#ef4444] [button[aria-pressed=true]_&]:[-webkit-text-stroke-color:#ef4444]"> &hearts;&#xfe0e; </span>
               </button>
 
             </div>
-          
+
             <div className="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
 
               <div data-product-brand className="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]"></div>
-          
+
                 <h3 className="text-base font-bold">
                   <a data-product-link data-product-name href="/product?id=s1p001" className="text-white hover:text-[#c6f135]"></a>
                 </h3>
-          
+
               <div data-product-rating-row className="flex items-center gap-2 text-sm">
                 <span data-product-stars className="text-amber-400"></span>
                 <span data-product-rating></span>
                 <small data-product-review-count className="text-xs text-[#74808c]"></small>
               </div>
-          
+
               <div data-product-category className="text-xs text-[#74808c]"></div>
-          
+
               <div className="flex items-center gap-2 text-lg font-bold">
                 <strong data-product-price></strong>
                 <span data-product-old-price className="ml-1 text-sm font-normal text-[#74808c] line-through"></span>
               </div>
-          
+
               <div className="flex gap-2">
                 <button type="button" data-product-action="add-to-cart" disabled className="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
                 <button type="button" aria-label="Compare product" className="rounded-xl border border-[#30363b] px-4 py-3 text-white transition hover:border-[#c6f135]">⇄</button>
@@ -344,40 +344,40 @@ export function Home() {
           </article>
 
           <article data-product-id="s1p002" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-            
+
             <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
-          
+
               <a data-product-link href="/product?id=s1p002" aria-label="View Creatine Monohydrate">
                 <img data-product-image alt="Creatine Monohydrate" className="h-full w-full object-contain"/>
               </a>
-          
+
               <button id="add-to-wishlist" data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
                 <span aria-hidden="true" className="font-sans text-[18px] leading-none [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_currentColor] [button[aria-pressed=true]_&]:[-webkit-text-fill-color:#ef4444] [button[aria-pressed=true]_&]:[-webkit-text-stroke-color:#ef4444]"> &hearts;&#xfe0e; </span>
               </button>
 
             </div>
-          
+
             <div className="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
 
               <div data-product-brand className="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]"></div>
-          
+
                 <h3 className="text-base font-bold">
                   <a data-product-link data-product-name href="/product?id=s1p002" className="text-white hover:text-[#c6f135]"></a>
                 </h3>
-          
+
               <div data-product-rating-row className="flex items-center gap-2 text-sm">
                 <span data-product-stars className="text-amber-400"></span>
                 <span data-product-rating></span>
                 <small data-product-review-count className="text-xs text-[#74808c]"></small>
               </div>
-          
+
               <div data-product-category className="text-xs text-[#74808c]"></div>
-          
+
               <div className="flex items-center gap-2 text-lg font-bold">
                 <strong data-product-price></strong>
                 <span data-product-old-price className="ml-1 text-sm font-normal text-[#74808c] line-through"></span>
               </div>
-          
+
               <div className="flex gap-2">
                 <button type="button" data-product-action="add-to-cart" disabled className="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
                 <button type="button" aria-label="Compare product" className="rounded-xl border border-[#30363b] px-4 py-3 text-white transition hover:border-[#c6f135]">⇄</button>
@@ -388,40 +388,40 @@ export function Home() {
           </article>
 
           <article data-product-id="s1p003" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-            
+
             <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
-          
+
               <a data-product-link href="/product?id=s1p003" aria-label="View Hydration Electrolytes">
                 <img data-product-image alt="Hydration Electrolytes" className="h-full w-full object-contain"/>
               </a>
-              
+
               <button id="add-to-wishlist" data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
                 <span aria-hidden="true" className="font-sans text-[18px] leading-none [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_currentColor] [button[aria-pressed=true]_&]:[-webkit-text-fill-color:#ef4444] [button[aria-pressed=true]_&]:[-webkit-text-stroke-color:#ef4444]"> &hearts;&#xfe0e; </span>
               </button>
 
             </div>
-              
+
               <div className="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
 
               <div data-product-brand className="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]"></div>
-          
+
                 <h3 className="text-base font-bold">
                   <a data-product-link data-product-name href="/product?id=s1p003" className="text-white hover:text-[#c6f135]"></a>
                 </h3>
-          
+
               <div data-product-rating-row className="flex items-center gap-2 text-sm">
                 <span data-product-stars className="text-amber-400"></span>
                 <span data-product-rating></span>
                 <small data-product-review-count className="text-xs text-[#74808c]"></small>
               </div>
-          
+
               <div data-product-category className="text-xs text-[#74808c]"></div>
-          
+
               <div className="flex items-center gap-2 text-lg font-bold">
                 <strong data-product-price></strong>
                 <span data-product-old-price className="ml-1 text-sm font-normal text-[#74808c] line-through"></span>
               </div>
-          
+
               <div className="flex gap-2">
                 <button type="button" data-product-action="add-to-cart" disabled className="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
                 <button type="button" aria-label="Compare product" className="rounded-xl border border-[#30363b] px-4 py-3 text-white transition hover:border-[#c6f135]">⇄</button>
@@ -432,40 +432,40 @@ export function Home() {
           </article>
 
           <article data-product-id="s2p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-            
+
             <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
-          
+
               <a data-product-link href="/product?id=s2p001" aria-label="View Training T-Shirt">
                 <img data-product-image alt="Training T-Shirt" className="h-full w-full object-contain"/>
               </a>
-          
+
               <button id="add-to-wishlist" data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
                 <span aria-hidden="true" className="font-sans text-[18px] leading-none [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_currentColor] [button[aria-pressed=true]_&]:[-webkit-text-fill-color:#ef4444] [button[aria-pressed=true]_&]:[-webkit-text-stroke-color:#ef4444]"> &hearts;&#xfe0e; </span>
               </button>
 
             </div>
-          
+
             <div className="space-y-3 border-t border-[#30363b] p-4 md:p-[18px]">
 
               <div data-product-brand className="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]"></div>
-          
+
                 <h3 className="text-base font-bold">
                   <a data-product-link data-product-name href="/product?id=s2p001" className="text-white hover:text-[#c6f135]"></a>
                 </h3>
-          
+
               <div data-product-rating-row className="flex items-center gap-2 text-sm">
                 <span data-product-stars className="text-amber-400"></span>
                 <span data-product-rating></span>
                 <small data-product-review-count className="text-xs text-[#74808c]"></small>
               </div>
-          
+
               <div data-product-category className="text-xs text-[#74808c]"></div>
-          
+
               <div className="flex items-center gap-2 text-lg font-bold">
                 <strong data-product-price></strong>
                 <span data-product-old-price className="ml-1 text-sm font-normal text-[#74808c] line-through"></span>
               </div>
-          
+
               <div className="flex gap-2">
                 <button type="button" data-product-action="add-to-cart" disabled className="flex-1 rounded-xl bg-[#c6f135] px-3 py-3 text-sm font-bold text-[#101214] transition hover:bg-lime-300">🛒 Add to Cart</button>
                 <button type="button" aria-label="Compare product" className="rounded-xl border border-[#30363b] px-4 py-3 text-white transition hover:border-[#c6f135]">⇄</button>
@@ -499,7 +499,7 @@ export function HomeToast() {
                 <p id="shop-toast-message" role="status"></p>
                 <a id="shop-toast-cart" href="/cart" hidden className="text-[#c6f135] underline underline-offset-2 [html[data-theme=light]_&]:text-[#5f6873]">View cart</a>
                 <a id="shop-toast-wishlist" href="/wishlist" hidden className="text-[#c6f135] underline underline-offset-2 [html[data-theme=light]_&]:text-[#5f6873]">View wishlist</a>
-                
+
             </div>
         </div>
     );

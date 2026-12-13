@@ -370,9 +370,15 @@ export async function loadProducts() {
         const ids = new Set();
 
         for (const product of catalog) {
-            if (!product || typeof product.id !== "string" || !product.id.trim() ||
-                typeof product.name !== "string" || !Number.isFinite(product.price) ||
-                product.price < 0 || ids.has(product.id)) {
+            if (
+                !product ||
+                typeof product.id !== "string" ||
+                !product.id.trim() ||
+                typeof product.name !== "string" ||
+                !Number.isFinite(product.price) ||
+                product.price < 0 ||
+                ids.has(product.id)
+            ) {
                 return;
             }
 
