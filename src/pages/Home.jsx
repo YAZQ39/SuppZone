@@ -1,4 +1,28 @@
+import { useState } from "react";
+import { saveNewsletterSubscription } from "../services/services_storage.js";
+
 export function Home() {
+    const [newsletterStatus, setNewsletterStatus] = useState("");
+
+    function subscribeToNewsletter(event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+
+        try {
+            const saved = saveNewsletterSubscription(form.elements.email.value);
+
+            if (!saved) {
+                setNewsletterStatus("This email is already subscribed on this device.");
+                return;
+            }
+
+            form.reset();
+            setNewsletterStatus("Thanks! Your signup was saved on this device.");
+        } catch {
+            setNewsletterStatus("Could not save your signup. Please try again.");
+        }
+    }
+
     return (
     <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
 
@@ -480,12 +504,15 @@ export function Home() {
 
     <section id="home-newsletter" className="rounded-2xl border border-[#30363b] bg-[#1c2024] p-6 md:p-8">
         <h2 className="text-xl font-semibold">Join the SuppZone newsletter</h2>
-        <p className="mt-2 text-sm text-[#a0a5ac]">Get occasional store updates in this experience.</p>
+        <p className="mt-2 text-sm text-[#a0a5ac]">Save your newsletter signup on this device.</p>
 
-        <form className="mt-6 grid gap-3 sm:grid-cols-2">
-          <input placeholder="Your email address" type="email" className="min-w-0 rounded-xl border border-[#30363b] bg-[#15191d] px-4 py-3 text-white outline-none placeholder:text-[#a0a5ac] focus:border-[#c6f135]" />
-          <button type="button" className="rounded-xl bg-[#c6f135] px-5 py-3 font-bold text-[#101214] transition hover:bg-lime-300">Subscribe</button>
+        <form onSubmit={subscribeToNewsletter} className="mt-6 grid gap-3 sm:grid-cols-2">
+          <label htmlFor="newsletter-email" className="sr-only">Your email address</label>
+          <input id="newsletter-email" name="email" placeholder="Your email address" type="email" autoComplete="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Enter an email address like name@example.com" onChange={() => setNewsletterStatus("")} className="min-w-0 rounded-xl border border-[#30363b] bg-[#15191d] px-4 py-3 text-white outline-none placeholder:text-[#a0a5ac] focus:border-[#c6f135]" />
+          <button type="submit" className="rounded-xl bg-[#c6f135] px-5 py-3 font-bold text-[#101214] transition hover:bg-lime-300">Subscribe</button>
         </form>
+
+        <p id="newsletter-status" role="status" className="mt-3 text-sm text-[#a0a5ac] empty:mt-0">{newsletterStatus}</p>
       </section>
 
   </main>

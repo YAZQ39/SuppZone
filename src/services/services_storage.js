@@ -5,6 +5,16 @@ export const MAX_CART_QUANTITY = 10;
 const guestCartKey = "suppzone_cart";
 const guestFavoriteKey = "suppzone_wishlist";
 
+export function saveNewsletterSubscription(email) {
+    const address = email.trim().toLowerCase();
+    const key = "suppzone_newsletter:" + address;
+
+    if (localStorage.getItem(key) !== null) return false;
+
+    localStorage.setItem(key, "subscribed");
+    return true;
+}
+
 export function accountKey(email) {
     return "suppzone_account:" + email;
 }

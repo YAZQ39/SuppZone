@@ -86,6 +86,42 @@ export function CheckoutPayment() {
         setPayment(event.target.value);
     }
 
+    function uppercaseCardName(event) {
+        const input = event.currentTarget;
+        const uppercaseName = input.value.toUpperCase();
+
+        if (input.value !== uppercaseName) {
+            const start = input.selectionStart;
+            const end = input.selectionEnd;
+            input.value = uppercaseName;
+            input.setSelectionRange(start, end);
+        }
+    }
+
+    function limitCardDigits(event, maxDigits) {
+        const input = event.currentTarget;
+        const digits = input.value.replace(/\D/g, "").slice(0, maxDigits);
+
+        if (input.value !== digits) {
+            input.value = digits;
+        }
+    }
+
+    function formatCardExpiry(event) {
+        const input = event.currentTarget;
+        const digits = input.value.replace(/\D/g, "").slice(0, 4);
+        const deleting = event.nativeEvent.inputType?.startsWith("delete");
+        let expiry = digits;
+
+        if (digits.length > 2 || (digits.length === 2 && !deleting)) {
+            expiry = digits.slice(0, 2) + "/" + digits.slice(2);
+        }
+
+        if (input.value !== expiry) {
+            input.value = expiry;
+        }
+    }
+
     function finishOrder() {
         if (checkoutUser === null || getActiveUser() !== checkoutUser) {
             window.location.replace("/checkout/info");
@@ -227,23 +263,23 @@ export function CheckoutPayment() {
 
                         <div>
                           <label htmlFor="card-name" className="mb-1.5 block text-xs font-semibold text-gray-300">Name on card</label>
-                          <input id="card-name" type="text" autoComplete="off" required placeholder="Name as shown on card" className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
+                          <input id="card-name" type="text" autoComplete="off" autoCapitalize="characters" onChange={uppercaseCardName} required placeholder="Name as shown on card" className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
                         </div>
 
                         <div>
                           <label htmlFor="card-number" className="mb-1.5 block text-xs font-semibold text-gray-300">Card number</label>
-                          <input id="card-number" type="text" inputMode="numeric" autoComplete="off" required placeholder="0000 0000 0000 0000" className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
+                          <input id="card-number" type="text" inputMode="numeric" autoComplete="off" onChange={event => limitCardDigits(event, 19)} required pattern="[0-9]{16,19}" title="Enter 16 to 19 digits." placeholder="0000000000000000" className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
                         </div>
 
                         <div className="grid gap-4 sm:grid-cols-2">
                           <div>
                             <label htmlFor="card-expiry" className="mb-1.5 block text-xs font-semibold text-gray-300">Expiry date</label>
-                            <input id="card-expiry" type="text" autoComplete="off" required placeholder="MM / YY" className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
+                            <input id="card-expiry" type="text" inputMode="numeric" autoComplete="off" onChange={formatCardExpiry} required pattern="(0[1-9]|1[0-2])/[0-9]{2}" title="Enter a month from 01 to 12 and a two-digit year." placeholder="MM/YY" className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
                           </div>
 
                           <div>
                             <label htmlFor="card-cvc" className="mb-1.5 block text-xs font-semibold text-gray-300">Security code</label>
-                            <input id="card-cvc" type="text" inputMode="numeric" autoComplete="off" required placeholder="CVV" className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
+                            <input id="card-cvc" type="text" inputMode="numeric" autoComplete="off" onChange={event => limitCardDigits(event, 3)} required pattern="[0-9]{3}" title="Enter a three-digit security code." placeholder="CVV" className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
                           </div>
                         </div>
 

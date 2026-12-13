@@ -35,6 +35,42 @@ function readDiscount() {
     return "";
 }
 
+function filterInput(input, keepAllowedCharacters) {
+    const original = input.value;
+    const filtered = keepAllowedCharacters(original);
+
+    if (filtered === original) return;
+
+    const cursor = keepAllowedCharacters(original.slice(0, input.selectionStart)).length;
+    input.value = filtered;
+    input.setSelectionRange(cursor, cursor);
+}
+
+function filterName(event) {
+    if (event.nativeEvent.isComposing) return;
+
+    filterInput(event.currentTarget, value => value.replace(/[^\p{L}\p{M} '’\-]/gu, ""));
+}
+
+function filterPhone(event) {
+    filterInput(event.currentTarget, function (value) {
+        const prefix = value.trimStart().startsWith("+") ? "+" : "";
+        const digits = value.replace(/[^0-9]/g, "").slice(0, 12);
+
+        return prefix + digits;
+    });
+}
+
+function filterCity(event) {
+    if (event.nativeEvent.isComposing) return;
+
+    filterInput(event.currentTarget, value => value.replace(/\p{Nd}/gu, ""));
+}
+
+function filterPostalCode(event) {
+    filterInput(event.currentTarget, value => value.replace(/[^0-9]/g, ""));
+}
+
 export function CheckoutInfo() {
     const [savedInfo] = useState(readCheckoutInfo);
     const [delivery, setDelivery] = useState(readDelivery);
@@ -186,22 +222,22 @@ export function CheckoutInfo() {
 
                   <div className="sm:col-span-2">
                     <label htmlFor="email" className="mb-1.5 block text-xs font-semibold text-gray-300">Email address</label>
-                    <input id="email" name="email" defaultValue={savedInfo["email"] || ""} type="email" autoComplete="email" placeholder="you@example.com" required className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
+                    <input id="email" name="email" defaultValue={savedInfo["email"] || ""} type="email" autoComplete="email" placeholder="you@example.com" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Enter an email address like name@example.com." className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
                   </div>
 
                   <div>
                     <label htmlFor="first-name" className="mb-1.5 block text-xs font-semibold text-gray-300">First name</label>
-                    <input id="first-name" name="first-name" defaultValue={savedInfo["first-name"] || ""} type="text" autoComplete="given-name" placeholder="First name" required className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
+                    <input id="first-name" name="first-name" defaultValue={savedInfo["first-name"] || ""} type="text" autoComplete="given-name" onInput={filterName} onCompositionEnd={filterName} placeholder="First name" required pattern="\p{L}[\p{L}\p{M}]*(?:[ '\-’]\p{L}[\p{L}\p{M}]*)*" title="Use letters, with spaces, hyphens or apostrophes in names." className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
                   </div>
 
                   <div>
                     <label htmlFor="last-name" className="mb-1.5 block text-xs font-semibold text-gray-300">Last name</label>
-                    <input id="last-name" name="last-name" defaultValue={savedInfo["last-name"] || ""} type="text" autoComplete="family-name" placeholder="Last name" required className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
+                    <input id="last-name" name="last-name" defaultValue={savedInfo["last-name"] || ""} type="text" autoComplete="family-name" onInput={filterName} onCompositionEnd={filterName} placeholder="Last name" required pattern="\p{L}[\p{L}\p{M}]*(?:[ '\-’]\p{L}[\p{L}\p{M}]*)*" title="Use letters, with spaces, hyphens or apostrophes in names." className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
                   </div>
 
                   <div className="sm:col-span-2">
                     <label htmlFor="phone" className="mb-1.5 block text-xs font-semibold text-gray-300">Phone number</label>
-                    <input id="phone" name="phone" defaultValue={savedInfo["phone"] || ""} type="tel" autoComplete="tel" placeholder="+970 000 000 000" className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
+                    <input id="phone" name="phone" defaultValue={savedInfo["phone"] || ""} type="tel" inputMode="tel" autoComplete="tel" onInput={filterPhone} pattern="\+?[0-9]{7,12}" title="Use 7 to 12 digits. A plus sign is allowed at the start." placeholder="+970599123456" className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
                   </div>
                 </div>
               </section>
@@ -240,12 +276,12 @@ export function CheckoutInfo() {
 
                   <div>
                     <label htmlFor="postal-code" className="mb-1.5 block text-xs font-semibold text-gray-300">Postal code <span className="font-normal text-gray-500">(optional)</span></label>
-                    <input id="postal-code" name="postal-code" defaultValue={savedInfo["postal-code"] || ""} type="text" autoComplete="postal-code" placeholder="Postal code" className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
+                    <input id="postal-code" name="postal-code" defaultValue={savedInfo["postal-code"] || ""} type="text" inputMode="numeric" autoComplete="postal-code" onInput={filterPostalCode} pattern="[0-9]+" title="Use digits only." placeholder="Postal code" className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
                   </div>
 
                   <div>
                     <label htmlFor="city" className="mb-1.5 block text-xs font-semibold text-gray-300">City</label>
-                    <input id="city" name="city" defaultValue={savedInfo["city"] || ""} type="text" autoComplete="address-level2" placeholder="Your city" required className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
+                    <input id="city" name="city" defaultValue={savedInfo["city"] || ""} type="text" autoComplete="address-level2" onInput={filterCity} onCompositionEnd={filterCity} placeholder="Your city" required pattern="[^\p{Nd}]+" title="Enter a city name without numbers." className="w-full rounded-lg border border-[#363d40] bg-[#101213] px-3.5 py-3 text-sm text-white placeholder:text-gray-600 outline-none transition focus:border-[#c5f52b]" />
                   </div>
                 </div>
               </section>
