@@ -71,14 +71,12 @@ export function CheckoutConfirmation() {
     for (const item of order.items) {
         rows.push(
             <div key={item.id + "-" + rows.length} className="flex items-center justify-between gap-4 border-b border-[#30373a] py-3 last:border-b-0">
-                <div className="min-w-0">
-                    <p className="break-words text-sm font-semibold text-white">{item.name}</p>
-                    <p className="mt-1 text-xs text-gray-400">Quantity {item.quantity}</p>
-                </div>
+              <div className="min-w-0">
+                <p className="break-words text-sm font-semibold text-white">{item.name}</p>
+                <p className="mt-1 text-xs text-gray-400">Quantity {item.quantity}</p>
+              </div>
 
-                <p className="shrink-0 text-sm font-bold text-white">
-                    {formatPrice(item.lineTotal)}
-                </p>
+              <p className="shrink-0 text-sm font-bold text-white">{formatPrice(item.lineTotal)}</p>
             </div>
         );
     }
@@ -86,52 +84,46 @@ export function CheckoutConfirmation() {
     return (
         <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
 
-            <div>
-                <h1>Order Confirmed!</h1>
-                <p>Your order has been placed.</p>
-            </div>
+          <div>
+            <h1>Order Confirmed!</h1>
+            <p>Your order has been placed.</p>
+          </div>
 
-            <div>
-                <span>Order number </span>
-                <span id="order-number">
-                    {order.number}
-                </span>
-            </div>
+          <div>
+            <span>Order number </span>
+            <span id="order-number">{order.number}</span>
+          </div>
 
-            <div>
+          <div>
 
-                <section>
-                    <h2>Order Summary</h2>
+            <section>
+              <h2>Order Summary</h2>
 
-                    <div id="confirmation-items">{rows}</div>
+              <div id="confirmation-items">{rows}</div>
 
-                    <div>
-                        <span>Total </span>
-                        <span id="confirmation-total">
-                            {formatPrice(order.total)}
-                        </span>
-                    </div>
-                </section>
+              <div>
+                <span>Total </span>
+                <span id="confirmation-total">{formatPrice(order.total)}</span>
+              </div>
+            </section>
 
-                <section>
-                    <h2>Delivery Information</h2>
+            <section>
+              <h2>Delivery Information</h2>
 
-                    <div id="delivery-address">
-                        <p>{order.name}</p>
-                        <p>{order.address}</p>
-                        <p>{delivery}</p>
-                    </div>
+              <div id="delivery-address">
+                <p>{order.name}</p>
+                <p>{order.address}</p>
+                <p>{delivery}</p>
+              </div>
 
-                    <p>Payment method: {payment}</p>
-                </section>
+              <p>Payment method: {payment}</p>
+            </section>
+          </div>
 
-            </div>
-
-            <div>
-                <a href="/">Continue Shopping </a>
-                <a href="/order-history">View My Orders</a>
-            </div>
-
+          <div>
+            <a href="/">Continue Shopping </a>
+            <a href="/order-history">View My Orders</a>
+          </div>
         </main>
     );
 }
