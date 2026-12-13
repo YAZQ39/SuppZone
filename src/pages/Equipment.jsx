@@ -2,7 +2,7 @@ import { CatalogFilterBox } from "../components/CatalogFilterBox.jsx";
 
 export function Equipment() {
     return (
-        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-6 px-4 py-10 md:px-5 font-[Inter]">
+        <main className="catalog-page mx-auto flex w-full max-w-[1250px] flex-col gap-6 px-4 py-10 md:px-5 font-[Inter]">
 
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-[#74808c]">
             <a href="/" class="hover:text-[#c6f135]">Home</a>
@@ -14,29 +14,7 @@ export function Equipment() {
 
           <section aria-labelledby="catalog-products-heading">
             <form id="catalog-controls" role="search">
-              <CatalogFilterBox searchId="catalog-search">
-                <label htmlFor="catalog-brand" className="catalog-filter-label">
-                  Brand
-                  <select id="catalog-brand">
-                    <option value="">All brands</option>
-                    <option value="NordicTrack">NordicTrack</option>
-                    <option value="TRX">TRX</option>
-                    <option value="Gaiam">Gaiam</option>
-                    <option value="DEGOL">DEGOL</option>
-                  </select>
-                </label>
-
-                <label htmlFor="catalog-sort" className="catalog-filter-label">
-                  Sort by
-                  <select id="catalog-sort">
-                    <option value="recommended">Recommended</option>
-                    <option value="price-low">Price: low to high</option>
-                    <option value="price-high">Price: high to low</option>
-                    <option value="name">Name: A to Z</option>
-                    <option value="rating">Highest rated</option>
-                  </select>
-                </label>
-              </CatalogFilterBox>
+              <CatalogFilterBox searchId="catalog-search" />
             </form>
 
             <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
@@ -51,9 +29,10 @@ export function Equipment() {
 
           <section id="products-card">
 
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div data-catalog-list className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <p id="catalog-empty" hidden className="col-span-full text-sm text-[#74808c]">No products match your filters.</p>
 
-              <article data-product-id="s3p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
+              <article data-product-id="s3p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1">
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -95,7 +74,7 @@ export function Equipment() {
                 </div>
               </article>
 
-              <article data-product-id="s3p002" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
+              <article data-product-id="s3p002" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1">
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -137,7 +116,7 @@ export function Equipment() {
                 </div>
               </article>
 
-              <article data-product-id="s3p003" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
+              <article data-product-id="s3p003" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1">
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -179,7 +158,7 @@ export function Equipment() {
                 </div>
               </article>
 
-              <article data-product-id="s3p004" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
+              <article data-product-id="s3p004" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1">
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>

@@ -126,6 +126,7 @@ themeButton.addEventListener("click", function () {
 //main minu card data
 
 import { products } from "./data_products.js";
+import { setupCatalogFilters } from "./catalog.js";
 
 for (const card of document.querySelectorAll("article[data-product-id]")) {
     let product = null;
@@ -229,6 +230,8 @@ for (const product of products) {
         cartProducts.set(product.id, product);
     }
 }
+
+setupCatalogFilters(cartProducts);
 
 const siteHeader = document.getElementById("site-header");
 let headerHideTimer;
