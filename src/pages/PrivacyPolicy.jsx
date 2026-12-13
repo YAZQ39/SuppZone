@@ -1,13 +1,13 @@
 export function PrivacyPolicy() {
     return (
-        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
+        <main className="privacy-page mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
 
             <section className="flex flex-col gap-2">
-                <p className="text-xs font-extrabold tracking-[2px] text-[#c6f135]">
+                <p className="clarification text-xs font-extrabold tracking-[2px] text-[#c6f135]">
                     STORE INFORMATION
                 </p>
 
-                <h1 className="text-3xl font-extrabold text-white md:text-4xl">
+                <h1 className="mb-2 font-sans text-4xl font-black tracking-tight">
                     Privacy policy
                 </h1>
 
@@ -16,7 +16,7 @@ export function PrivacyPolicy() {
                 </p>
             </section>
 
-            <section className="w-full max-w-[760px] rounded-lg border border-[#30363b] bg-[#1c2024] p-5">
+            <section className="w-full max-w-[760px] rounded-2xl border border-[#30363b] bg-[#1c2024] p-5">
 
                 <section className="space-y-2">
                     <h2 className="text-base font-bold text-white">
@@ -70,11 +70,11 @@ export function PrivacyPolicy() {
 
                     <p className="text-[13px] leading-relaxed text-[#a0a5ac]">
                         Sign out from{" "}
-                        <a href="/profile" className="font-bold text-[#c6f135]">
+                        <a href="/profile" className="clarification font-bold text-[#c6f135]">
                             My profile
                         </a>
                         {", clear your support draft on the "}
-                        <a href="/contact-us" className="font-bold text-[#c6f135]">
+                        <a href="/contact-us" className="clarification font-bold text-[#c6f135]">
                             Contact page
                         </a>
                         {", or clear this site's data in your browser settings to remove all local records."}

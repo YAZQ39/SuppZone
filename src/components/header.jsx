@@ -31,7 +31,12 @@ export function Header() {
           </span>
           <span id="favorite-count" className="header-accent w-[2ch] text-center tabular-nums text-[#c6f135]">0</span>
         </a>
-        <a href="/cart" className="header-action inline-flex min-h-[46px] items-center gap-2 rounded-2xl border border-[#30363b] bg-[#1c2024] px-3.5 py-2 text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">🛒 <span id="cart-count" className="header-accent w-[2ch] shrink-0 text-center tabular-nums font-bold text-[#c6f135]">0</span></a>
+        <a href="/cart" className="header-action inline-flex min-h-[46px] items-center gap-2 rounded-2xl border border-[#30363b] bg-[#1c2024] px-3.5 py-2 text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
+          <span className="header-cart-icon">
+              <span className="header-cart-original">🛒</span>
+              <span aria-hidden="true" className="header-cart-green">🛒</span>
+          </span>
+         <span id="cart-count" className="header-accent w-[2ch] shrink-0 text-center tabular-nums font-bold text-[#c6f135]">0</span></a>
         
         <button id="theme-toggle" type="button" aria-label="Toggle theme" className="header-action inline-flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-2xl border border-[#30363b] bg-[#1c2024] text-base text-white hover:border-[#c6f135]">☼</button>
         <a href="/auth" className="header-action hidden h-[46px] items-center rounded-2xl border border-[#30363b] bg-[#1c2024] px-3.5 font-semibold text-white hover:border-[#c6f135] xl:inline-flex">Account</a>

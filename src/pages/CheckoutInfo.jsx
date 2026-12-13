@@ -337,7 +337,7 @@ export function CheckoutInfo() {
                     <button type="submit" className="block w-full rounded-lg bg-[#c5f52b] px-4 py-3.5 text-center text-xs font-black uppercase tracking-wide text-[#101213] transition hover:bg-[#d4ff45]">Continue to Review</button>
                     <a href="/" className="mt-5 flex items-center justify-center gap-2 text-xs font-semibold text-gray-400 no-underline transition hover:text-[#c5f52b]"><span aria-hidden="true">←</span> Continue shopping</a>
 
-                    </aside>
+                </aside>
 
             </form>
         </main>

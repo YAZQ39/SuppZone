@@ -512,7 +512,7 @@ html[data-theme="light"] .contact-page p:is(.text-gray-300, .text-gray-400) {
   color: #5f6873;
 }
 
-html[data-theme="light"] .contact-page :is(label) {
+html[data-theme="light"] .contact-page :is(h1, label) {
   color: #141b21;
 }
 
@@ -539,4 +539,185 @@ html[data-theme="light"] .contact-page form :is(input, select, textarea):focus {
 html[data-theme="light"] .contact-page button[type="submit"] {
   background-color: #c6f135;
   color: #141b21;
+}
+
+/* Shopping cart — Light theme */
+html[data-theme="light"] .cart-page {
+  --cart-text: #141b21;
+  --cart-muted: #5f6873;
+  --cart-border: #c6d0d9;
+  color: var(--cart-text);
+}
+
+html[data-theme="light"] .cart-page :is(#cart-section, #summary-section, #empty-cart > div) {
+  background-color: #f4f6f5;
+  border-color: var(--cart-border);
+  box-shadow: 0 8px 24px -8px rgb(26 54 82 / 24%);
+}
+
+html[data-theme="light"] .cart-page :is(.text-white, .text-gray-200) {
+  color: var(--cart-text);
+}
+
+html[data-theme="light"] .cart-page :is(
+  .text-gray-400,
+  [class~="text-[#9ca3af]"],
+  [class~="text-[#a0a5ac]"]
+) {
+  color: var(--cart-muted);
+}
+
+html[data-theme="light"] .cart-page :is(
+  #cart-items,
+  #cart-items > article,
+  #order-summary,
+  #order-summary .border-t,
+  #summary-section .rounded-full
+) {
+  border-color: var(--cart-border);
+}
+
+html[data-theme="light"] .cart-page [data-cart-image] {
+  background-color: #e7edf3;
+}
+
+html[data-theme="light"] .cart-page [data-cart-quantity-step] {
+  background-color: #fff;
+  border-color: var(--cart-border);
+  color: var(--cart-text);
+}
+
+html[data-theme="light"] .cart-page [data-cart-quantity-step]:enabled:hover {
+  background-color: #e7edf3;
+}
+
+/* My wishlist — Light theme */
+html[data-theme="light"] .wishlist-page main {
+  --wishlist-text: #141b21;
+  --wishlist-muted: #5f6873;
+  --wishlist-border: #c6d0d9;
+  color: var(--wishlist-text);
+}
+
+html[data-theme="light"] .wishlist-page :is(
+  #wishlist-section,
+  #wishlist-summary,
+  #empty-wishlist > div
+) {
+  background-color: #f4f6f5;
+  border-color: var(--wishlist-border);
+  box-shadow: 0 8px 24px -8px rgb(26 54 82 / 24%);
+}
+
+html[data-theme="light"] .wishlist-page main .text-white {
+  color: var(--wishlist-text);
+}
+
+html[data-theme="light"] .wishlist-page main :is(
+  .text-gray-400,
+  [class~="text-[#9ca3af]"]
+) {
+  color: var(--wishlist-muted);
+}
+
+html[data-theme="light"] .wishlist-page :is(
+  #wishlist-items,
+  #wishlist-items > article,
+  #wishlist-items .border-t,
+  #wishlist-summary .border-b
+) {
+  border-color: var(--wishlist-border);
+}
+
+html[data-theme="light"] .wishlist-page #wishlist-items div:has(> [data-wishlist-image]) {
+  background-color: #e7edf3;
+}
+
+html[data-theme="light"] .wishlist-page [data-wishlist-remove]:not(:hover) {
+  background-color: #fff;
+  border-color: var(--wishlist-border);
+}
+
+html[data-theme="light"] .wishlist-page #wishlist-summary a:hover {
+  color: #c5f52b;
+}
+
+/* Privacy policy — Light theme */
+html[data-theme="light"] .privacy-page > section.rounded-2xl {
+  background-color: #f4f6f5;
+  border-color: #c6d0d9;
+  box-shadow: 0 8px 24px -8px rgb(26 54 82 / 24%);
+}
+
+html[data-theme="light"] .privacy-page :is(h1, h2) {
+  color: #141b21;
+}
+
+html[data-theme="light"] .privacy-page p[class~="text-[#a0a5ac]"] {
+  color: #5f6873;
+}
+
+html[data-theme="light"] .privacy-page hr {
+  border-color: #c6d0d9;
+}
+
+/* About SuppZone — Light theme */
+html[data-theme="light"] .about-page > section {
+  background: #f4f6f5;
+  border-color: #c6d0d9;
+  box-shadow: 0 8px 24px -8px rgb(26 54 82 / 24%);
+}
+
+html[data-theme="light"] .about-page :is(.text-white, .text-gray-200, .text-gray-300) {
+  color: #141b21;
+}
+
+html[data-theme="light"] .about-page .text-gray-400 {
+  color: #5f6873;
+}
+
+html[data-theme="light"] .about-page :is(a.group, ol > li, details) {
+  background-color: #fff;
+  border-color: #c6d0d9;
+}
+
+html[data-theme="light"] .about-page :is(a.group:hover, details[open]) {
+  border-color: #c5f52b;
+}
+
+html[data-theme="light"] .about-page :is(a.group:hover h3, summary:hover) {
+  color: #c5f52b;
+}
+
+/* نموذج Send us a message */
+html[data-theme="light"] .about-page form :is(input, textarea) {
+  background-color: #fff;
+  border-color: #c6d0d9;
+  color: #141b21;
+}
+
+html[data-theme="light"] .about-page form :is(input, textarea):focus {
+  border-color: #57758e;
+  box-shadow: 0 0 0 2px rgb(87 117 142 / 22%);
+}
+
+html[data-theme="light"] .about-page .about-highlight {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  padding-inline: 0.08em;
+  color: #fff;
+}
+
+html[data-theme="light"] .about-page .about-highlight::before {
+  content: "";
+  position: absolute;
+  top: -0.03em;
+  right: 0          ;
+  bottom: -0.12em;
+  left: -0.10em;
+  z-index: -1;
+  background-color: #a1c6e5;
+  border-radius: 0.07em 0.14em 0.08em 0.12em;
+  transform: rotate(-2deg);
 }

@@ -18,15 +18,15 @@ export function Contact() {
     }
 
     return (
-        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
+        <main className="contact-page mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
 
             <section className="max-w-2xl">
 
                 <div className="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">Support Center</div>
-                <h1 className="text-4xl font-extrabold text-white"> Contact <span className="text-[#b9f227]">Us</span></h1>
+                <h1 className="mb-2 font-sans text-4xl font-black tracking-tight"> Contact <span className="text-[#b9f227]">Us</span></h1>
 
-                <p className="mt-4 text-lg leading-relaxed text-gray-300">Have a question about an order, supplement ingredients, or shipping?</p>
-                <p className="mt-4 text-lg leading-relaxed text-gray-300">Send us a message and our team will get back to you.</p>
+                <p className="mt-4 text-md leading-relaxed text-gray-300">Have a question about an order, supplement ingredients, or shipping?</p>
+                <p className="mt-4 text-md leading-relaxed text-gray-300">Send us a message and our team will get back to you.</p>
 
             </section>
 

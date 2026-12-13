@@ -69,7 +69,7 @@ export function Auth() {
     }
 
     return (
-        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
+        <main className="mx-auto flex min-h-[580px] w-full max-w-[1250px] items-center justify-center px-4 py-12 sm:px-5 sm:py-16 font-[Inter]">
 
             <section className="w-full max-w-[520px]">
 

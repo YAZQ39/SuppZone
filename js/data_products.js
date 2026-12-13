@@ -215,11 +215,11 @@ export const products = [
 
 {
     id: "s3p001",
-    name: "Select-A-Weight Adjustable Dumbbells",
+    name: "Weight Adjustable Dumbbells",
     brand: "NordicTrack",
     category: "Equipment",
-    price: 1199.99,
-    originalPrice: 1199.99,
+    price: 699.99,
+    originalPrice: 699.99,
     image: "/img/NordicTrack Adjustable Dumbbells (1).png",
     description: "Adjustable dumbbell pair from 10 to 55 lb, replacing a full rack of weights in one compact set.",
     ingredients: "The NordicTrack Select-A-Weight Adjustable Dumbbells offer a space-saving solution for strength training by replacing multiple traditional dumbbells with one adjustable set. Users can easily adjust the weight from 10 to 55 pounds, making the dumbbells suitable for beginners and advanced athletes alike. Their compact design helps create a complete home gym experience while saving storage space.",

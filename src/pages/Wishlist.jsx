@@ -1,27 +1,37 @@
 export function Wishlist() {
     return (
-      <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
-        <section aria-labelledby="wishlist-heading">
-            <p className="clarification mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#c6f135]">
-                Saved items
-            </p>
-            <h1 id="wishlist-heading" className="mb-2 font-sans text-4xl font-black tracking-tight">
-                My wishlist
-            </h1>
-            <p className="text-sm text-[#9ca3af]">
-                Revisit the products you’ve saved or add them to your cart.
-            </p>
+      <main className="mx-auto grid w-full max-w-[1250px] grid-cols-1 items-start gap-5 px-4 py-10 md:px-5 font-[Inter,system-ui,sans-serif] lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,0.85fr)]">
+        <section
+          aria-labelledby="wishlist-heading"
+          className="mb-3 lg:col-span-2"
+        >
+          <p className="clarification mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#c6f135]">
+            Saved items
+          </p>
+          <h1
+            id="wishlist-heading"
+            className="mb-2 font-sans text-4xl font-black tracking-tight"
+          >
+            My wishlist
+          </h1>
+          <p className="text-sm text-[#9ca3af]">
+            Revisit the products you’ve saved or add them to your cart.
+          </p>
         </section>
 
         <section
           id="wishlist-section"
-          className="w-full max-w-[900px] max-h-[600px] max- overflow-y-auto"
+          className="min-w-0 rounded-xl border border-[#30373a] bg-[#1b1f21] p-5 sm:p-6"
         >
           <h2 className="mb-4 text-lg font-bold">Wishlist Items</h2>
-          <div id="wishlist-items" className="space-y-3"></div>
+
+          <div
+            id="wishlist-items"
+            className="divide-y divide-[#30373a] border-t border-[#30373a]"
+          ></div>
 
           <template id="wishlist-item-template">
-            <article className="flex flex-col gap-2 rounded-xl border border-[#30363b] bg-[#1c2024] p-3 sm:p-7 text-white sm:flex-row sm:items-center sm:gap-4">
+            <article className="flex flex-col gap-3 py-4 text-white last:pb-0 sm:flex-row sm:items-center sm:gap-5">
               <div className="flex min-w-0 flex-1 items-center gap-4">
                 <div className="flex shrink-0 items-center gap-2">
                   <button
@@ -44,7 +54,10 @@ export function Wishlist() {
                 </div>
 
                 <div className="min-w-0 space-y-3">
-                  <p data-wishlist-brand className="text-xs font-semibold uppercase text-gray-400"></p>
+                  <p
+                    data-wishlist-brand
+                    className="text-xs font-semibold uppercase text-gray-400"
+                  ></p>
 
                   <a
                     data-wishlist-name
@@ -82,7 +95,46 @@ export function Wishlist() {
           </template>
         </section>
 
-        <section id="empty-wishlist">
+        <aside
+          id="wishlist-summary"
+          aria-labelledby="wishlist-summary-heading"
+          className="rounded-xl border border-[#30373a] bg-[#1b1f21] p-5 sm:p-6 lg:sticky lg:top-5"
+        >
+          <h2
+            id="wishlist-summary-heading"
+            className="text-lg font-bold text-white"
+          >
+            Wishlist summary
+          </h2>
+
+          <div className="my-5 flex items-center justify-between border-b border-[#30373a] pb-4 text-sm">
+            <span className="text-gray-400">Saved items</span>
+            <span
+              id="wishlist-summary-count"
+              aria-live="polite"
+              className="font-bold text-white"
+            >
+              0
+            </span>
+          </div>
+
+          <button
+            id="add-all-to-cart"
+            type="button"
+            className="w-full rounded-lg bg-[#c5f52b] px-4 py-3.5 text-sm font-bold text-[#101213] transition hover:bg-[#d4ff45]"
+          >
+            Add all to cart
+          </button>
+
+          <a
+            href="/shop"
+            className="mt-5 block text-center text-sm text-gray-400 transition hover:text-[#c5f52b]"
+          >
+            ← Continue shopping
+          </a>
+        </aside>
+
+        <section id="empty-wishlist" className="lg:col-span-2">
           <div className="text-center rounded-xl border border-[#30363b] bg-[#1c2024] p-8">
             <h2 className="text-2xl font-bold mb-2">Empty Wishlist</h2>
             <p className="text-gray-400 mb-4">Your wishlist is empty.</p>

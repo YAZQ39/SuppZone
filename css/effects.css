@@ -1,0 +1,196 @@
+/*smooth theme transitions*/
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 250ms;
+    animation-timing-function: ease-in-out;
+}
+
+/* Shop toast styles */
+#shop-toast > div {
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 220ms ease, transform 220ms ease;
+}
+
+#shop-toast.is-visible > div {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #shop-toast > div {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* Cart and wishlist count styles */
+#cart-count,
+#favorite-count {
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+#cart-count {
+    width: 3ch;
+}
+
+.count-pulse {
+    animation: count-pulse 220ms ease-out;
+}
+
+@keyframes count-pulse {
+    0%, 100% { transform: scale(1); }
+    45% { transform: scale(1.18); }
+}
+
+#wishlist-items > .wishlist-removing {
+    max-height: var(--wishlist-row-height);
+    overflow: hidden;
+    pointer-events: none;
+    transition: max-height 240ms ease, opacity 240ms ease,
+                padding 240ms ease, border-width 240ms ease;
+}
+
+#wishlist-items > .wishlist-removing.wishlist-collapsed {
+    max-height: 0;
+    opacity: 0;
+    padding-block: 0;
+    border-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .count-pulse {
+        animation: none;
+    }
+}
+
+/* Site header styles */
+#site-header.header-peek {
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    transform: translateY(-100%);
+}
+
+#site-header.header-peek.header-peek-motion {
+    transition: transform 340ms ease;
+}
+
+#site-header.header-peek.header-peek-visible {
+    transform: translateY(0);
+}
+
+#site-header.header-peek .count-pulse {
+    animation-delay: 240ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #site-header.header-peek.header-peek-motion {
+        transition: none;
+    }
+}
+
+/* Wishlist heart flash styles */
+#site-header a[aria-label="Wishlist"] > span[aria-hidden="true"] {
+    display: grid;
+    place-items: center;
+}
+
+#site-header .wishlist-heart-outline,
+#site-header .wishlist-heart-filled {
+    display: inline-block;
+    grid-area: 1 / 1;
+    transition: opacity 240ms ease, text-shadow 240ms ease;
+}
+
+#site-header .wishlist-heart-filled {
+    opacity: 0;
+}
+
+#site-header a:hover .wishlist-heart-filled,
+#site-header .wishlist-heart-flash .wishlist-heart-filled,
+.wishlist-page #site-header .wishlist-heart-filled {
+    opacity: 1;
+}
+
+#site-header a:hover .wishlist-heart-outline,
+#site-header .wishlist-heart-flash .wishlist-heart-outline,
+.wishlist-page #site-header .wishlist-heart-outline {
+    opacity: 0;
+}
+
+#site-header .wishlist-heart-flash .wishlist-heart-filled {
+    color: #ef4444;
+    text-shadow: 0 0 8px rgb(239 68 68 / 55%);
+    animation: count-pulse 220ms ease-out;
+}
+
+#site-header.header-peek .count-pulse {
+    animation-delay: 340ms;
+}
+
+#site-header.header-peek .wishlist-heart-flash .wishlist-heart-filled {
+    animation-delay: 340ms;
+}
+
+#site-header.header-peek .wishlist-heart-flash :is(.wishlist-heart-outline, .wishlist-heart-filled) {
+    transition-delay: 340ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #site-header .wishlist-heart-outline,
+    #site-header .wishlist-heart-filled {
+        transition: none;
+    }
+
+    #site-header .wishlist-heart-flash .wishlist-heart-filled {
+        animation: none;
+    }
+}
+
+.header-cart-icon {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.header-cart-icon > span {
+    grid-area: 1 / 1;
+    transition: opacity 240ms ease;
+}
+
+.header-cart-green {
+    opacity: 0;
+    filter: brightness(0) invert(88%) sepia(36%) saturate(827%)
+            hue-rotate(17deg) brightness(97%) drop-shadow(0 0 4px #c6f135);
+}
+
+#site-header .cart-icon-flash .header-cart-original {
+    opacity: 0;
+}
+
+#site-header .cart-icon-flash .header-cart-green {
+    opacity: 1;
+    animation: count-pulse 220ms ease-out;
+}
+
+#site-header.header-peek .cart-icon-flash .header-cart-icon > span {
+    transition-delay: 340ms;
+}
+
+#site-header.header-peek .cart-icon-flash .header-cart-green {
+    animation-delay: 340ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header-cart-icon > span {
+        transition: none;
+    }
+
+    #site-header .cart-icon-flash .header-cart-green {
+        animation: none;
+    }
+}
