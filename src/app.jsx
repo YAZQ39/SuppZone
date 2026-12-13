@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router";
+import { loadProducts } from "../js/data_products.js";
 
 import { Header } from "./components/header.jsx";
 import { Footer } from "./components/footer.jsx";
@@ -79,8 +80,14 @@ function App() {
     );
 }
 
-createRoot(document.getElementById("root")).render(
-    <BrowserRouter>
-        <App />
-    </BrowserRouter>
-);
+async function startSite() {
+    await loadProducts();
+
+    createRoot(document.getElementById("root")).render(
+        <BrowserRouter>
+            <App />
+        </BrowserRouter>
+    );
+}
+
+startSite();
