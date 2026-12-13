@@ -2,7 +2,7 @@ export function Header() {
   return (
     <header className="relative z-40 flex min-h-[84px] w-full bg-[#101214]">{
 
-      <div className="mx-auto flex w-full max-w-[1250px] items-center justify-between gap-5 border-b border-[#30363b] px-5 py-3">
+      <div className="mx-auto flex w-full max-w-[1250px] items-center justify-between gap-2 border-b border-[#30363b] px-3 py-3 sm:gap-5 sm:px-5">
 
         <div className="shrink-0 text-[28px] font-black tracking-tight text-white">
             <a href="/" className="header-brand text-white no-underline">Supp<span className="header-accent text-[#c6f135]">Zone</span></a>
