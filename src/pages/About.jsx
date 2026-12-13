@@ -1,4 +1,8 @@
+
+import { useContactForm } from "./useContactForm";
 export function About() {
+    const { status, handleSubmit } = useContactForm();
+
     return (
         <main className="about-page mx-auto grid w-full max-w-[1250px] grid-cols-1 gap-6 px-4 py-10 md:px-5 lg:grid-cols-12 font-[Inter,system-ui,sans-serif] font-[Inter]">
           <section className="rounded-xl border border-[#30373a] bg-gradient-to-br from-[#27302a] via-[#1b1f21] to-[#1b1f21] p-6 sm:p-8 lg:col-span-7">
@@ -33,7 +37,7 @@ export function About() {
 
           <section className="rounded-xl border border-[#30373a] bg-[#1b1f21] p-5 sm:p-6 lg:col-span-12">
             <h2 className="mb-4 text-xl font-bold tracking-tight text-white sm:text-2xl">What you can find here</h2>
-
+<form onSubmit={submitContact} noValidate></form>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               <a href="/shop" className="group block rounded-lg border border-[#30373a] bg-[#15191d] p-4 transition hover:border-[#c5f52b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c5f52b]">
                 <h3 className="mb-1 text-base font-bold text-white transition group-hover:text-[#c5f52b]">Shop all</h3>

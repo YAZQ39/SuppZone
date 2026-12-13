@@ -1,7 +1,39 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { submitContact } from "./check";
 
 export function Contact() {
-    const [showContactNote, setShowContactNote] = useState(false);
+    //  للتحقق من نموذج التواصل
+    function submitContact(event) {
+        // منع إعادة تحميل الصفحة
+        event.preventDefault();
+
+        // لاختيار العناصر
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const messageInput = document.getElementById("message");
+        const result = document.getElementById("formResult");
+
+        // عشان اقرء القيم
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const message = messageInput.value.trim();
+
+        if (name === "" || email === "" || message === "") {
+            result.textContent = "All fields are required!";
+            result.style.color = "red";
+        } else if (!emailInput.validity.valid) {
+            result.textContent = "Enter a valid email address!";
+            result.style.color = "red";
+        } else {
+            result.textContent = "Thank you, " + name + "! Your message is valid.";
+            result.style.color = "#c5f52b";
+
+            // تفريغ الخانات
+            nameInput.value = "";
+            emailInput.value = "";
+            messageInput.value = "";
+        }
+    }
 
     useEffect(function () {
         const previousTitle = document.title;
@@ -11,11 +43,6 @@ export function Contact() {
             document.title = previousTitle;
         };
     }, []);
-
-    function submitContact(event) {
-        event.preventDefault();
-        setShowContactNote(true);
-    }
 
     return (
         <main className="contact-page mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
@@ -34,8 +61,9 @@ export function Contact() {
             <section className="lg:col-span-2 bg-[#15181c] border border-white/10 rounded-2xl p-6 md:p-8">
 
               <h2 className="text-2xl font-bold"> Send a message </h2>
+              <form onSubmit={submitContact} noValidate></form> 
 
-              <form onSubmit={submitContact} className="flex flex-col gap-5 mt-6">
+              <form onSubmit={submitContact} noValidate className="flex flex-col gap-5 mt-6">
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
 
@@ -68,9 +96,7 @@ export function Contact() {
 
                 <button type="submit" className="self-start bg-[#b9f227] text-black font-bold rounded-lg px-7 py-2.5 hover:brightness-110"> Send Message </button>
 
-                {showContactNote && (
-                  <p role="status" className="text-sm text-gray-400">To send your message, email support@suppzone.com.</p>
-                )}
+                <p id="formResult" className="text-sm"></p>
               </form>
             </section>
 
