@@ -42,7 +42,7 @@ export function Contact() {
 
                   <div className="flex flex-col gap-2">
                     <label htmlFor="email" className="text-sm text-gray-300"> Email Address </label>
-                    <input type="email" id="email" name="email" placeholder="you@example.com" required className="w-full bg-[#101214] border border-white/15 rounded-lg p-3 focus:outline-none focus:border-[#b9f227]" />
+                    <input type="email" id="email" name="email" autoComplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Enter an email address like name@example.com." placeholder="you@example.com" required className="w-full bg-[#101214] border border-white/15 rounded-lg p-3 focus:outline-none focus:border-[#b9f227]" />
                   </div>
                 </div>
 

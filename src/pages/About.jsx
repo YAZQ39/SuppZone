@@ -148,7 +148,7 @@ export function About() {
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="email" className="text-sm text-gray-300">Email</label>
 
-                <input type="email" id="email" name="email" required className="rounded-lg border border-[#363d40] bg-[#101213] px-3 py-2.5 text-sm text-white transition focus:border-[#c5f52b] focus:outline-none focus:ring-1 focus:ring-[#c5f52b]" />
+                <input type="email" id="email" name="email" autoComplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Enter an email address like name@example.com." required className="rounded-lg border border-[#363d40] bg-[#101213] px-3 py-2.5 text-sm text-white transition focus:border-[#c5f52b] focus:outline-none focus:ring-1 focus:ring-[#c5f52b]" />
               </div>
 
               <div className="flex flex-col gap-1.5 sm:col-span-2">
