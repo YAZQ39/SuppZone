@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router";
 import { getActiveUser, loadProfile, profileFields, saveProfile, signOut } from "../services/auth.js";
+import { readOrders } from "../services/services_storage.js";
+import { formatPrice } from "../services/checkoutTotals.js";
 
 export function Profile() {
     const navigate = useNavigate();
@@ -78,6 +80,7 @@ export function Profile() {
     const lastName = profile["last-name"];
     const fullName = (firstName + " " + lastName).trim();
     const initials = (firstName.charAt(0) + lastName.charAt(0)).toUpperCase();
+    const orders = readOrders();
 
     return (
         <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
@@ -185,7 +188,32 @@ export function Profile() {
                       </tr>
                     </thead>
 
-                    <tbody id="orders-list"><tr><td colSpan="4" className="px-3 py-4 text-zinc-400">No orders yet.</td></tr></tbody>
+                    <tbody id="orders-list">
+                      {orders.length === 0 && (
+                        <tr>
+                          <td colSpan="4" className="px-3 py-4 text-zinc-400">No orders yet.</td>
+                        </tr>
+                      )}
+
+                      {orders.map(function (order) {
+                        const date = new Date(order.date).toLocaleDateString("en-GB", {
+                          day: "2-digit",
+                          month: "short",
+                          year: "numeric"
+                        });
+
+                        return (
+                          <tr key={order.number} className="border-t border-zinc-800">
+                            <td className="whitespace-nowrap px-3 py-3">
+                              <a href={"/order-history#order-" + encodeURIComponent(order.number)} className="font-semibold underline hover:text-[#c6f135]">{order.number}</a>
+                            </td>
+                            <td className="whitespace-nowrap px-3 py-3">{date}</td>
+                            <td className="whitespace-nowrap px-3 py-3">{order.status}</td>
+                            <td className="whitespace-nowrap px-3 py-3 font-semibold">{formatPrice(order.total)}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
                   </table>
                 </div>
 

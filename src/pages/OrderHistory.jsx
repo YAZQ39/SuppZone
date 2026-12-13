@@ -1,6 +1,19 @@
 import { formatPrice } from "../services/checkoutTotals.js";
+import { useEffect } from "react";
+import { readOrders } from "../services/services_storage.js";
+
 export function OrderHistory() {
-    const orders = JSON.parse(localStorage.getItem("suppzone_orders") || "[]");
+    const orders = readOrders();
+
+    useEffect(function () {
+        const orderId = window.location.hash.slice(1);
+        if (!orderId) return;
+
+        const orderCard = document.getElementById(orderId);
+        if (orderCard) {
+            orderCard.scrollIntoView();
+        }
+      }, []);
 
     return (
         <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
@@ -14,7 +27,7 @@ export function OrderHistory() {
 
             <div id="orders-list" className="space-y-4">
               {orders.map((order) => (
-                <article key={order.number} className="rounded-xl border border-[#30363b] bg-[#1c2024] p-5">
+                <article key={order.number} id={"order-" + encodeURIComponent(order.number)} className="rounded-xl border border-[#30363b] bg-[#1c2024] p-5">
                   <h3 className="font-bold">Order #{order.number}</h3>
                   <p className="mt-2 text-sm text-gray-400">Date {new Date(order.date).toLocaleDateString("en-GB")}</p>
                   <p className="mt-2 text-sm text-[#c6f135] font-semibold">Status {order.status}</p>

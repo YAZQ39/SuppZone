@@ -62,3 +62,14 @@ export function readFavorite() {
 export function saveFavorite(ids) {
     localStorage.setItem(favoriteKey, JSON.stringify(ids));
 }
+
+export function readOrders() {
+    try {
+        const orders = JSON.parse(localStorage.getItem("suppzone_orders") || "[]");
+        if (Array.isArray(orders)) return orders;
+    } catch {
+        return [];
+    }
+
+    return [];
+}
