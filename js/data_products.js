@@ -95,7 +95,7 @@ export const products = [
         category: "Supplements",
         price: 94.99,
         originalPrice: 94.99,
-        image: "img/ on creatine.png",
+        image: "/img/on creatine.png",
         description: "Pure micronized creatine monohydrate to support strength and power during high-intensity workouts.",
         ingredients: "5,000 mg of Micronized Creatine Powder`, Dietary Supplement, Power Strength and Muscle Growth",
         specifications: {
@@ -149,7 +149,7 @@ export const products = [
         category: "Sportwear",
         price: 59.99,
         originalPrice: 59.99,
-        image: "img/Training T-Shirt.jpg",
+        image: "/img/Training T-Shirt.jpg",
         description: "A comfortable and breathable training t-shirt for everyday workouts.",
         ingredients: " The Adidas Training T-Shirt is made from lightweight, moisture-wicking fabric that keeps you dry and comfortable during workouts. Its classic design and relaxed fit make it suitable for various training activities, while the iconic Adidas logo adds a stylish touch. Perfect for both indoor and outdoor exercise sessions.",
         specifications: {
@@ -291,7 +291,7 @@ export const products = [
         category: "Accessories",
         price: 24.99,
         originalPrice: 24.99,
-        image: "img/C101268_Image_01_aligned.png",
+        image: "/img/C101268_Image_01_aligned.png",
         description: "High-quality shaker bottle for mixing supplements.",
         ingredients: "The Optimum Nutrition Premium Shaker Bottle is designed for mixing protein shakes, pre-workouts, and other supplements. It features a leak-proof lid, a built-in mixing mechanism, and a convenient carrying loop. The bottle is made from durable, BPA-free plastic and is easy to clean, making it an essential accessory for fitness enthusiasts.",
         specifications: {
@@ -383,6 +383,12 @@ export async function loadProducts() {
             }
 
             ids.add(product.id);
+
+            const image = typeof product.image === "string"
+                ? product.image.trim().replace(/^\/?img\/\s*/, "/img/")
+                : "";
+            const localImage = products.find(item => item.id === product.id)?.image;
+            product.image = image || localImage || "";
         }
 
         products.splice(0, products.length, ...catalog);
