@@ -362,9 +362,7 @@ const productsUrl = "https://mocki.io/v1/7f2eed66-5a2f-4011-b5d1-33dde9245b0c";
 
 export async function loadProducts() {
     try {
-        const response = await fetch(productsUrl, {
-            signal: AbortSignal.timeout(2500)
-        });
+        const response = await fetch(productsUrl, {signal: AbortSignal.timeout(2500)});
 
         if (!response.ok) return;
 
