@@ -152,7 +152,6 @@ export function About() {
               </div>"
               <div className="flex flex-col gap-1.5 sm:col-span-2">
                 <label htmlFor="message" className="text-sm text-gray-300">Message</label>
-
                 <textarea id="message" name="message" rows="4" required className="resize-y rounded-lg border border-[#363d40] bg-[#101213] px-3 py-2.5 text-sm text-white transition focus:border-[#c5f52b] focus:outline-none focus:ring-1 focus:ring-[#c5f52b]"></textarea>
               </div>
 
