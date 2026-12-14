@@ -320,7 +320,7 @@ export const products = [
     },
     {
         id: "s4p003",
-        name: "Padded Cotton Lifting Straps 21.5",
+        name: "Padded Cotton Lifting Straps",
         brand: "Harbinger",
         category: "Accessories",
         price: 36.99,
