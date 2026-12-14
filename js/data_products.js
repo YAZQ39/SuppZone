@@ -161,12 +161,12 @@ export const products = [
     },
     {
         id: "s2p002",
-        name: "Running Leggings",
-        brand: "Adidas",
+        name: "Mens Compression Shirt",
+        brand: "RYRJJ",
         category: "Sportwear",
-        price: 49.99,
-        originalPrice: 59.99,
-        image: "/img/Running Leggings.png",
+        price: 69.99,
+        originalPrice: 99.99,
+        image: "/img/RYRJJ-Mens-Compression-Shirt-Dry-Fit-Moisture-Wicking-Workout-Short-Sleeve-Tops-Gym-Muscle-Tee-Bodybuilding-Quick-Dry-T-Shirts-Wine-XL_f19f5cba-a397-41d7-be99-a86f0814b2c8.da90ab9d9e722e07cdbe480b0e7857fd.png",
         description: "Comfortable running leggings designed for workouts and daily activities.",
         ingredients: "The Adidas Running Leggings are made from stretchy, breathable fabric that provides comfort and flexibility during exercise.",
         specifications: {
@@ -178,37 +178,41 @@ export const products = [
     },
     {
         id: "s2p003",
-        name: "Training Shorts",
-        brand: "Nike",
+        name: "Wide-Leg Graphic Pants",
+        brand: "PUMA",
         category: "Sportwear",
-        price: 34.99,
-        originalPrice: 39.99,
-        image: "/img/Training Shorts.png",
-        description: "Lightweight training shorts suitable for sports and everyday workouts.",
-        ingredients: "The Nike Training Shorts are made from lightweight, breathable fabric that helps keep you cool and comfortable during exercise.",
+        price: 84.99,
+        originalPrice: 109.99,
+        image: "/img/b430d5e8-7057-4c6f-8eb2-d4d29ed73f49.png",
+        description: "Black wide-leg pants with bold pink graphics down one leg.",
+        ingredients: "An elastic waistband and a loose cut give these pants a relaxed fit for everyday wear.",
         specifications: {
-            Package: "1 Shorts",
-            Type: "Training Shorts"
+            Package: "1 pair of pants",
+            Type: "Wide-leg pants",
+            Color: "Black with pink graphics",
+            Waist: "Elastic waistband"
         },
-        rating: 4.7,
-        reviewCount: 45
+        rating: 4.6,
+        reviewCount: 41
     },
     {
         id: "s2p004",
-    name: "Sports Hoodie",
-    brand: "Puma",
-    category: "Sportwear",
-    price: 64.99,
-    originalPrice: 74.99,
-    image: "/img/Sports Hoodie.png",
-    description: "Comfortable sports hoodie suitable for training and everyday wear.",
-    ingredients: "The Puma Sports Hoodie is made from soft and breathable fabric that provides warmth and comfort during workouts and daily activities.",
-    specifications: {
-        Package: "1 Hoodie",
-        Type: "Sports Hoodie"
-    },
-    rating: 4.6,
-    reviewCount: 41
+        name: "2-in-1 Training Shorts",
+        brand: "ADIDAS",
+        category: "Sportwear",
+        price: 34.99,
+        originalPrice: 39.99,
+        image: "/img/b92db787fb2d4df8a5ca4d3ed242e11c-goods.png",
+        description: "Black training shorts with a white inner layer and an adjustable drawstring waist.",
+        ingredients: "A loose outer layer sits over a close-fitting liner for gym sessions and everyday activity.",
+        specifications: {
+            Package: "1 pair of shorts",
+            Type: "2-in-1 training shorts",
+            Color: "Black and white",
+            Waist: "Elastic waist with drawstring"
+        },
+        rating: 4.7,
+        reviewCount: 45
     },
 
     //3 Equipment
