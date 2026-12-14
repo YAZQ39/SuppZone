@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { Header } from "../src/components/header.jsx";
+import { clearCheckoutDraft } from "../src/services/services_storage.js";
 
 function mountComponent(id, Component) {
     const container = document.getElementById(id);
@@ -16,18 +17,14 @@ function mountComponent(id, Component) {
 
 mountComponent("site-header", Header);
 
-const isReactCheckout = window.location.pathname.startsWith("/checkout/");
-
-if (!isReactCheckout) {
-    function resetCheckout() {
-        sessionStorage.removeItem("suppzone_checkout_info");
-        sessionStorage.removeItem("suppzone_checkout_delivery");
-        sessionStorage.removeItem("suppzone_checkout_discount");
+function resetCheckout() {
+    if (!window.location.pathname.startsWith("/checkout/")) {
+        clearCheckoutDraft();
     }
-
-    resetCheckout();
-    window.addEventListener("pageshow", resetCheckout);
 }
+
+resetCheckout();
+window.addEventListener("pageshow", resetCheckout);
 
 import { Footer } from "../src/components/footer.jsx";
 mountComponent("site-footer", Footer);
@@ -145,8 +142,7 @@ for (const card of document.querySelectorAll("article[data-product-id]")) {
         !product.name ||
         !product.name.trim() ||
         !Number.isFinite(product.price)
-    )
-        continue;
+    ) continue;
 
     function get(field) {
         return card.querySelector("[data-product-" + field + "]");
@@ -222,6 +218,7 @@ for (const card of document.querySelectorAll("article[data-product-id]")) {
 import {
     readCart,
     saveCart,
+    getCartStorageKey,
     MAX_CART_QUANTITY,
 } from "../src/services/services_storage.js";
 
@@ -340,24 +337,27 @@ const shopToast = document.getElementById("shop-toast");
 const shopToastMessage = document.getElementById("shop-toast-message");
 const shopToastCart = document.getElementById("shop-toast-cart");
 const shopToastWishlist = document.getElementById("shop-toast-wishlist");
+const shopToastGmail = document.getElementById("shop-toast-gmail");
 let shopToastTimer;
 let shopToastHideTimer;
 
-function showShopToast(message, action) {
+function showShopToast(message, action, gmailLink = "") {
     if (!shopToast) return;
 
     window.clearTimeout(shopToastTimer);
     window.clearTimeout(shopToastHideTimer);
 
-    if (action === "cart") {
-        shopToast.dataset.kind = "cart";
-    } else {
-        shopToast.dataset.kind = "wishlist";
-    }
-
+    shopToast.dataset.kind = action || "wishlist";
     shopToastMessage.textContent = message;
     shopToastCart.hidden = action !== "cart";
     shopToastWishlist.hidden = action !== "wishlist";
+    shopToastGmail.hidden = !gmailLink;
+
+    if (gmailLink) {
+        shopToastGmail.href = gmailLink;
+    } else {
+        shopToastGmail.removeAttribute("href");
+    }
 
     if (shopToast.hidden) {
         shopToast.hidden = false;
@@ -371,9 +371,21 @@ function showShopToast(message, action) {
 
         shopToastHideTimer = window.setTimeout(function () {
             shopToast.hidden = true;
+            shopToastGmail.removeAttribute("href");
         }, 220);
-    }, 4500);
+    }, gmailLink ? 10000 : 4500);
 }
+
+window.addEventListener("suppzone:contact-submitted", function (event) {
+    showShopToast(event.detail.message, "contact", event.detail.gmailLink);
+});
+
+document.addEventListener("click", function (event) {
+    const button = event.target.closest?.('button[data-product-action="compare"]');
+    if (button) {
+        window.alert("Product comparison is still under development.");
+    }
+});
 
 for (const button of document.querySelectorAll(
     '[data-product-action="add-to-cart"]',
@@ -424,6 +436,7 @@ renderCart();
 import {
     readFavorite,
     saveFavorite,
+    getFavoriteStorageKey,
 } from "../src/services/services_storage.js";
 
 const favoriteButtons = document.querySelectorAll(
@@ -514,6 +527,11 @@ window.addEventListener("suppzone:wishlist-moved", function (event) {
 
 renderFavorite();
 
+window.addEventListener("suppzone:shopping-account-changed", function () {
+    renderCart();
+    renderFavorite();
+});
+
 window.addEventListener("pageshow", function (event) {
     if (event.persisted) {
         renderCart();
@@ -522,11 +540,11 @@ window.addEventListener("pageshow", function (event) {
 });
 
 window.addEventListener("storage", function (event) {
-    if (event.key === "suppzone_cart" || event.key === null) {
+    if (event.key === getCartStorageKey() || event.key === null) {
         renderCart();
     }
 
-    if (event.key === "suppzone_wishlist" || event.key === null) {
+    if (event.key === getFavoriteStorageKey() || event.key === null) {
         renderFavorite();
     }
 });

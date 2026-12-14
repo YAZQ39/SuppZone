@@ -139,7 +139,7 @@ export function Product() {
 
                 <button id="add-to-cart" data-product-action="add-to-cart" disabled className="mt-4 w-full rounded-xl bg-[#c6f135] px-5 py-3.5 text-[16px] font-black tracking-wide text-[#101214] enabled:hover:bg-lime-300 cursor-pointer">🛒 Add to Cart</button>
 
-                <button id="add-to-compare" data-product-action="compare" type="button" disabled className="mt-2 py-2 text-sm font-semibold text-[#a0a5ac] enabled:hover:text-[#c6f135]">
+                <button id="add-to-compare" data-product-action="compare" type="button" className="mt-2 py-2 text-sm font-semibold text-[#a0a5ac] enabled:hover:text-[#c6f135]">
                   <span aria-hidden="true" className="clarification mr-1 text-[#c6f135]">⇄</span>
                   <span className="no-underline cursor-pointer transition-colors hover:text-white ">Add to compare</span>
                 </button>

@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useContactForm } from "../Hooks/usecontactFrom.js";
 
 export function Contact() {
-    const [showContactNote, setShowContactNote] = useState(false);
+    const { feedback, sending, handleSubmit } = useContactForm();
 
     useEffect(function () {
         const previousTitle = document.title;
@@ -12,11 +13,6 @@ export function Contact() {
         };
     }, []);
 
-    function submitContact(event) {
-        event.preventDefault();
-        setShowContactNote(true);
-    }
-
     return (
         <main className="contact-page mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
 
@@ -26,7 +22,7 @@ export function Contact() {
             <h1 className="mb-2 font-sans text-4xl font-black tracking-tight"> Contact <span className="text-[#b9f227]">Us</span></h1>
 
             <p className="mt-4 text-md leading-relaxed text-gray-300">Have a question about an order, supplement ingredients, or shipping?</p>
-            <p className="mt-4 text-md leading-relaxed text-gray-300">Send us a message and our team will get back to you.</p>
+            <p className="mt-4 text-md leading-relaxed text-gray-300">Use the form below or contact us directly by email.</p>
           </section>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -35,7 +31,7 @@ export function Contact() {
 
               <h2 className="text-2xl font-bold"> Send a message </h2>
 
-              <form onSubmit={submitContact} className="flex flex-col gap-5 mt-6">
+              <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5 mt-6">
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
 
@@ -46,7 +42,7 @@ export function Contact() {
 
                   <div className="flex flex-col gap-2">
                     <label htmlFor="email" className="text-sm text-gray-300"> Email Address </label>
-                    <input type="email" id="email" name="email" placeholder="you@example.com" required className="w-full bg-[#101214] border border-white/15 rounded-lg p-3 focus:outline-none focus:border-[#b9f227]" />
+                    <input type="email" id="email" name="email" autoComplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Enter an email address like name@example.com." placeholder="you@example.com" required className="w-full bg-[#101214] border border-white/15 rounded-lg p-3 focus:outline-none focus:border-[#b9f227]" />
                   </div>
                 </div>
 
@@ -66,11 +62,11 @@ export function Contact() {
                   <textarea id="message" name="message" rows={5} placeholder="Write your message here..." required className="w-full bg-[#101214] border border-white/15 rounded-lg p-3 focus:outline-none focus:border-[#b9f227]"></textarea>
                 </div>
 
-                <button type="submit" className="self-start bg-[#b9f227] text-black font-bold rounded-lg px-7 py-2.5 hover:brightness-110"> Send Message </button>
+                <button type="submit" disabled={sending} className="self-start bg-[#b9f227] text-black font-bold rounded-lg px-7 py-2.5 hover:brightness-110"> Send Message </button>
 
-                {showContactNote && (
-                  <p role="status" className="text-sm text-gray-400">To send your message, email support@suppzone.com.</p>
-                )}
+                <p id="formResult" role="status" hidden={!feedback.message} className="text-sm text-gray-400">
+                  {feedback.message}
+                </p>
               </form>
             </section>
 

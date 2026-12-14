@@ -352,4 +352,41 @@ export const products = [
         rating: 0,
         reviewCount: 0
     },
-]
+];
+
+const productsUrl = "https://mocki.io/v1/7f2eed66-5a2f-4011-b5d1-33dde9245b0c";
+
+export async function loadProducts() {
+    try {
+        const response = await fetch(productsUrl, {
+            signal: AbortSignal.timeout(2500)
+        });
+
+        if (!response.ok) return;
+
+        const catalog = await response.json();
+        if (!Array.isArray(catalog) || catalog.length === 0) return;
+
+        const ids = new Set();
+
+        for (const product of catalog) {
+            if (
+                !product ||
+                typeof product.id !== "string" ||
+                !product.id.trim() ||
+                typeof product.name !== "string" ||
+                !Number.isFinite(product.price) ||
+                product.price < 0 ||
+                ids.has(product.id)
+            ) {
+                return;
+            }
+
+            ids.add(product.id);
+        }
+
+        products.splice(0, products.length, ...catalog);
+    } catch {
+        // Keep the local catalog when the API is unavailable.
+    }
+}

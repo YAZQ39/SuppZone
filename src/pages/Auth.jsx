@@ -1,9 +1,17 @@
 import { useEffect, useState } from "react";
-import { Navigate, useNavigate } from "react-router";
+import { Navigate, useSearchParams } from "react-router";
 import { getActiveUser, login, register } from "../services/auth.js";
 
 export function Auth() {
-    const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const next = searchParams.get("next");
+    let destination = "/profile";
+
+    if (next === "checkout") {
+        destination = "/checkout/info";
+    } else if (next === "orders") {
+        destination = "/order-history";
+    }
     const [loginMessage, setLoginMessage] = useState("");
     const [registerMessage, setRegisterMessage] = useState("");
     const [registering, setRegistering] = useState(false);
@@ -15,7 +23,7 @@ export function Auth() {
 
         function checkRestoredSession(event) {
             if (event.persisted && getActiveUser() !== null) {
-                navigate("/profile", { replace: true });
+                window.location.replace(destination);
             }
         }
 
@@ -26,7 +34,7 @@ export function Auth() {
             document.body.classList.remove("auth-page");
             document.title = previousTitle;
         };
-    }, [navigate]);
+    }, [destination]);
 
     async function handleLogin(event) {
         event.preventDefault();
@@ -40,7 +48,7 @@ export function Auth() {
             return;
         }
 
-        navigate("/profile", { replace: true });
+        window.location.replace(destination);
     }
 
     async function handleRegister(event) {
@@ -61,12 +69,16 @@ export function Auth() {
             return;
         }
 
-        navigate("/profile", { replace: true });
+        window.location.replace(destination);
     }
 
     if (getActiveUser() !== null) {
-        return <Navigate to="/profile" replace />;
+        return <Navigate to={destination} replace />;
     }
+
+    const message = next === "checkout"
+        ? "Sign in or create an account to continue to checkout."
+        : "Sign in or create an account to continue.";
 
     return (
         <main className="mx-auto flex min-h-[580px] w-full max-w-[1250px] items-center justify-center px-4 py-12 sm:px-5 sm:py-16 font-[Inter]">
@@ -74,11 +86,11 @@ export function Auth() {
           <section className="w-full max-w-[520px]">
 
             <div className="mb-6">
-              <p className="clarification mb-2 text-xs font-black uppercase tracking-[0.18em] text-[#c6f135]">Welcome</p>
+              <p className="clarification mb-2 text-xs font-black uppercase tracking-[0.20em] text-[#c6f135]">Welcome</p>
 
-              <h1 className="text-3xl font-black tracking-tight text-white sm:text-4xl">Account access</h1>
+              <h1 className="mb-2 font-sans text-4xl font-black tracking-tight">Account access</h1>
 
-              <p className="mt-3 text-sm leading-6 text-[#a0a5ac]">Sign in or create an account to continue.</p>
+              <p className="mt-3 text-sm leading-6 text-[#a0a5ac]">{message}</p>
             </div>
 
             <div role="group" aria-label="Choose login or register" className="auth-card grid grid-cols-2 gap-x-2 gap-y-0 rounded-xl border border-[#30363b] bg-[#1c2024] p-5 sm:p-7">

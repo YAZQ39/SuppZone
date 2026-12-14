@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
 import { formatPrice } from "../services/checkoutTotals.js";
 
-const confirmationKey = "suppzone_checkout_confirmation";
+import { getActiveUser, checkoutConfirmationKey } from "../services/services_storage.js";
 
 function readConfirmation() {
     try {
-        const order = JSON.parse(sessionStorage.getItem(confirmationKey));
+        const user = getActiveUser();
+        const confirmation = JSON.parse(sessionStorage.getItem(checkoutConfirmationKey));
+        if (user === null || !confirmation || confirmation.user !== user) return null;
 
+        const order = confirmation.order;
         if (order && Array.isArray(order.items) && order.items.length > 0 && Number.isFinite(order.total)) {
             return order;
         }
@@ -71,59 +74,70 @@ export function CheckoutConfirmation() {
     for (const item of order.items) {
         rows.push(
             <div key={item.id + "-" + rows.length} className="flex items-center justify-between gap-4 border-b border-[#30373a] py-3 last:border-b-0">
-              <div className="min-w-0">
-                <p className="break-words text-sm font-semibold text-white">{item.name}</p>
-                <p className="mt-1 text-xs text-gray-400">Quantity {item.quantity}</p>
-              </div>
+                <div className="min-w-0">
+                    <p className="break-words text-sm font-semibold text-white">{item.name}</p>
+                    <p className="mt-1 text-xs text-gray-400">Quantity {item.quantity}</p>
+                </div>
 
-              <p className="shrink-0 text-sm font-bold text-white">{formatPrice(item.lineTotal)}</p>
+                <p className="shrink-0 text-sm font-bold text-white">
+                    {formatPrice(item.lineTotal)}
+                </p>
             </div>
         );
     }
 
     return (
-        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
+        <main className="about-page mx-auto flex w-full max-w-[1250px] flex-col gap-6 px-4 py-10 md:px-5 font-[Inter]">
 
-          <div>
-            <h1>Order Confirmed!</h1>
-            <p>Your order has been placed.</p>
-          </div>
+            <div className="text-center">
+                <div className="w-16 h-16 rounded-full bg-[#c6f135] text-black mx-auto flex items-center justify-center text-3xl mb-4" > ✓ </div>
+                <h1 className="mb-2 font-sans text-3xl font-black tracking-tight">Order Confirmed!</h1>
+                <p className="text-gray-400 mt-2">Your order has been placed.</p>
+            </div>
 
-          <div>
-            <span>Order number </span>
-            <span id="order-number">{order.number}</span>
-          </div>
+            <div className="checkout-card text-center bg-[#1c2024] py-5 rounded-xl border border-[#30363b]">
+                <span className="text-gray-400 text-sm">Order number </span>
+                <span id="order-number" className="clarification font-bold  block mt-2 ">
+                    <span className="about-highlight"><span className="text-[#c6f135]">{order.number}</span></span>
+                </span>
+            </div>
 
-          <div>
+            <div className="grid gap-6 md:grid-cols-2">
 
-            <section>
-              <h2>Order Summary</h2>
+                <section className="checkout-card bg-[#1c2024] rounded-xl border border-[#30363b] p-5">
+                    <h2 className="text-xl font-bold mb-4">Order Summary</h2>
 
-              <div id="confirmation-items">{rows}</div>
+                    <div id="confirmation-items">{rows}</div>
 
-              <div>
-                <span>Total </span>
-                <span id="confirmation-total">{formatPrice(order.total)}</span>
-              </div>
-            </section>
+                    <div className="flex justify-between items-center border-t border-[#30363b]  mt-4 pt-4 ">
+                        <span className="font-bold">Total </span>
+                        <span id="confirmation-total" className="clarification text-xl font-bold text-[#c6f135]">
+                            {formatPrice(order.total)}
+                        </span>
+                    </div>
+                </section>
 
-            <section>
-              <h2>Delivery Information</h2>
+                <section className="checkout-card bg-[#1c2024] rounded-xl border border-[#30363b] p-5">
+                    <h2 className="text-xl font-bold mb-4">Delivery Information</h2>
 
-              <div id="delivery-address">
-                <p>{order.name}</p>
-                <p>{order.address}</p>
-                <p>{delivery}</p>
-              </div>
+                    <div id="delivery-address" className="space-y-2 text-sm text-gray-300">
+                        <p className="font-semibold text-white">{order.name}</p>
+                        <p className="break-words">{order.address}</p>
+                        <p>{delivery}</p>
+                    </div>
 
-              <p>Payment method: {payment}</p>
-            </section>
-          </div>
+                    <p className="mt-5 border-t border-[#30363b] pt-4 text-sm text-gray-400">Payment method :<span className="font-semibold text-white ml-2">{payment}</span></p>
+                </section>
 
-          <div>
-            <a href="/">Continue Shopping </a>
-            <a href="/order-history">View My Orders</a>
-          </div>
+            </div>
+
+            <div className="mt-8 flex flex-col items-center gap-3">
+                <a href="/" className="bg-[#c6f135] text-black font-bold rounded-xl px-6 py-3 text-center transition-colors hover:bg-[#d4ff55]">Continue Shopping </a>
+                <a href="/order-history" className="shop-again border border-[#30363b] text-white font-bold rounded-xl px-4 py-2 text-center text-sm">
+                    View My Orders
+                </a>
+            </div>
+
         </main>
     );
 }

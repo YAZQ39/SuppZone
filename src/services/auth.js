@@ -1,4 +1,7 @@
-const sessionKey = "suppzone_demo_user";
+import { sessionKey, accountKey, readSaved, moveGuestShopping, clearCheckoutDraft, checkoutConfirmationKey } from "./services_storage.js";
+
+export { getActiveUser } from "./services_storage.js";
+
 const profileKey = "suppzone_demo_profile";
 const demoPassword = "SuppZone123";
 
@@ -11,23 +14,6 @@ const defaultProfile = {
 
 const demoEmail = defaultProfile.email.trim().toLowerCase();
 export const profileFields = Object.keys(defaultProfile);
-
-function accountKey(email) {
-    return "suppzone_account:" + email;
-}
-
-function readSaved(key) {
-    try {
-        const value = localStorage.getItem(key);
-        if (value !== null) {
-            return JSON.parse(value);
-        }
-    } catch {
-        return null;
-    }
-
-    return null;
-}
 
 function toBase64(bytes) {
     let text = "";
@@ -63,19 +49,36 @@ async function hashPassword(password, salt) {
     return toBase64(new Uint8Array(result));
 }
 
-export function getActiveUser() {
-    const user = sessionStorage.getItem(sessionKey);
+function clearCheckoutSession() {
+    clearCheckoutDraft();
+    sessionStorage.removeItem(checkoutConfirmationKey);
+}
 
-    if (user === null || user === "yes") {
-        return user;
+async function startSession(user) {
+    function finishSignIn() {
+        const previousUser = sessionStorage.getItem(sessionKey);
+        sessionStorage.setItem(sessionKey, user);
+
+        try {
+            clearCheckoutSession();
+            moveGuestShopping(user);
+        } catch (error) {
+            if (previousUser === null) {
+                sessionStorage.removeItem(sessionKey);
+            } else {
+                sessionStorage.setItem(sessionKey, previousUser);
+            }
+            throw error;
+        }
     }
 
-    const account = readSaved(accountKey(user));
-    if (account && account.profile) {
-        return user;
+    if (navigator.locks) {
+        await navigator.locks.request("suppzone-guest-shopping", finishSignIn);
+    } else {
+        finishSignIn();
     }
 
-    return null;
+    window.dispatchEvent(new Event("suppzone:shopping-account-changed"));
 }
 
 export async function login(email, password) {
@@ -83,7 +86,7 @@ export async function login(email, password) {
 
     try {
         if (email === demoEmail && password === demoPassword) {
-            sessionStorage.setItem(sessionKey, "yes");
+            await startSession("yes");
             return "";
         }
 
@@ -92,7 +95,7 @@ export async function login(email, password) {
             const passwordHash = await hashPassword(password, account.salt);
 
             if (passwordHash === account.passwordHash) {
-                sessionStorage.setItem(sessionKey, email);
+                await startSession(email);
                 return "";
             }
         }
@@ -141,10 +144,15 @@ export async function register(name, email, password) {
 
         const account = { salt, passwordHash, profile };
         localStorage.setItem(key, JSON.stringify(account));
-        sessionStorage.setItem(sessionKey, email);
-        return "";
     } catch {
         return "Could not create the account. Try again.";
+    }
+
+    try {
+        await startSession(email);
+        return "";
+    } catch {
+        return "Your account was created. Log in to finish moving your saved items.";
     }
 }
 
@@ -216,4 +224,6 @@ export function saveProfile(user, profile) {
 
 export function signOut() {
     sessionStorage.removeItem(sessionKey);
+    clearCheckoutSession();
+    window.dispatchEvent(new Event("suppzone:shopping-account-changed"));
 }
