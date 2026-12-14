@@ -161,54 +161,54 @@ export const products = [
     },
     {
         id: "s2p002",
-        name: "",
-        brand: "",
-        category: "Sportwear",
-        price: 0,
-        originalPrice: 0,
-        image: "",
-        description: "",
-        ingredients: "",
-        specifications: {
-            Package: "",
-            Type: ""
+    name: "Running Leggings",
+    brand: "Adidas",
+    category: "Sportwear",
+    price: 49.99,
+    originalPrice: 59.99,
+    image: "/img/Running Leggings.png",
+    description: "Comfortable running leggings designed for workouts and daily activities.",
+    ingredients: "The Adidas Running Leggings are made from stretchy, breathable fabric that provides comfort and flexibility during exercise.",
+    specifications: {
+        Package: "1 Leggings",
+        Type: "Running Leggings"
         },
-        rating: 0,
-        reviewCount: 0
+        rating: 4.5,
+        reviewCount: 32
     },
     {
         id: "s2p003",
-        name: "",
-        brand: "",
-        category: "Sportwear",
-        price: 0,
-        originalPrice: 0,
-        image: "",
-        description: "",
-        ingredients: "",
-        specifications: {
-            Package: "",
-            Type: ""
-        },
-        rating: 0,
-        reviewCount: 0
+    name: "Training Shorts",
+    brand: "Nike",
+    category: "Sportwear",
+    price: 34.99,
+    originalPrice: 39.99,
+    image: "/img/Training Shorts.png",
+    description: "Lightweight training shorts suitable for sports and everyday workouts.",
+    ingredients: "The Nike Training Shorts are made from lightweight, breathable fabric that helps keep you cool and comfortable during exercise.",
+    specifications: {
+        Package: "1 Shorts",
+        Type: "Training Shorts"
+    },
+    rating: 4.7,
+    reviewCount: 45
     },
     {
         id: "s2p004",
-        name: "",
-        brand: "",
-        category: "Sportwear",
-        price: 0,
-        originalPrice: 0,
-        image: "",
-        description: "",
-        ingredients: "",
-        specifications: {
-            Package: "",
-            Type: ""
-        },
-        rating: 0,
-        reviewCount: 0
+    name: "Sports Hoodie",
+    brand: "Puma",
+    category: "Sportwear",
+    price: 64.99,
+    originalPrice: 74.99,
+    image: "/img/Sports Hoodie.png",
+    description: "Comfortable sports hoodie suitable for training and everyday wear.",
+    ingredients: "The Puma Sports Hoodie is made from soft and breathable fabric that provides warmth and comfort during workouts and daily activities.",
+    specifications: {
+        Package: "1 Hoodie",
+        Type: "Sports Hoodie"
+    },
+    rating: 4.6,
+    reviewCount: 41
     },
 
     //3 Equipment
