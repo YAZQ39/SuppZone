@@ -908,23 +908,35 @@ html[data-theme="light"] .wishlist-page #wishlist-summary a:hover {
   color: #c5f52b;
 }
 
-/* Privacy policy — Light theme */
-html[data-theme="light"] .privacy-page > section.rounded-2xl {
+/* Privacy policy + Terms of service — Light theme */
+html[data-theme="light"] :is(.privacy-page, .terms-page) > section.rounded-2xl {
   background-color: #f4f6f5;
   border-color: #c6d0d9;
   box-shadow: 0 8px 24px -8px rgb(26 54 82 / 24%);
 }
 
-html[data-theme="light"] .privacy-page :is(h1, h2) {
+html[data-theme="light"] :is(.privacy-page, .terms-page) :is(h1, h2) {
   color: #141b21;
 }
 
-html[data-theme="light"] .privacy-page p[class~="text-[#a0a5ac]"] {
+html[data-theme="light"] :is(.privacy-page, .terms-page) p[class~="text-[#a0a5ac]"] {
   color: #5f6873;
 }
 
-html[data-theme="light"] .privacy-page hr {
+html[data-theme="light"] :is(.privacy-page, .terms-page) hr {
   border-color: #c6d0d9;
+}
+
+html[data-theme="light"] :is(.privacy-page, .terms-page) a.clarification {
+  font-weight: 700;
+}
+
+html[data-theme="light"] body:has(.privacy-page, .terms-page) #site-header header > div {
+  border-bottom-width: 1px;
+}
+
+html[data-theme="light"] body:has(.privacy-page, .terms-page) #site-footer .footer-line {
+  height: 1px;
 }
 
 /* About SuppZone — Light theme */

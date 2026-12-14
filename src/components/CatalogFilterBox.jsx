@@ -1,11 +1,11 @@
-export function CatalogFilterBox({ searchId, searchName, placeholder = "Product or brand" }) {
+export function CatalogFilterBox({ searchId = "catalog-search", searchName, placeholder = "Product or brand" }) {
     return (
-        <div className="catalog-filter-box">
+        <div className="catalog-filter-box" role="search">
           <label className="catalog-filter-label catalog-filter-search" htmlFor={searchId}>
             Search products
             <span className="catalog-search-input">
               <span className="catalog-search-icon" aria-hidden="true"></span>
-              <input id={searchId} name={searchName} type="search" placeholder={placeholder} />
+              <input id={searchId} name={searchName} type="search" placeholder={placeholder} data-catalog-search readOnly />
             </span>
           </label>
 

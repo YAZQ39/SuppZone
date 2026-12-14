@@ -13,9 +13,7 @@ export function Supplements() {
           </nav>
 
           <section aria-labelledby="catalog-products-heading">
-            <form id="catalog-controls" role="search">
-              <CatalogFilterBox searchId="catalog-search" />
-            </form>
+            <CatalogFilterBox />
 
             <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
               <div>

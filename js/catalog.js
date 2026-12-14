@@ -31,7 +31,8 @@ export function setupCatalogFilters(productsById) {
     const list = document.querySelector("[data-catalog-list]");
     if (!controls || !list) return;
 
-    const search = controls.querySelector("input[type=search]");
+    const searchField = controls.querySelector("[data-catalog-search]");
+    const filterToggle = controls.querySelector(".catalog-filter-toggle");
     const brand = controls.querySelector("#catalog-brand");
     const sort = controls.querySelector("#catalog-sort");
     const count = document.getElementById("catalog-count");
@@ -58,8 +59,7 @@ export function setupCatalogFilters(productsById) {
             name: product.name,
             brand: brandValue,
             price: product.price,
-            rating: Number.isFinite(product.rating) ? product.rating : 0,
-            searchName: normalize(product.name)
+            rating: Number.isFinite(product.rating) ? product.rating : 0
         });
     }
 
@@ -69,7 +69,6 @@ export function setupCatalogFilters(productsById) {
     }
 
     function updateResults() {
-        const query = normalize(search.value);
         const selectedBrand = brand.value;
         const order = sort.value;
         const results = [...cards];
@@ -80,9 +79,8 @@ export function setupCatalogFilters(productsById) {
         }
 
         for (const product of results) {
-            const matchesSearch = product.searchName.includes(query) || product.brand.includes(query);
             const matchesBrand = !selectedBrand || selectedBrand === product.brand;
-            product.card.hidden = !matchesSearch || !matchesBrand;
+            product.card.hidden = !matchesBrand;
 
             if (!product.card.hidden) visible++;
             list.append(product.card);
@@ -90,24 +88,29 @@ export function setupCatalogFilters(productsById) {
 
         count.textContent = visible + (visible === 1 ? " product" : " products");
         empty.hidden = visible !== 0;
-        clear.hidden = !query && !selectedBrand && order === "recommended";
+        clear.hidden = !selectedBrand && order === "recommended";
     }
 
-    search.addEventListener("input", updateResults);
+    function showSearchNotice() {
+        window.alert("Product search is still under development.");
+    }
+
+    searchField.addEventListener("click", showSearchNotice);
+    searchField.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            if (!event.repeat) showSearchNotice();
+        }
+    });
+
     brand.addEventListener("change", updateResults);
     sort.addEventListener("change", updateResults);
 
-    controls.closest("form")?.addEventListener("submit", function (event) {
-        event.preventDefault();
-        updateResults();
-    });
-
     clear.addEventListener("click", function () {
-        search.value = "";
         brand.value = "";
         sort.value = "recommended";
         updateResults();
-        search.focus();
+        filterToggle.focus();
     });
 
     updateResults();
