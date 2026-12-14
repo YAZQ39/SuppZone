@@ -21,6 +21,7 @@ export function TermsOfService() {
             </section>
 
 
+
             <section className="w-full max-w-[770px] rounded-2xl border border-[#30363b] bg-[#1c2024] p-5">
 
                 <section className="space-y-2">
