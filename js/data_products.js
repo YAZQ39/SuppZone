@@ -386,17 +386,23 @@ export async function loadProducts() {
                 return;
             }
 
-            const localProduct = products.find(item => item.id === product.id);
+            const localProduct = products.find(function (item) {
+                return item.id === product.id;
+            });
 
-            if (!product.name.trim() && localProduct?.name.trim()) {
+            if (!product.name.trim() && localProduct && localProduct.name.trim()) {
                 productsById.set(product.id, localProduct);
                 continue;
             }
 
-            const image = typeof product.image === "string"
-                ? product.image.trim().replace(/^\/?img\/\s*/, "/img/")
-                : "";
-            product.image = localProduct?.image || image;
+            let image = "";
+            if (typeof product.image === "string") {
+                image = product.image.trim().replace(/^\/?img\/\s*/, "/img/");
+            }
+            if (localProduct && localProduct.image) {
+                image = localProduct.image;
+            }
+            product.image = image;
             productsById.set(product.id, product);
         }
 
@@ -406,7 +412,9 @@ export async function loadProducts() {
             }
         }
 
-        products.splice(0, products.length, ...productsById.values());
+        // Keep the same array because other files import it.
+        const updatedProducts = Array.from(productsById.values());
+        products.splice(0, products.length, ...updatedProducts);
     } catch {
         // Keep the local catalog when the API is unavailable.
     }

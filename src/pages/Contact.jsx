@@ -67,8 +67,8 @@ export function Contact() {
 
                 <button type="submit" disabled={sending} className="self-start bg-[#b9f227] text-black font-bold rounded-lg px-7 py-2.5 hover:brightness-110"> Send Message </button>
 
-                <p id="formResult" role="status" hidden={!feedback.message} className="text-sm text-gray-400">
-                  {feedback.message}
+                <p id="formResult" role="status" hidden={!feedback} className="text-sm text-gray-400">
+                  {feedback}
                 </p>
               </form>
             </section>

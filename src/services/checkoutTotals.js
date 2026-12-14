@@ -1,7 +1,16 @@
 import { products } from "../../js/data_products.js";
+import { checkoutDiscountKey } from "./services_storage.js";
 
 export const discountCode = "SUPP10";
 const shippingPrices = { standard: 2500, express: 4000 };
+
+export function readCheckoutDiscount() {
+    if (sessionStorage.getItem(checkoutDiscountKey) === discountCode) {
+        return discountCode;
+    }
+
+    return "";
+}
 
 export function formatPrice(amount) {
     return "₪" + (amount / 100).toFixed(2);
@@ -17,9 +26,8 @@ export function calculateTotals(cart, delivery, appliedCode) {
             return entry.id === item.id;
         });
 
-        if (!product || !product.name || !product.name.trim() || !Number.isFinite(product.price)) {
-            continue;
-        }
+        if (!product || !product.name || !product.name.trim()) continue;
+        if (!Number.isFinite(product.price)) continue;
 
         const lineTotal = Math.round(product.price * 100) * item.quantity;
         count += item.quantity;

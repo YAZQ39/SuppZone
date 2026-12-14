@@ -7,9 +7,8 @@ function findProduct(id) {
         return product.id === id;
     });
 
-    if (!product || !product.name || !product.name.trim() || !Number.isFinite(product.price)) {
-        return null;
-    }
+    if (!product || !product.name || !product.name.trim()) return null;
+    if (!Number.isFinite(product.price)) return null;
 
     return product;
 }
@@ -22,8 +21,9 @@ export function useWishlist() {
         const timers = removalTimers.current;
 
         function syncWishlist(event) {
-            if (event.type === "storage" && event.key !== getFavoriteStorageKey() && event.key !== null) {
-                return;
+            if (event.type === "storage") {
+                const favoriteKey = getFavoriteStorageKey();
+                if (event.key !== favoriteKey && event.key !== null) return;
             }
 
             setIds(readFavorite());
@@ -51,7 +51,8 @@ export function useWishlist() {
     }
 
     function removeItem(id, restoreRow) {
-        if (removalTimers.current.has(id)) return false;
+        const timers = removalTimers.current;
+        if (timers.has(id)) return false;
 
         const savedIds = readFavorite();
         const remaining = savedIds.filter(function (savedId) {
@@ -67,9 +68,10 @@ export function useWishlist() {
         window.dispatchEvent(new Event("suppzone:wishlist-removing"));
 
         function finishRemoval() {
-            removalTimers.current.delete(id);
+            timers.delete(id);
 
-            if (readFavorite().includes(id)) {
+            const wasAddedAgain = readFavorite().includes(id);
+            if (wasAddedAgain) {
                 if (restoreRow) restoreRow();
             } else {
                 setIds(function (currentIds) {
@@ -84,7 +86,7 @@ export function useWishlist() {
 
         if (restoreRow) {
             const timer = window.setTimeout(finishRemoval, 240);
-            removalTimers.current.set(id, timer);
+            timers.set(id, timer);
         } else {
             finishRemoval();
         }

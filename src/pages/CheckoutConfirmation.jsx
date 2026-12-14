@@ -10,14 +10,13 @@ function readConfirmation() {
         if (user === null || !confirmation || confirmation.user !== user) return null;
 
         const order = confirmation.order;
-        if (order && Array.isArray(order.items) && order.items.length > 0 && Number.isFinite(order.total)) {
-            return order;
-        }
+        if (!order || !Array.isArray(order.items)) return null;
+        if (order.items.length === 0 || !Number.isFinite(order.total)) return null;
+
+        return order;
     } catch {
         return null;
     }
-
-    return null;
 }
 
 export function CheckoutConfirmation() {

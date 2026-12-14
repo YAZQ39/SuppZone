@@ -3,8 +3,20 @@ import { createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { Header } from "../src/components/header.jsx";
+import { Footer } from "../src/components/footer.jsx";
 import { showShopToast } from "../src/pages/Home.jsx";
-import { clearCheckoutDraft } from "../src/services/services_storage.js";
+import { products } from "./data_products.js";
+import { setupCatalogFilters } from "./catalog.js";
+import {
+    clearCheckoutDraft,
+    readCart,
+    saveCart,
+    getCartStorageKey,
+    MAX_CART_QUANTITY,
+    readFavorite,
+    saveFavorite,
+    getFavoriteStorageKey,
+} from "../src/services/services_storage.js";
 
 function mountComponent(id, Component) {
     const container = document.getElementById(id);
@@ -27,13 +39,14 @@ function resetCheckout() {
 resetCheckout();
 window.addEventListener("pageshow", resetCheckout);
 
-import { Footer } from "../src/components/footer.jsx";
 mountComponent("site-footer", Footer);
 
 //theme toggle
 
-const currentPath =
-    window.location.pathname === "/index.html" ? "/" : window.location.pathname;
+let currentPath = window.location.pathname;
+if (currentPath === "/index.html") {
+    currentPath = "/";
+}
 
 document.body.classList.toggle("wishlist-page", currentPath === "/wishlist");
 
@@ -47,10 +60,8 @@ const navLinks = document.querySelectorAll("#site-header nav a");
 for (const link of navLinks) {
     link.classList.remove("text-[#c6f135]", "text-[#a0a5ac]");
 
-    if (
-        link.pathname === currentPath ||
-        (link.pathname === "/auth" && currentPath === "/profile")
-    ) {
+    const isAccountPage = link.pathname === "/auth" && currentPath === "/profile";
+    if (link.pathname === currentPath || isAccountPage) {
         link.classList.remove("hover:text-white");
         link.classList.add("text-[#c6f135]");
         link.setAttribute("aria-current", "page");
@@ -126,9 +137,6 @@ themeButton.addEventListener("click", function () {
 
 //main minu card data
 
-import { products } from "./data_products.js";
-import { setupCatalogFilters } from "./catalog.js";
-
 for (const card of document.querySelectorAll("article[data-product-id]")) {
     let product = null;
 
@@ -152,13 +160,13 @@ for (const card of document.querySelectorAll("article[data-product-id]")) {
 
     function setText(field, value) {
         const element = get(field);
-        if (element) {
-            if (value === undefined || value === null) {
-                element.textContent = "";
-            } else {
-                element.textContent = value;
-            }
+        if (!element) return;
+
+        if (value === undefined || value === null) {
+            value = "";
         }
+
+        element.textContent = value;
     }
 
     setText("name", product.name);
@@ -208,13 +216,6 @@ for (const card of document.querySelectorAll("article[data-product-id]")) {
 }
 
 //create cart count
-
-import {
-    readCart,
-    saveCart,
-    getCartStorageKey,
-    MAX_CART_QUANTITY,
-} from "../src/services/services_storage.js";
 
 const cartProducts = new Map();
 
@@ -277,15 +278,20 @@ function updateCountBadge(id, count, flashCartIcon = false) {
 
     if (previousCount === undefined) return;
 
-    const wishlistLink = id === "favorite-count" ? badge.closest("a") : null;
+    let wishlistLink = null;
+    if (id === "favorite-count") {
+        wishlistLink = badge.closest("a");
+    }
 
     if (wishlistLink) {
         window.clearTimeout(wishlistHeartTimer);
         wishlistLink.classList.remove("wishlist-heart-flash");
     }
 
-    const cartIconLink =
-        id === "cart-count" && flashCartIcon ? badge.closest("a") : null;
+    let cartIconLink = null;
+    if (id === "cart-count" && flashCartIcon) {
+        cartIconLink = badge.closest("a");
+    }
 
     if (cartIconLink) {
         window.clearTimeout(cartIconTimer);
@@ -340,9 +346,12 @@ document.addEventListener("click", function (event) {
     }
 });
 
-for (const button of document.querySelectorAll(
-    '[data-product-action="add-to-cart"]',
-)) {
+function getButtonProductId(button) {
+    const card = button.closest("[data-product-id]");
+    if (card) return card.dataset.productId;
+}
+
+for (const button of document.querySelectorAll('[data-product-action="add-to-cart"]')) {
     const card = button.closest("[data-product-id]");
     let id;
     if (card) id = card.dataset.productId;
@@ -386,12 +395,6 @@ renderCart();
 
 //create favorite count
 
-import {
-    readFavorite,
-    saveFavorite,
-    getFavoriteStorageKey,
-} from "../src/services/services_storage.js";
-
 const favoriteButtons = document.querySelectorAll(
     'button[data-product-action="wishlist"]',
 );
@@ -406,9 +409,7 @@ function renderFavorite() {
     updateCountBadge("favorite-count", ids.length);
 
     for (const button of favoriteButtons) {
-        const card = button.closest("[data-product-id]");
-        let id;
-        if (card) id = card.dataset.productId;
+        const id = getButtonProductId(button);
 
         const isFavorite = ids.includes(id);
 
@@ -416,23 +417,21 @@ function renderFavorite() {
         button.setAttribute("aria-pressed", String(isFavorite));
 
         const heart = button.querySelector("[data-wishlist-heart]");
-        if (heart) {
-            if (isFavorite) {
-                heart.textContent = "♥";
-                heart.classList.add("text-red-500");
-            } else {
-                heart.textContent = "♡";
-                heart.classList.remove("text-red-500");
-            }
+        if (!heart) continue;
+
+        if (isFavorite) {
+            heart.textContent = "♥";
+        } else {
+            heart.textContent = "♡";
         }
+
+        heart.classList.toggle("text-red-500", isFavorite);
     }
 }
 
 for (const button of favoriteButtons) {
     button.addEventListener("click", function () {
-        const card = button.closest("[data-product-id]");
-        let id;
-        if (card) id = card.dataset.productId;
+        const id = getButtonProductId(button);
 
         if (!cartProducts.has(id)) return;
 

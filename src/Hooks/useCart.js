@@ -15,7 +15,13 @@ export function useCart() {
         }
 
         setCart(function (currentCart) {
-            const savedItems = new Map(savedCart.map(item => [item.id, item]));
+            const savedItems = new Map();
+
+            for (const item of savedCart) {
+                savedItems.set(item.id, item);
+            }
+
+            // Keep rows that are still animating in their original positions.
             const visibleCart = [];
 
             for (const item of currentCart) {
@@ -27,7 +33,11 @@ export function useCart() {
                 }
             }
 
-            return visibleCart.concat([...savedItems.values()]);
+            for (const item of savedItems.values()) {
+                visibleCart.push(item);
+            }
+
+            return visibleCart;
         });
     }
 
@@ -35,8 +45,9 @@ export function useCart() {
         const timers = removalTimers.current;
 
         function syncCart(event) {
-            if (event.type === "storage" && event.key !== getCartStorageKey() && event.key !== null) {
-                return;
+            if (event.type === "storage") {
+                const cartKey = getCartStorageKey();
+                if (event.key !== cartKey && event.key !== null) return;
             }
 
             showCart(readCart());
@@ -65,7 +76,8 @@ export function useCart() {
             return product.id === item.id;
         });
 
-        if (!product || !product.name?.trim() || !Number.isFinite(product.price)) continue;
+        if (!product || !product.name || !product.name.trim()) continue;
+        if (!Number.isFinite(product.price)) continue;
 
         const lineTotal = product.price * item.quantity;
         items.push({ id: item.id, quantity: item.quantity, product, lineTotal });
@@ -90,9 +102,8 @@ export function useCart() {
 
         const nextQuantity = item.quantity + step;
 
-        if (!Number.isSafeInteger(nextQuantity) || nextQuantity < 1 || nextQuantity > MAX_CART_QUANTITY) {
-            return;
-        }
+        if (!Number.isSafeInteger(nextQuantity)) return;
+        if (nextQuantity < 1 || nextQuantity > MAX_CART_QUANTITY) return;
 
         item.quantity = nextQuantity;
         updateCart(updatedCart);
@@ -123,7 +134,11 @@ export function useCart() {
             timers.delete(id);
             const latestCart = readCart();
 
-            if (latestCart.some(item => item.id === id)) restoreRow();
+            const wasAddedAgain = latestCart.some(function (item) {
+                return item.id === id;
+            });
+
+            if (wasAddedAgain) restoreRow();
             showCart(latestCart);
         }, 240);
 

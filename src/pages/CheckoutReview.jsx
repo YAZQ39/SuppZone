@@ -1,50 +1,17 @@
 import { useEffect, useState } from "react";
-import { readCart } from "../services/services_storage.js";
-import { calculateTotals, discountCode, formatPrice } from "../services/checkoutTotals.js";
-
-const infoKey = "suppzone_checkout_info";
-const deliveryKey = "suppzone_checkout_delivery";
-const discountKey = "suppzone_checkout_discount";
-
-function readCheckoutInfo() {
-    try {
-        return JSON.parse(sessionStorage.getItem(infoKey)) || {};
-    } catch {
-        return {};
-    }
-}
-
-function readDiscount() {
-    if (sessionStorage.getItem(discountKey) === discountCode) {
-        return discountCode;
-    }
-
-    return "";
-}
-
-function hasDeliveryDetails(info) {
-    const requiredFields = ["email", "first-name", "last-name", "address", "city", "country"];
-
-    for (const field of requiredFields) {
-        if (typeof info[field] !== "string" || info[field].trim() === "") {
-            return false;
-        }
-    }
-
-    return true;
-}
+import { readCart, readCheckoutInfo, hasDeliveryDetails, readCheckoutDelivery, saveCheckoutDiscount } from "../services/services_storage.js";
+import { calculateTotals, discountCode, formatPrice, readCheckoutDiscount } from "../services/checkoutTotals.js";
 
 export function CheckoutReview() {
     const [info] = useState(readCheckoutInfo);
-    const [code, setCode] = useState(readDiscount);
-    const [appliedCode, setAppliedCode] = useState(readDiscount);
+    const [code, setCode] = useState(readCheckoutDiscount);
+    const [appliedCode, setAppliedCode] = useState(readCheckoutDiscount);
     const [discountError, setDiscountError] = useState(false);
 
-    let delivery = "standard";
+    const delivery = readCheckoutDelivery();
     let deliveryLabel = "Standard delivery";
 
-    if (sessionStorage.getItem(deliveryKey) === "express") {
-        delivery = "express";
+    if (delivery === "express") {
         deliveryLabel = "Express delivery";
     }
 
@@ -101,11 +68,7 @@ export function CheckoutReview() {
             return;
         }
 
-        if (enteredCode === "") {
-            sessionStorage.removeItem(discountKey);
-        } else {
-            sessionStorage.setItem(discountKey, enteredCode);
-        }
+        saveCheckoutDiscount(enteredCode);
 
         setCode(enteredCode);
         setAppliedCode(enteredCode);

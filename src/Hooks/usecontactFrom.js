@@ -7,29 +7,28 @@ function showContactToast(message, gmailLink = "") {
     window.dispatchEvent(new CustomEvent("suppzone:contact-submitted", {
         detail: { message, gmailLink }
     }));
-
 }
 
 export function useContactForm() {
-    const [feedback, setFeedback] = useState({ message: "" });
+    const [feedback, setFeedback] = useState("");
     const [sending, setSending] = useState(false);
+
     async function handleSubmit(event) {
         event.preventDefault();
         if (sending) return;
 
-        
         const form = event.currentTarget;
         const name = form.elements.name.value.trim();
         const email = form.elements.email.value.trim();
         const message = form.elements.message.value.trim();
 
         if (!name || !email || !message) {
-            setFeedback({ message: "All fields are required!" });
+            setFeedback("All fields are required!");
             return;
         }
 
         if (!form.elements.email.validity.valid) {
-            setFeedback({ message: "Enter a valid email address!" });
+            setFeedback("Enter a valid email address!");
             return;
         }
 
@@ -43,7 +42,7 @@ export function useContactForm() {
             gmailLink.searchParams.set("body", body);
 
             form.reset();
-            setFeedback({ message: "" });
+            setFeedback("");
             showContactToast("Message submitted.", gmailLink.href);
             return;
         }
@@ -54,7 +53,7 @@ export function useContactForm() {
         data.set("message", message);
 
         setSending(true);
-        setFeedback({ message: "Sending your message..." });
+        setFeedback("Sending your message...");
 
         try {
             const response = await fetch(formEndpoint, {
@@ -64,15 +63,15 @@ export function useContactForm() {
             });
 
             if (!response.ok) {
-                setFeedback({ message: "Could not send your message. Please try again." });
+                setFeedback("Could not send your message. Please try again.");
                 return;
             }
 
             form.reset();
-            setFeedback({ message: "" });
+            setFeedback("");
             showContactToast("Thanks! Your message was sent.");
         } catch {
-            setFeedback({ message: "Could not send your message. Please try again." });
+            setFeedback("Could not send your message. Please try again.");
         } finally {
             setSending(false);
         }

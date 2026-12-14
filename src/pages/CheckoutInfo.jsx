@@ -1,39 +1,11 @@
 import { useEffect, useState } from "react";
-import { calculateTotals, discountCode, formatPrice } from "../services/checkoutTotals.js";
-import { readCart } from "../services/services_storage.js";
-
-const infoKey = "suppzone_checkout_info";
-const deliveryKey = "suppzone_checkout_delivery";
-const discountKey = "suppzone_checkout_discount";
+import { calculateTotals, discountCode, formatPrice, readCheckoutDiscount } from "../services/checkoutTotals.js";
+import { readCart, readCheckoutInfo, readCheckoutDelivery, saveCheckoutDiscount, checkoutDeliveryKey, checkoutInfoKey } from "../services/services_storage.js";
 
 const infoFields = [
     "email", "first-name", "last-name", "phone",
     "address", "Address 2", "city", "postal-code", "country"
 ];
-
-function readCheckoutInfo() {
-    try {
-        return JSON.parse(sessionStorage.getItem(infoKey)) || {};
-    } catch {
-        return {};
-    }
-}
-
-function readDelivery() {
-    if (sessionStorage.getItem(deliveryKey) === "express") {
-        return "express";
-    }
-
-    return "standard";
-}
-
-function readDiscount() {
-    if (sessionStorage.getItem(discountKey) === discountCode) {
-        return discountCode;
-    }
-
-    return "";
-}
 
 function filterInput(input, keepAllowedCharacters) {
     const original = input.value;
@@ -54,10 +26,13 @@ function filterName(event) {
 
 function filterPhone(event) {
     filterInput(event.currentTarget, function (value) {
-        const prefix = value.trimStart().startsWith("+") ? "+" : "";
         const digits = value.replace(/[^0-9]/g, "").slice(0, 12);
 
-        return prefix + digits;
+        if (value.trimStart().startsWith("+")) {
+            return "+" + digits;
+        }
+
+        return digits;
     });
 }
 
@@ -73,9 +48,9 @@ function filterPostalCode(event) {
 
 export function CheckoutInfo() {
     const [savedInfo] = useState(readCheckoutInfo);
-    const [delivery, setDelivery] = useState(readDelivery);
-    const [code, setCode] = useState(readDiscount);
-    const [appliedCode, setAppliedCode] = useState(readDiscount);
+    const [delivery, setDelivery] = useState(readCheckoutDelivery);
+    const [code, setCode] = useState(readCheckoutDiscount);
+    const [appliedCode, setAppliedCode] = useState(readCheckoutDiscount);
     const [discountError, setDiscountError] = useState(false);
 
     const totals = calculateTotals(readCart(), delivery, appliedCode);
@@ -120,7 +95,7 @@ export function CheckoutInfo() {
         const method = event.target.value;
         setDelivery(method);
         setDiscountError(false);
-        sessionStorage.setItem(deliveryKey, method);
+        sessionStorage.setItem(checkoutDeliveryKey, method);
     }
 
     function changeCode(event) {
@@ -135,11 +110,7 @@ export function CheckoutInfo() {
             return;
         }
 
-        if (enteredCode === "") {
-            sessionStorage.removeItem(discountKey);
-        } else {
-            sessionStorage.setItem(discountKey, enteredCode);
-        }
+        saveCheckoutDiscount(enteredCode);
 
         setCode(enteredCode);
         setAppliedCode(enteredCode);
@@ -168,8 +139,8 @@ export function CheckoutInfo() {
             info[field] = String(form.get(field) || "").trim();
         }
 
-        sessionStorage.setItem(infoKey, JSON.stringify(info));
-        sessionStorage.setItem(deliveryKey, delivery);
+        sessionStorage.setItem(checkoutInfoKey, JSON.stringify(info));
+        sessionStorage.setItem(checkoutDeliveryKey, delivery);
         window.location.assign("/checkout/review");
     }
 

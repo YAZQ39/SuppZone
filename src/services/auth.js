@@ -18,8 +18,8 @@ export const profileFields = Object.keys(defaultProfile);
 function toBase64(bytes) {
     let text = "";
 
-    for (let index = 0; index < bytes.length; index++) {
-        text += String.fromCharCode(bytes[index]);
+    for (const byte of bytes) {
+        text += String.fromCharCode(byte);
     }
 
     return btoa(text);
@@ -180,8 +180,9 @@ export function loadProfile(user) {
             continue;
         }
 
-        if (isAdmin && (!savedProfile.defaults || savedProfile.defaults[field] !== defaultProfile[field])) {
-            continue;
+        if (isAdmin) {
+            const originalAdmin = savedProfile.defaults;
+            if (!originalAdmin || originalAdmin[field] !== defaultProfile[field]) continue;
         }
 
         profile[field] = savedProfile[field];

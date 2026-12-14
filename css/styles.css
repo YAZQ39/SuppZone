@@ -979,7 +979,7 @@ html[data-theme="light"] .about-page :is(a.group:hover h3, summary:hover) {
   color: #c5f52b;
 }
 
-/* نموذج Send us a message */
+/* Send us a message */
 html[data-theme="light"] .about-page form :is(input, textarea) {
   background-color: #fff;
   border-color: #c6d0d9;

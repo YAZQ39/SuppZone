@@ -11,19 +11,28 @@ function readCardProduct(card, productsById) {
     const name = card.querySelector("[data-product-name]")?.textContent.trim();
     const brand = card.querySelector("[data-product-brand]")?.textContent.trim();
     const priceText = card.querySelector("[data-product-price]")?.textContent.trim();
-    const price = priceText ? Number(priceText.replace("₪", "").replaceAll(",", "")) : NaN;
-    const rating = Number(card.querySelector("[data-product-rating]")?.textContent);
+    if (!name || !priceText) return;
 
-    if (name && Number.isFinite(price)) {
-        return { name, brand, price, rating };
-    }
+    const price = Number(priceText.replace("₪", "").replaceAll(",", ""));
+    if (!Number.isFinite(price)) return;
+
+    const rating = Number(card.querySelector("[data-product-rating]")?.textContent);
+    return { name, brand, price, rating };
 }
 
 const sortProducts = {
-    "price-low": (a, b) => a.price - b.price,
-    "price-high": (a, b) => b.price - a.price,
-    "name": (a, b) => a.name.localeCompare(b.name),
-    "rating": (a, b) => b.rating - a.rating
+    "price-low": function (first, second) {
+        return first.price - second.price;
+    },
+    "price-high": function (first, second) {
+        return second.price - first.price;
+    },
+    "name": function (first, second) {
+        return first.name.localeCompare(second.name);
+    },
+    "rating": function (first, second) {
+        return second.rating - first.rating;
+    }
 };
 
 export function setupCatalogFilters(productsById) {
@@ -82,7 +91,9 @@ export function setupCatalogFilters(productsById) {
             const matchesBrand = !selectedBrand || selectedBrand === product.brand;
             product.card.hidden = !matchesBrand;
 
-            if (!product.card.hidden) visible++;
+            if (matchesBrand) {
+                visible++;
+            }
             list.append(product.card);
         }
 
@@ -97,10 +108,10 @@ export function setupCatalogFilters(productsById) {
 
     searchField.addEventListener("click", showSearchNotice);
     searchField.addEventListener("keydown", function (event) {
-        if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            if (!event.repeat) showSearchNotice();
-        }
+        if (event.key !== "Enter" && event.key !== " ") return;
+
+        event.preventDefault();
+        if (!event.repeat) showSearchNotice();
     });
 
     brand.addEventListener("change", updateResults);

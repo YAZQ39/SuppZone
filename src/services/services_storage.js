@@ -1,4 +1,7 @@
 export const sessionKey = "suppzone_demo_user";
+export const checkoutInfoKey = "suppzone_checkout_info";
+export const checkoutDeliveryKey = "suppzone_checkout_delivery";
+export const checkoutDiscountKey = "suppzone_checkout_discount";
 export const checkoutConfirmationKey = "suppzone_checkout_confirmation";
 export const MAX_CART_QUANTITY = 10;
 
@@ -62,22 +65,16 @@ export function readCart(user = getActiveUser()) {
     try {
         const cart = readSaved(getCartStorageKey(user));
 
-        if (!Array.isArray(cart)) {
-            return [];
-        }
+        if (!Array.isArray(cart)) return [];
 
         const validItems = [];
 
         for (const item of cart) {
-            if (item && typeof item.id === "string" &&
-                Number.isSafeInteger(item.quantity) && item.quantity > 0) {
+            if (!item || typeof item.id !== "string") continue;
+            if (!Number.isSafeInteger(item.quantity) || item.quantity < 1) continue;
 
-                if (item.quantity > MAX_CART_QUANTITY) {
-                    item.quantity = MAX_CART_QUANTITY;
-                }
-
-                validItems.push(item);
-            }
+            item.quantity = Math.min(item.quantity, MAX_CART_QUANTITY);
+            validItems.push(item);
         }
 
         return validItems;
@@ -95,22 +92,19 @@ export function readFavorite(user = getActiveUser()) {
     try {
         const ids = readSaved(getFavoriteStorageKey(user));
 
-        if (Array.isArray(ids)) {
-            const favorites = [];
+        if (!Array.isArray(ids)) return [];
 
-            for (const id of ids) {
-                if (typeof id === "string" && !favorites.includes(id)) {
-                    favorites.push(id);
-                }
+        const favorites = [];
+        for (const id of ids) {
+            if (typeof id === "string" && !favorites.includes(id)) {
+                favorites.push(id);
             }
-
-            return favorites;
         }
+
+        return favorites;
     } catch {
         return [];
     }
-
-    return [];
 }
 
 export function saveFavorite(ids, user = getActiveUser()) {
@@ -188,8 +182,43 @@ export function saveCheckoutOrder(order, user) {
     return true;
 }
 
+export function readCheckoutInfo() {
+    try {
+        return JSON.parse(sessionStorage.getItem(checkoutInfoKey)) || {};
+    } catch {
+        return {};
+    }
+}
+
+export function hasDeliveryDetails(info) {
+    const requiredFields = ["email", "first-name", "last-name", "address", "city", "country"];
+
+    for (const field of requiredFields) {
+        const value = info[field];
+        if (typeof value !== "string" || value.trim() === "") return false;
+    }
+
+    return true;
+}
+
+export function readCheckoutDelivery() {
+    if (sessionStorage.getItem(checkoutDeliveryKey) === "express") {
+        return "express";
+    }
+
+    return "standard";
+}
+
+export function saveCheckoutDiscount(code) {
+    if (code === "") {
+        sessionStorage.removeItem(checkoutDiscountKey);
+    } else {
+        sessionStorage.setItem(checkoutDiscountKey, code);
+    }
+}
+
 export function clearCheckoutDraft() {
-    sessionStorage.removeItem("suppzone_checkout_info");
-    sessionStorage.removeItem("suppzone_checkout_delivery");
-    sessionStorage.removeItem("suppzone_checkout_discount");
+    sessionStorage.removeItem(checkoutInfoKey);
+    sessionStorage.removeItem(checkoutDeliveryKey);
+    sessionStorage.removeItem(checkoutDiscountKey);
 }

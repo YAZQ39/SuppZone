@@ -1,30 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { getActiveUser, readCart, saveCheckoutOrder, clearCheckoutDraft, checkoutConfirmationKey } from "../services/services_storage.js";
+import { getActiveUser, readCart, saveCheckoutOrder, clearCheckoutDraft, checkoutConfirmationKey, checkoutDiscountKey, readCheckoutDelivery, readCheckoutInfo, hasDeliveryDetails } from "../services/services_storage.js";
 import { calculateTotals, formatPrice } from "../services/checkoutTotals.js";
-
-const infoKey = "suppzone_checkout_info";
-const deliveryKey = "suppzone_checkout_delivery";
-const discountKey = "suppzone_checkout_discount";
-
-function hasDeliveryDetails() {
-    let info;
-
-    try {
-        info = JSON.parse(sessionStorage.getItem(infoKey)) || {};
-    } catch {
-        return false;
-    }
-
-    const requiredFields = ["email", "first-name", "last-name", "address", "city", "country"];
-
-    for (const field of requiredFields) {
-        if (typeof info[field] !== "string" || info[field].trim() === "") {
-            return false;
-        }
-    }
-
-    return true;
-}
 
 export function CheckoutPayment() {
     const [payment, setPayment] = useState("card");
@@ -33,15 +9,11 @@ export function CheckoutPayment() {
     const submitting = useRef(false);
     const checkoutUser = getActiveUser();
 
-    let delivery = "standard";
-    if (sessionStorage.getItem(deliveryKey) === "express") {
-        delivery = "express";
-    }
-
-    const appliedCode = sessionStorage.getItem(discountKey);
+    const delivery = readCheckoutDelivery();
+    const appliedCode = sessionStorage.getItem(checkoutDiscountKey);
     const totals = calculateTotals(readCart(), delivery, appliedCode);
     const isEmpty = totals.count === 0;
-    const needsInfo = !hasDeliveryDetails();
+    const needsInfo = !hasDeliveryDetails(readCheckoutInfo());
 
     useEffect(function () {
         if (placingOrder) return;
@@ -110,10 +82,12 @@ export function CheckoutPayment() {
     function formatCardExpiry(event) {
         const input = event.currentTarget;
         const digits = input.value.replace(/\D/g, "").slice(0, 4);
-        const deleting = event.nativeEvent.inputType?.startsWith("delete");
+        const inputType = event.nativeEvent.inputType;
+        const deleting = inputType && inputType.startsWith("delete");
+        const addSlash = digits.length > 2 || (digits.length === 2 && !deleting);
         let expiry = digits;
 
-        if (digits.length > 2 || (digits.length === 2 && !deleting)) {
+        if (addSlash) {
             expiry = digits.slice(0, 2) + "/" + digits.slice(2);
         }
 
@@ -128,7 +102,8 @@ export function CheckoutPayment() {
             return;
         }
 
-        if (!hasDeliveryDetails()) {
+        const info = readCheckoutInfo();
+        if (!hasDeliveryDetails(info)) {
             window.location.replace("/checkout/info");
             return;
         }
@@ -139,8 +114,6 @@ export function CheckoutPayment() {
             window.location.replace("/cart");
             return;
         }
-
-        const info = JSON.parse(sessionStorage.getItem(infoKey));
 
         const address = [
             info.address,
