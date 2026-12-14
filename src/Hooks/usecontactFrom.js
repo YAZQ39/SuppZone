@@ -7,16 +7,17 @@ function showContactToast(message, gmailLink = "") {
     window.dispatchEvent(new CustomEvent("suppzone:contact-submitted", {
         detail: { message, gmailLink }
     }));
+
 }
 
 export function useContactForm() {
     const [feedback, setFeedback] = useState({ message: "" });
     const [sending, setSending] = useState(false);
-
     async function handleSubmit(event) {
         event.preventDefault();
         if (sending) return;
 
+        
         const form = event.currentTarget;
         const name = form.elements.name.value.trim();
         const email = form.elements.email.value.trim();
