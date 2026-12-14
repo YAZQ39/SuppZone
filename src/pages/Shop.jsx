@@ -57,15 +57,9 @@ export function Shop() {
 
           <section id="products-card" className="space-y-5">
 
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
-
-<<<<<<< HEAD
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
-              <article data-product-id="s0p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
               <article data-product-id="s0p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -107,11 +101,7 @@ export function Shop() {
                 </div>
               </article>
 
-<<<<<<< HEAD
-              <article data-product-id="s0p002" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
               <article data-product-id="s0p002" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -153,11 +143,7 @@ export function Shop() {
                 </div>
               </article>
 
-<<<<<<< HEAD
-              <article data-product-id="s0p003" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
               <article data-product-id="s0p003" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -199,11 +185,7 @@ export function Shop() {
                 </div>
               </article>
 
-<<<<<<< HEAD
-              <article data-product-id="s0p004" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
               <article data-product-id="s0p004" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -245,11 +227,7 @@ export function Shop() {
                 </div>
               </article>
 
-<<<<<<< HEAD
-              <article data-product-id="s1p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
               <article data-product-id="s1p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -291,11 +269,7 @@ export function Shop() {
                 </div>
               </article>
 
-<<<<<<< HEAD
-              <article data-product-id="s1p002" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
               <article data-product-id="s1p002" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -337,11 +311,7 @@ export function Shop() {
                 </div>
               </article>
 
-<<<<<<< HEAD
-              <article data-product-id="s1p003" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
               <article data-product-id="s1p003" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -383,11 +353,7 @@ export function Shop() {
                 </div>
               </article>
 
-<<<<<<< HEAD
-              <article data-product-id="s1p004" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
               <article data-product-id="s1p004" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -429,11 +395,7 @@ export function Shop() {
                 </div>
               </article>
 
-<<<<<<< HEAD
-              <article data-product-id="s3p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
               <article data-product-id="s3p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -475,11 +437,7 @@ export function Shop() {
                 </div>
               </article>
 
-<<<<<<< HEAD
-              <article data-product-id="s3p002" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
               <article data-product-id="s3p002" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -521,11 +479,7 @@ export function Shop() {
                 </div>
               </article>
 
-<<<<<<< HEAD
-              <article data-product-id="s3p003" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
               <article data-product-id="s3p003" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -567,11 +521,7 @@ export function Shop() {
                 </div>
               </article>
 
-<<<<<<< HEAD
-              <article data-product-id="s3p004" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
               <article data-product-id="s3p004" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -613,11 +563,7 @@ export function Shop() {
                 </div>
               </article>
 
-<<<<<<< HEAD
-              <article data-product-id="s2p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
               <article data-product-id="s2p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -659,11 +605,7 @@ export function Shop() {
                 </div>
               </article>
 
-<<<<<<< HEAD
-              <article data-product-id="s2p002" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
               <article data-product-id="s2p002" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
 
@@ -706,11 +648,7 @@ export function Shop() {
                 </div>
               </article>
 
-<<<<<<< HEAD
-              <article data-product-id="s2p003" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
               <article data-product-id="s2p003" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
 
@@ -753,11 +691,7 @@ export function Shop() {
                 </div>
               </article>
 
-<<<<<<< HEAD
-              <article data-product-id="s2p004" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
               <article data-product-id="s2p004" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
 

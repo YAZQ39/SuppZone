@@ -52,11 +52,7 @@ export function Supplements() {
 
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
-<<<<<<< HEAD
               <article data-product-id="s1p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
-              <article data-product-id="s1p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -98,22 +94,14 @@ export function Supplements() {
                 </div>
               </article>
 
-<<<<<<< HEAD
               <article data-product-id="s1p002" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
-              <article data-product-id="s1p002" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
 
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
                   <a data-product-link href="/product?id=s1p002" aria-label="View Creatine Monohydrate">
-<<<<<<< HEAD
                     <img src="/img/IronPeak-Creatine-Monohydrate (1).png" data-product-image alt="Creatine Monohydrate" className="h-full w-full object-contain" />
-=======
-                    <img data-product-image src="/img/on creatine.png" alt="Creatine Monohydrate" className="h-full w-full object-contain" />
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
                   </a>
 
                   <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
@@ -150,11 +138,7 @@ export function Supplements() {
                 </div>
               </article>
 
-<<<<<<< HEAD
               <article data-product-id="s1p003" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
-              <article data-product-id="s1p003" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
@@ -196,11 +180,7 @@ export function Supplements() {
                 </div>
               </article>
 
-<<<<<<< HEAD
               <article data-product-id="s1p004" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
-=======
-              <article data-product-id="s1p004" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
->>>>>>> 17f742c39962f962aadabda24b3766cf5dd06b32
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
