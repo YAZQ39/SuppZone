@@ -17,6 +17,7 @@ export function useContactForm() {
         event.preventDefault();
         if (sending) return;
 
+        
         const form = event.currentTarget;
         const name = form.elements.name.value.trim();
         const email = form.elements.email.value.trim();
