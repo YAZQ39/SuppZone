@@ -58,6 +58,8 @@ export function Contact() {
                   </select>
                 </div>
 
+
+
                 <div className="flex flex-col gap-2">
                   <label htmlFor="message" className="text-sm text-gray-300">Message</label>
                   <textarea id="message" name="message" rows={5} placeholder="Write your message here..." required className="w-full bg-[#101214] border border-white/15 rounded-lg p-3 focus:outline-none focus:border-[#b9f227]"></textarea>
