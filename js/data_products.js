@@ -149,7 +149,7 @@ export const products = [
         category: "Sportwear",
         price: 59.99,
         originalPrice: 59.99,
-        image: "/img/Training T-Shirt.jpg",
+        image: "/img/Training T-Shirt.png",
         description: "A comfortable and breathable training t-shirt for everyday workouts.",
         ingredients: " The Adidas Training T-Shirt is made from lightweight, moisture-wicking fabric that keeps you dry and comfortable during workouts. Its classic design and relaxed fit make it suitable for various training activities, while the iconic Adidas logo adds a stylish touch. Perfect for both indoor and outdoor exercise sessions.",
         specifications: {
