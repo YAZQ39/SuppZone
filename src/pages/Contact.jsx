@@ -74,6 +74,7 @@ export function Contact() {
             </section>
 
             <aside className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
+            
 
               <div className="bg-[#15181c] border border-white/10 rounded-2xl p-6">
 
