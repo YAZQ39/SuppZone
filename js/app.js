@@ -166,9 +166,19 @@ for (const card of document.querySelectorAll("article[data-product-id]")) {
     setText("price", `₪${product.price.toFixed(2)}`);
 
     const image = get("image");
-    if (image && product.image) {
-        image.src = product.image;
+    if (image) {
+        const localImage = image.getAttribute("src");
         image.alt = product.name;
+
+        if (product.image && product.image !== localImage) {
+            if (localImage) {
+                image.addEventListener("error", function () {
+                    image.src = localImage;
+                }, { once: true });
+            }
+
+            image.src = product.image;
+        }
     }
 
     for (const link of card.querySelectorAll("[data-product-link]")) {
@@ -179,7 +189,7 @@ for (const card of document.querySelectorAll("article[data-product-id]")) {
         }
     }
 
-    const onSale = product.originalPrice > product.price;
+    const onSale = Number.isFinite(product.originalPrice) && product.originalPrice > product.price;
     const oldPrice = get("old-price");
     const sale = get("sale");
 
@@ -191,11 +201,7 @@ for (const card of document.querySelectorAll("article[data-product-id]")) {
     if (sale) sale.hidden = !onSale;
 
     const ratingRow = get("rating-row");
-    let rating = product.rating;
-
-    if (rating === undefined || rating === null) {
-        rating = 0;
-    }
+    const rating = Number.isFinite(product.rating) ? product.rating : 0;
 
     if (ratingRow) {
         ratingRow.hidden = rating <= 0;

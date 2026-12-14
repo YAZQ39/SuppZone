@@ -32,16 +32,16 @@ export function Equipment() {
             <div data-catalog-list className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               <p id="catalog-empty" hidden className="col-span-full text-sm text-[#74808c]">No products match your filters.</p>
 
-              <article data-product-id="s3p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1">
+              <article data-product-id="s3p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
-                  <span data-product-sale className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
+                  <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
-                  <a data-product-link href="/product?id=s3p001" aria-label="View Select-A-Weight Adjustable Dumbbells">
-                    <img src="/img/NordicTrack Adjustable Dumbbells (1).png" data-product-image alt="Select-A-Weight Adjustable Dumbbells" className="h-full w-full object-contain" />
+                  <a data-product-link href="/product?id=s3p001" aria-label="View Weight Adjustable Dumbbells">
+                    <img data-product-image src="/img/NordicTrack Adjustable Dumbbells (1).png" alt="Weight Adjustable Dumbbells" className="h-full w-full object-contain" />
                   </a>
 
-                  <button id="add-to-wishlist" data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
+                  <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
                     <span aria-hidden="true" className="font-sans text-[18px] leading-none [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_currentColor] [button[aria-pressed=true]_&]:[-webkit-text-fill-color:#ef4444] [button[aria-pressed=true]_&]:[-webkit-text-stroke-color:#ef4444]"> &hearts;&#xfe0e; </span>
                   </button>
                 </div>
@@ -51,7 +51,7 @@ export function Equipment() {
                   <div data-product-brand className="text-[10px] font-semibold uppercase tracking-wider text-[#74808c]"></div>
 
                   <h3 className="text-base font-bold">
-                    <a data-product-link data-product-name href="/product?id=s3p001" className="text-white hover:text-[#c6f135]">Select-A-Weight Adjustable Dumbbells</a>
+                    <a data-product-link data-product-name href="/product?id=s3p001" className="text-white hover:text-[#c6f135]">Weight Adjustable Dumbbells</a>
                   </h3>
 
                   <div data-product-rating-row className="flex items-center gap-2 text-sm">
@@ -74,16 +74,16 @@ export function Equipment() {
                 </div>
               </article>
 
-              <article data-product-id="s3p002" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1">
+              <article data-product-id="s3p002" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
-                  <span data-product-sale className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
+                  <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
                   <a data-product-link href="/product?id=s3p002" aria-label="View TRX Exercise Bands">
-                    <img src="/img/TRX Exercise Bands (1).png" data-product-image alt="TRX Exercise Bands" className="h-full w-full object-contain" />
+                    <img data-product-image src="/img/TRX Exercise Bands (1).png" alt="TRX Exercise Bands" className="h-full w-full object-contain" />
                   </a>
 
-                  <button id="add-to-wishlist" data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
+                  <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
                     <span aria-hidden="true" className="font-sans text-[18px] leading-none [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_currentColor] [button[aria-pressed=true]_&]:[-webkit-text-fill-color:#ef4444] [button[aria-pressed=true]_&]:[-webkit-text-stroke-color:#ef4444]"> &hearts;&#xfe0e; </span>
                   </button>
                 </div>
@@ -116,16 +116,16 @@ export function Equipment() {
                 </div>
               </article>
 
-              <article data-product-id="s3p003" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1">
+              <article data-product-id="s3p003" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
-                  <span data-product-sale className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
+                  <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
                   <a data-product-link href="/product?id=s3p003" aria-label="View Gaiam Yoga Mat">
-                    <img src="/img/Gaiam-Yoga-Mat (1).png" data-product-image alt="Gaiam Yoga Mat" className="h-full w-full object-contain" />
+                    <img data-product-image src="/img/Gaiam-Yoga-Mat (1).png" alt="Gaiam Yoga Mat" className="h-full w-full object-contain" />
                   </a>
 
-                  <button id="add-to-wishlist" data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
+                  <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
                     <span aria-hidden="true" className="font-sans text-[18px] leading-none [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_currentColor] [button[aria-pressed=true]_&]:[-webkit-text-fill-color:#ef4444] [button[aria-pressed=true]_&]:[-webkit-text-stroke-color:#ef4444]"> &hearts;&#xfe0e; </span>
                   </button>
                 </div>
@@ -158,16 +158,16 @@ export function Equipment() {
                 </div>
               </article>
 
-              <article data-product-id="s3p004" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1">
+              <article data-product-id="s3p004" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
-                  <span data-product-sale className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
+                  <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
                   <a data-product-link href="/product?id=s3p004" aria-label="View DEGOL Skipping Rope">
-                    <img src="/img/DEGOL Skipping Rope (1).png" data-product-image alt="DEGOL Skipping Rope" className="h-full w-full object-contain" />
+                    <img data-product-image src="/img/DEGOL Skipping Rope (1).png" alt="DEGOL Skipping Rope" className="h-full w-full object-contain" />
                   </a>
 
-                  <button id="add-to-wishlist" data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
+                  <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
                     <span aria-hidden="true" className="font-sans text-[18px] leading-none [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_currentColor] [button[aria-pressed=true]_&]:[-webkit-text-fill-color:#ef4444] [button[aria-pressed=true]_&]:[-webkit-text-stroke-color:#ef4444]"> &hearts;&#xfe0e; </span>
                   </button>
                 </div>
