@@ -167,26 +167,12 @@ for (const card of document.querySelectorAll("article[data-product-id]")) {
 
     const image = get("image");
     if (image) {
-        const localImage = image.getAttribute("src");
-        image.alt = product.name;
-
-        if (product.image && product.image !== localImage) {
-            if (localImage) {
-                image.addEventListener("error", function () {
-                    image.src = localImage;
-                }, { once: true });
-            }
-
-            image.src = product.image;
-        }
+        if (!image.alt) image.alt = product.name;
+        if (product.image) image.src = product.image;
     }
 
     for (const link of card.querySelectorAll("[data-product-link]")) {
         link.href = "/product?id=" + encodeURIComponent(product.id);
-
-        if (link.hasAttribute("aria-label")) {
-            link.setAttribute("aria-label", `View ${product.name}`);
-        }
     }
 
     const onSale = Number.isFinite(product.originalPrice) && product.originalPrice > product.price;

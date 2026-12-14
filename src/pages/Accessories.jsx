@@ -36,8 +36,8 @@ export function Accessories() {
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
-                  <a data-product-link href="/product?id=s4p001" aria-label="View Premium Shaker Bottle">
-                    <img data-product-image src="/img/C101268_Image_01_aligned.png" alt="Premium Shaker Bottle" className="h-full w-full object-contain" />
+                  <a data-product-link href="/product?id=s4p001" aria-label="">
+                    <img data-product-image alt="" className="h-full w-full object-contain" />
                   </a>
 
                   <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
@@ -81,8 +81,8 @@ export function Accessories() {
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
-                  <a data-product-link href="/product?id=s4p002" aria-label="View Weightlifting Pro Gloves 2.0">
-                    <img data-product-image src="/img/Weightlifting Pro Gloves 2.0 (1).png" alt="Weightlifting Pro Gloves 2.0" className="h-full w-full object-contain" />
+                  <a data-product-link href="/product?id=s4p002" aria-label="">
+                    <img data-product-image alt="" className="h-full w-full object-contain" />
                   </a>
 
                   <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
@@ -126,8 +126,8 @@ export function Accessories() {
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
-                  <a data-product-link href="/product?id=s4p003" aria-label="View Padded Cotton Lifting Straps 21.5">
-                    <img data-product-image src="/img/Harbinger Padded Cotton Lifting Straps Unisex Flag 21.5 (1).png" alt="Padded Cotton Lifting Straps 21.5" className="h-full w-full object-contain" />
+                  <a data-product-link href="/product?id=s4p003" aria-label="">
+                    <img data-product-image alt="" className="h-full w-full object-contain" />
                   </a>
 
                   <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
@@ -171,8 +171,8 @@ export function Accessories() {
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
-                  <a data-product-link href="/product?id=s4p004" aria-label="View GRID 1.0 Foam Roller 13">
-                    <img data-product-image src="/img/TriggerPoint GRID 1.0 Deep Tissue Massage Foam Roller, Black 13.png" alt="GRID 1.0 Foam Roller 13" className="h-full w-full object-contain" />
+                  <a data-product-link href="/product?id=s4p004" aria-label="">
+                    <img data-product-image alt="" className="h-full w-full object-contain" />
                   </a>
 
                   <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">

@@ -135,8 +135,8 @@ export function Home() {
             <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
               <span data-product-sale className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
-              <a data-product-link href="/product?id=s1p001" aria-label="View Whey Protein 2kg">
-                <img data-product-image src="/img/eOYwo0EkRt8Sf2lTZOIHVBaz6pwUgp9sXR6pvrFa-cutout.png" alt="Whey Protein 2kg" className="h-full w-full object-contain" />
+              <a data-product-link href="/product?id=s1p001" aria-label="">
+                <img data-product-image alt="" className="h-full w-full object-contain" />
               </a>
 
               <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
@@ -181,8 +181,8 @@ export function Home() {
 
               <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
-              <a data-product-link href="/product?id=s1p002" aria-label="View Creatine Monohydrate">
-                <img data-product-image src="/img/on creatine.png" alt="Creatine Monohydrate" className="h-full w-full object-contain" />
+              <a data-product-link href="/product?id=s1p002" aria-label="">
+                <img data-product-image alt="" className="h-full w-full object-contain" />
               </a>
 
               <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
@@ -227,8 +227,8 @@ export function Home() {
 
               <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
-              <a data-product-link href="/product?id=s3p001" aria-label="View Weight Adjustable Dumbbells">
-                <img data-product-image src="/img/NordicTrack Adjustable Dumbbells (1).png" alt="Weight Adjustable Dumbbells" className="h-full w-full object-contain" />
+              <a data-product-link href="/product?id=s3p001" aria-label="">
+                <img data-product-image alt="" className="h-full w-full object-contain" />
               </a>
 
             <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
@@ -273,8 +273,8 @@ export function Home() {
 
               <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
-              <a data-product-link href="/product?id=s4p001" aria-label="View Premium Shaker Bottle">
-                <img data-product-image src="/img/C101268_Image_01_aligned.png" alt="Premium Shaker Bottle" className="h-full w-full object-contain" />
+              <a data-product-link href="/product?id=s4p001" aria-label="">
+                <img data-product-image alt="" className="h-full w-full object-contain" />
               </a>
 
               <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
@@ -333,8 +333,8 @@ export function Home() {
             <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
               <span data-product-sale className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
-              <a data-product-link href="/product?id=s1p001" aria-label="View Whey Protein 2kg">
-                <img data-product-image src="/img/eOYwo0EkRt8Sf2lTZOIHVBaz6pwUgp9sXR6pvrFa-cutout.png" alt="Whey Protein 2kg" className="h-full w-full object-contain" />
+              <a data-product-link href="/product?id=s1p001" aria-label="">
+                <img data-product-image alt="" className="h-full w-full object-contain" />
               </a>
 
               <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
@@ -379,8 +379,8 @@ export function Home() {
 
               <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
-              <a data-product-link href="/product?id=s1p002" aria-label="View Creatine Monohydrate">
-                <img data-product-image src="/img/on creatine.png" alt="Creatine Monohydrate" className="h-full w-full object-contain" />
+              <a data-product-link href="/product?id=s1p002" aria-label="">
+                <img data-product-image alt="" className="h-full w-full object-contain" />
               </a>
 
               <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
@@ -425,8 +425,8 @@ export function Home() {
 
               <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
-              <a data-product-link href="/product?id=s1p003" aria-label="View BCAA Powder">
-                <img data-product-image src="/img/Optimum-Nutrition-BCAA-Powder (1).png" alt="BCAA Powder" className="h-full w-full object-contain" />
+              <a data-product-link href="/product?id=s1p003" aria-label="">
+                <img data-product-image alt="" className="h-full w-full object-contain" />
               </a>
 
               <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
@@ -471,8 +471,8 @@ export function Home() {
 
               <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
-              <a data-product-link href="/product?id=s2p001" aria-label="View Training T-Shirt">
-                <img data-product-image src="/img/Training T-Shirt.jpg" alt="Training T-Shirt" className="h-full w-full object-contain" />
+              <a data-product-link href="/product?id=s2p001" aria-label="">
+                <img data-product-image alt="" className="h-full w-full object-contain" />
               </a>
 
               <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">

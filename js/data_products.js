@@ -392,7 +392,7 @@ export async function loadProducts() {
             const image = typeof product.image === "string"
                 ? product.image.trim().replace(/^\/?img\/\s*/, "/img/")
                 : "";
-            product.image = image || localProduct?.image || "";
+            product.image = localProduct?.image || image;
             productsById.set(product.id, product);
         }
 

@@ -37,8 +37,8 @@ export function SportWear() {
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
-                  <a data-product-link href="/product?id=s2p001" aria-label="View Training T-Shirt">
-                    <img data-product-image src="img/Training T-Shirt.png" alt="Training T-Shirt" className="h-full w-full object-contain" />
+                  <a data-product-link href="/product?id=s2p001" aria-label="">
+                    <img data-product-image alt="" className="h-full w-full object-contain" />
                   </a>
 
                   <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
@@ -80,7 +80,7 @@ export function SportWear() {
 
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
-                  <a data-product-link href="/product?id=s2p002" aria-label="View product">
+                  <a data-product-link href="/product?id=s2p002" aria-label="">
                     <img data-product-image alt="" className="h-full w-full object-contain" />
                   </a>
 
@@ -123,7 +123,7 @@ export function SportWear() {
 
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
-                  <a data-product-link href="/product?id=s2p003" aria-label="View product">
+                  <a data-product-link href="/product?id=s2p003" aria-label="">
                     <img data-product-image alt="" className="h-full w-full object-contain" />
                   </a>
 
@@ -166,7 +166,7 @@ export function SportWear() {
 
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
-                  <a data-product-link href="/product?id=s2p004" aria-label="View product">
+                  <a data-product-link href="/product?id=s2p004" aria-label="">
                     <img data-product-image alt="" className="h-full w-full object-contain" />
                   </a>
 
