@@ -1,4 +1,5 @@
 import { useWishlist } from "../Hooks/useWishlist.js";
+import { showShopToast } from "./Home.jsx";
 
 export function Wishlist() {
     const { items, removeItem, addAllToCart } = useWishlist();
@@ -10,10 +11,7 @@ export function Wishlist() {
         const card = button.closest("article");
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        if (!card || reduceMotion) {
-            removeItem(id);
-            return;
-        }
+        const animateRemoval = card && !reduceMotion;
 
         function restoreRow() {
             button.disabled = false;
@@ -21,7 +19,11 @@ export function Wishlist() {
             card.style.removeProperty("--wishlist-row-height");
         }
 
-        if (!removeItem(id, restoreRow)) return;
+        if (!removeItem(id, animateRemoval ? restoreRow : undefined)) return;
+
+        showShopToast("Removed from your wishlist.");
+
+        if (!animateRemoval) return;
 
         button.disabled = true;
         card.style.setProperty("--wishlist-row-height", card.getBoundingClientRect().height + "px");

@@ -1,9 +1,38 @@
 import { useCart } from "../Hooks/useCart.js";
+import { showShopToast } from "./Home.jsx";
 import { MAX_CART_QUANTITY } from "../services/services_storage.js";
 
 export function Cart() {
     const { items, count, subtotal, changeQuantity, removeItem } = useCart();
     const isEmpty = items.length === 0;
+
+    function removeProduct(event, id) {
+        const button = event.currentTarget;
+        const row = button.closest("article");
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        const animateRemoval = row && !reduceMotion;
+
+        function restoreRow() {
+            row.inert = false;
+            button.disabled = false;
+            row.classList.remove("cart-removing", "cart-collapsed");
+            row.style.removeProperty("--cart-row-height");
+        }
+
+        if (!removeItem(id, animateRemoval ? restoreRow : undefined)) return;
+
+        showShopToast("Removed from your cart.");
+
+        if (!animateRemoval) return;
+
+        button.disabled = true;
+        row.inert = true;
+        row.style.setProperty("--cart-row-height", row.getBoundingClientRect().height + "px");
+        row.classList.add("cart-removing");
+        row.getBoundingClientRect();
+        row.classList.add("cart-collapsed");
+    }
 
     return (
         <main className="cart-page mx-auto grid w-full max-w-[1250px] grid-cols-1 items-start gap-5 px-4 py-10 md:px-5 font-[Inter,system-ui,sans-serif] lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,0.85fr)]">
@@ -58,7 +87,7 @@ export function Cart() {
                         <strong data-cart-line-total className="text-lg font-bold text-white">{`₪${item.lineTotal.toFixed(2)}`}</strong>
                       </div>
 
-                      <button type="button" data-cart-remove aria-label={"Remove " + product.name + " from cart"} onClick={() => removeItem(item.id)} className="text-sm text-red-400 hover:text-red-300 font-semibold transition">Remove</button>
+                      <button type="button" data-cart-remove aria-label={"Remove " + product.name + " from cart"} onClick={(event) => removeProduct(event, item.id)} className="text-sm text-red-400 hover:text-red-300 font-semibold transition">Remove</button>
                     </div>
                   </article>
                 );

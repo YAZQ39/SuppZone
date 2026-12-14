@@ -531,6 +531,49 @@ export function Home() {
     );
 }
 
+let shopToastTimer;
+let shopToastHideTimer;
+
+export function showShopToast(message, action, gmailLink = "") {
+    const shopToast = document.getElementById("shop-toast");
+    const shopToastMessage = document.getElementById("shop-toast-message");
+    const shopToastCart = document.getElementById("shop-toast-cart");
+    const shopToastWishlist = document.getElementById("shop-toast-wishlist");
+    const shopToastGmail = document.getElementById("shop-toast-gmail");
+    if (!shopToast) return;
+
+    window.clearTimeout(shopToastTimer);
+    window.clearTimeout(shopToastHideTimer);
+
+    shopToast.dataset.kind = action || "wishlist";
+    shopToastMessage.textContent = message;
+    shopToastCart.hidden = action !== "cart";
+    shopToastWishlist.hidden = action !== "wishlist";
+    shopToastGmail.hidden = !gmailLink;
+
+    if (gmailLink) {
+        shopToastGmail.href = gmailLink;
+    } else {
+        shopToastGmail.removeAttribute("href");
+    }
+
+    if (shopToast.hidden) {
+        shopToast.hidden = false;
+        shopToast.getBoundingClientRect();
+    }
+
+    shopToast.classList.add("is-visible");
+
+    shopToastTimer = window.setTimeout(function () {
+        shopToast.classList.remove("is-visible");
+
+        shopToastHideTimer = window.setTimeout(function () {
+            shopToast.hidden = true;
+            shopToastGmail.removeAttribute("href");
+        }, 220);
+    }, gmailLink ? 10000 : 4500);
+}
+
 export function HomeToast() {
     return (
         <div id="shop-toast" hidden className="group pointer-events-none fixed left-4 right-8 bottom-6 z-50">

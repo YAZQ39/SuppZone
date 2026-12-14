@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { Header } from "../src/components/header.jsx";
+import { showShopToast } from "../src/pages/Home.jsx";
 import { clearCheckoutDraft } from "../src/services/services_storage.js";
 
 function mountComponent(id, Component) {
@@ -327,49 +328,6 @@ function renderCart(flashCartIcon = false) {
 window.addEventListener("suppzone:cart-updated", function () {
     renderCart();
 });
-
-const shopToast = document.getElementById("shop-toast");
-const shopToastMessage = document.getElementById("shop-toast-message");
-const shopToastCart = document.getElementById("shop-toast-cart");
-const shopToastWishlist = document.getElementById("shop-toast-wishlist");
-const shopToastGmail = document.getElementById("shop-toast-gmail");
-let shopToastTimer;
-let shopToastHideTimer;
-
-function showShopToast(message, action, gmailLink = "") {
-    if (!shopToast) return;
-
-    window.clearTimeout(shopToastTimer);
-    window.clearTimeout(shopToastHideTimer);
-
-    shopToast.dataset.kind = action || "wishlist";
-    shopToastMessage.textContent = message;
-    shopToastCart.hidden = action !== "cart";
-    shopToastWishlist.hidden = action !== "wishlist";
-    shopToastGmail.hidden = !gmailLink;
-
-    if (gmailLink) {
-        shopToastGmail.href = gmailLink;
-    } else {
-        shopToastGmail.removeAttribute("href");
-    }
-
-    if (shopToast.hidden) {
-        shopToast.hidden = false;
-        shopToast.getBoundingClientRect();
-    }
-
-    shopToast.classList.add("is-visible");
-
-    shopToastTimer = window.setTimeout(function () {
-        shopToast.classList.remove("is-visible");
-
-        shopToastHideTimer = window.setTimeout(function () {
-            shopToast.hidden = true;
-            shopToastGmail.removeAttribute("href");
-        }, 220);
-    }, gmailLink ? 10000 : 4500);
-}
 
 window.addEventListener("suppzone:contact-submitted", function (event) {
     showShopToast(event.detail.message, "contact", event.detail.gmailLink);

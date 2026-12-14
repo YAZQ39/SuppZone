@@ -46,15 +46,17 @@
     45% { transform: scale(1.18); }
 }
 
-#wishlist-items > .wishlist-removing {
-    max-height: var(--wishlist-row-height);
+#wishlist-items > .wishlist-removing,
+#cart-items > .cart-removing {
+    max-height: var(--cart-row-height, var(--wishlist-row-height));
     overflow: hidden;
     pointer-events: none;
     transition: max-height 240ms ease, opacity 240ms ease,
                 padding 240ms ease, border-width 240ms ease;
 }
 
-#wishlist-items > .wishlist-removing.wishlist-collapsed {
+#wishlist-items > .wishlist-removing.wishlist-collapsed,
+#cart-items > .cart-removing.cart-collapsed {
     max-height: 0;
     opacity: 0;
     padding-block: 0;
