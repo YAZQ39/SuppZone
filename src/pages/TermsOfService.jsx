@@ -18,8 +18,7 @@ export function TermsOfService() {
                     How the catalog, checkout, and order records work in this copy of SuppZone.
                 </p>
 
-            </section>
-
+            </section> 
 
             <section className="w-full max-w-[770px] rounded-2xl border border-[#30363b] bg-[#1c2024] p-5">
 
