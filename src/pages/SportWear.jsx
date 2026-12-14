@@ -1,69 +1,44 @@
+import { CatalogFilterBox } from "../components/CatalogFilterBox.jsx";
+
 export function SportWear() {
     return (
-        <main className="mx-auto flex w-full max-w-[1250px] flex-col gap-14 px-4 py-10 md:px-5 font-[Inter]">
+        <main className="catalog-page mx-auto flex w-full max-w-[1250px] flex-col gap-6 px-4 py-10 md:px-5 font-[Inter]">
 
-          <div className="eyebrow">STORE</div>
-
-          <h1 className="page-title">Sportswear</h1>
-
-          <p className="muted">Browse the Sportswear collection.</p>
-
-          <div className="toolbar shop-toolbar">
-
-            <input type="search" id="search" placeholder="Search products or brands" aria-label="Search products or brands" />
-
-            <select id="category" aria-label="Filter by category" defaultValue="Sportswear">
-
-              <option value="">All categories</option>
-              <option value="Vitamins">Vitamins</option>
-              <option value="Supplements">Supplements</option>
-              <option value="Sportswear">Sportswear</option>
-              <option value="Equipment">Equipment</option>
-              <option value="Accessories">Accessories</option>
-            </select>
-
-            <select id="brand" aria-label="Filter by brand">
-
-              <option value="">All brands</option>
-              <option>UNDER ARMOUR</option>
-              <option>ADIDAS</option>
-              <option>MOTIONLAB</option>
-            </select>
-
-            <select id="sort" aria-label="Sort products">
-
-              <option value="">Featured order</option>
-              <option value="low">Price: low to high</option>
-              <option value="high">Price: high to low</option>
-              <option value="name">Name A-Z</option>
-            </select>
+          <div className="space-y-2">
+            <div className="catalog-eyebrow">STORE</div>
+            <h1 className="page-title">Sportswear</h1>
+            <p className="catalog-muted">Browse the Sportswear collection.</p>
           </div>
 
-          <div className="shop-intro-strip">
-
-            <span>Showing a curated demo catalog</span>
-
-            <span>3 products</span>
+          <div role="search">
+            <CatalogFilterBox searchId="search" placeholder="Search products or brands" />
           </div>
 
-          <section id="products-card" className="space-y-5">
+          <section id="products-card" className="space-y-6">
 
-            <div className="flex items-end justify-between gap-4">
+            <div className="space-y-2">
+              <div className="shop-intro-strip flex flex-wrap gap-x-2">
+                <span className="catalog-muted">Showing a curated demo catalog</span>
+                <span id="catalog-count" role="status">3 products</span>
+                <button id="catalog-clear" type="button" hidden className="ml-auto min-h-[40px] rounded-lg border border-[#30363b] px-3 py-2 text-sm font-semibold hover:border-[#c6f135]">Clear filters</button>
+              </div>
+
               <div>
                 <div className="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">POPULAR PICKS</div>
-                <h2 className="clarificationtext-2xl font-semibold md:text-3xl">Best sellers</h2>
+                <h2>Best sellers</h2>
               </div>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div data-catalog-list className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <p id="catalog-empty" hidden className="col-span-full text-sm text-[#74808c]">No products match your filters.</p>
 
               <article data-product-id="s2p001" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
                   <span data-product-sale hidden className="absolute left-3 top-3 rounded-full bg-[#c6f135] px-3 py-1 text-[10px] font-extrabold text-[#101214]">SALE</span>
 
-                  <a data-product-link href="/product?id=s1p001" aria-label="View">
-                    <img data-product-image alt="" className="h-full w-full object-contain" />
+                  <a data-product-link href="/product?id=s2p001" aria-label="View Training T-Shirt">
+                    <img data-product-image src="/img/Training T-Shirt.jpg" alt="Training T-Shirt" className="h-full w-full object-contain" />
                   </a>
 
                   <button data-product-action="wishlist" type="button" aria-label="Add to wishlist" disabled className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#30363b] bg-[#1c2024] text-lg text-white transition cursor-pointer text-base font-semibold text-white no-underline transition hover:border-[#c6f135]">
@@ -142,7 +117,7 @@ export function SportWear() {
                 </div>
               </article>
 
-              <article data-product-id="s2p003" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
+              <article data-product-id="s2p003" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
 
@@ -185,7 +160,7 @@ export function SportWear() {
                 </div>
               </article>
 
-              <article data-product-id="s2p004" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#647b25]">
+              <article data-product-id="s2p004" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
 
