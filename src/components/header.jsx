@@ -1,11 +1,15 @@
+import wordmark from "../../img/suppzone-wordmark.png";
+
 export function Header() {
   return (
     <header className="relative z-40 flex min-h-[84px] w-full bg-[#101214]">
       {
         <div className="mx-auto flex w-full max-w-[1250px] items-center justify-between gap-2 border-b border-[#30363b] px-3 py-3 sm:gap-5 sm:px-5">
 
-          <div className="shrink-0 text-[28px] font-black tracking-tight text-white">
-            <a href="/" className="header-brand text-white no-underline">Supp<span className="header-accent text-[#c6f135]">Zone</span></a>
+          <div className="shrink-0">
+            <a href="/" className="header-brand block">
+              <img src={wordmark} alt="SuppZone" width="133" height="42" />
+            </a>
           </div>
 
           <nav className="hidden min-w-0 flex-1 xl:block">
@@ -21,7 +25,7 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="header-actions flex shrink-0 items-center gap-2">
 
             <a href="/wishlist" aria-label="Wishlist" className="group header-action hidden h-10 items-center gap-1 rounded-2xl border border-[#30363b] bg-[#1c2024] px-1.5 text-sm font-semibold text-white hover:border-[#c6f135] xl:inline-flex xl:h-[46px] xl:gap-2 xl:px-3.5 xl:text-base">
               <span aria-hidden="true" className="w-4 shrink-0 text-center">
