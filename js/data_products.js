@@ -95,7 +95,7 @@ export const products = [
         category: "Supplements",
         price: 94.99,
         originalPrice: 94.99,
-        image: "img/ on creatine.png",
+        image: "/img/on creatine.png",
         description: "Pure micronized creatine monohydrate to support strength and power during high-intensity workouts.",
         ingredients: "5,000 mg of Micronized Creatine Powder`, Dietary Supplement, Power Strength and Muscle Growth",
         specifications: {
@@ -291,7 +291,7 @@ export const products = [
         category: "Accessories",
         price: 24.99,
         originalPrice: 24.99,
-        image: "img/C101268_Image_01_aligned.png",
+        image: "/img/C101268_Image_01_aligned.png",
         description: "High-quality shaker bottle for mixing supplements.",
         ingredients: "The Optimum Nutrition Premium Shaker Bottle is designed for mixing protein shakes, pre-workouts, and other supplements. It features a leak-proof lid, a built-in mixing mechanism, and a convenient carrying loop. The bottle is made from durable, BPA-free plastic and is easy to clean, making it an essential accessory for fitness enthusiasts.",
         specifications: {
@@ -303,54 +303,54 @@ export const products = [
     },
     {
         id: "s4p002",
-        name: "",
-        brand: "",
+        name: "Weightlifting Pro Gloves 2.0",
+        brand: "Harbinger",
         category: "Accessories",
-        price: 0,
-        originalPrice: 0,
-        image: "",
-        description: "",
-        ingredients: "",
+        price: 79.99,
+        originalPrice: 79.99,
+        image: "/img/Weightlifting Pro Gloves 2.0 (1).png",
+        description: "Weightlifting gloves with a cushioned leather palm for a secure grip and hand protection, plus an adjustable wrist wrap for extra support.",
+        ingredients: "The Harbinger Pro Gloves are lightweight, flexible lifting gloves for moderate support designed with enhanced breathability from a perforated 2-piece genuine leather palm. Good for a variety of lifts, the comfortable 4-way stretch fabric on the back of the hand allows for a full range of motion, so your grip feels natural while lifting. The gloves include finger and wrist pull tabs for easy on and off pre or post workout. The Pro Gloves are ideal for dumbbell, kettlebell and barbell training. A premium hook and loop wrist fastener provides a secure fit, perfect for any kind of lift. Harbinger is the source for high-quality, carefully engineered gloves, belts, and strength training accessories. With proprietary technology and advanced design, Harbinger continues to deliver new, innovative products for weightlifters and strength trainers worldwide.",
         specifications: {
-            Package: "",
-            Type: ""
+            Package: "1 pair (2 Gloves)",
+            Type: "Gloves"
         },
-        rating: 0,
-        reviewCount: 0
+        rating: 4.4,
+        reviewCount: 56
     },
     {
         id: "s4p003",
-        name: "",
-        brand: "",
+        name: "Padded Cotton Lifting Straps 21.5",
+        brand: "Harbinger",
         category: "Accessories",
-        price: 0,
-        originalPrice: 0,
-        image: "",
-        description: "",
-        ingredients: "",
+        price: 36.99,
+        originalPrice: 36.99,
+        image: "/img/Harbinger Padded Cotton Lifting Straps Unisex Flag 21.5 (1).png",
+        description: "Padded Comfort: Neotek pad cushions the wrist, enhancing comfort during heavy lifts.",
+        ingredients: "Lift heavier, longer, and in style with Harbinger Padded Cotton Lifting Straps. The 21.5-inch extended length strap provides a stronger wrap on the bar, while the extra 1.5-inch width increases contact on grip surface, resulting in less grip fatigue allowing lifters to lift more weight and get in more reps. Plush NeoTek pad cushions wrists. Merrowed end tabs prevent fraying and heavy duty stitching enhances durability.",
         specifications: {
-            Package: "",
-            Type: ""
+            Package: "1 pair, 21.5 long",
+            Type: "Lifting Straps"
         },
-        rating: 0,
-        reviewCount: 0
+        rating: 4.9,
+        reviewCount: 26
     },
     {
         id: "s4p004",
-        name: "",
-        brand: "",
+        name: "GRID 1.0 Foam Roller 13",
+        brand: "TriggerPoint",
         category: "Accessories",
-        price: 0,
-        originalPrice: 0,
-        image: "",
-        description: "",
+        price: 99.99,
+        originalPrice: 99.99,
+        image: "/img/TriggerPoint GRID 1.0 Deep Tissue Massage Foam Roller, Black 13.png",
+        description: "Hollow-core foam roller with a multi-density surface that targets tight muscles and knots. Helps release tension, improve mobility and boost circulation. Compact enough for a gym bag or travel.",
         ingredients: "",
         specifications: {
-            Package: "",
-            Type: ""
+            Package: "1 roller, 13 x 5.5 about 1.3 lb",
+            Type: "Foam Roller	"
         },
-        rating: 0,
-        reviewCount: 0
+        rating: 4.5,
+        reviewCount: 84
     },
 ];
 
