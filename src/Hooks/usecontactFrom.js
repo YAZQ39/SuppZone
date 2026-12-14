@@ -3,7 +3,6 @@ import { useState } from "react";
 const formEndpoint = import.meta.env.VITE_CONTACT_FORM_ENDPOINT?.trim();
 const supportEmail = "support@suppzone.com";
 
-
 function showContactToast(message, gmailLink = "") {
     window.dispatchEvent(new CustomEvent("suppzone:contact-submitted", {
         detail: { message, gmailLink }
