@@ -19,7 +19,8 @@ export function Contact() {
           <section className="max-w-2xl">
 
             <div className="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">Support Center</div>
-            <h1 className="mb-2 font-sans text-4xl font-black tracking-tight"> Contact <span className="text-[#b9f227]">Us</span></h1>
+          
+           <h1 className="mb-2 font-sans text-4xl font-black tracking-tight"> Contact <span className="text-[#b9f227]">Us</span></h1>
 
             <p className="mt-4 text-md leading-relaxed text-gray-300">Have a question about an order, supplement ingredients, or shipping?</p>
             <p className="mt-4 text-md leading-relaxed text-gray-300">Use the form below or contact us directly by email.</p>
@@ -57,6 +58,8 @@ export function Contact() {
                   </select>
                 </div>
 
+
+
                 <div className="flex flex-col gap-2">
                   <label htmlFor="message" className="text-sm text-gray-300">Message</label>
                   <textarea id="message" name="message" rows={5} placeholder="Write your message here..." required className="w-full bg-[#101214] border border-white/15 rounded-lg p-3 focus:outline-none focus:border-[#b9f227]"></textarea>
@@ -71,6 +74,7 @@ export function Contact() {
             </section>
 
             <aside className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
+            
 
               <div className="bg-[#15181c] border border-white/10 rounded-2xl p-6">
 
@@ -91,7 +95,6 @@ export function Contact() {
               </div>
 
               <div className="bg-[#15181c] border border-white/10 rounded-2xl p-6">
-
                 <h3 className="clarification text-lg font-bold text-[#b9f227]">Quick Answers</h3>
                 <p className="text-sm leading-relaxed text-gray-400 mt-2">Looking for common questions about accounts, wishlists, or orders?</p>
 

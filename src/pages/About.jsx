@@ -145,18 +145,16 @@ export function About() {
                 <input type="text" id="name" name="name" required className="rounded-lg border border-[#363d40] bg-[#101213] px-3 py-2.5 text-sm text-white transition focus:border-[#c5f52b] focus:outline-none focus:ring-1 focus:ring-[#c5f52b]" />
               </div>
 
+
               <div className="flex flex-col gap-1.5">
                 <label htmlFor="email" className="text-sm text-gray-300">Email</label>
 
                 <input type="email" id="email" name="email" autoComplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Enter an email address like name@example.com." required className="rounded-lg border border-[#363d40] bg-[#101213] px-3 py-2.5 text-sm text-white transition focus:border-[#c5f52b] focus:outline-none focus:ring-1 focus:ring-[#c5f52b]" />
-              </div>
-
+              </div>"
               <div className="flex flex-col gap-1.5 sm:col-span-2">
                 <label htmlFor="message" className="text-sm text-gray-300">Message</label>
-
                 <textarea id="message" name="message" rows="4" required className="resize-y rounded-lg border border-[#363d40] bg-[#101213] px-3 py-2.5 text-sm text-white transition focus:border-[#c5f52b] focus:outline-none focus:ring-1 focus:ring-[#c5f52b]"></textarea>
               </div>
-
               <button type="submit" disabled={sending} className="justify-self-start rounded-lg bg-[#c5f52b] px-6 py-2.5 text-sm font-bold text-[#101213] transition hover:bg-[#d4ff45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c5f52b]">Send</button>
 
               <p role="status" hidden={!feedback.message} className="text-sm text-gray-400 sm:col-span-2">
