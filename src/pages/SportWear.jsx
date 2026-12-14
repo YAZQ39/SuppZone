@@ -4,30 +4,30 @@ export function SportWear() {
     return (
         <main className="catalog-page mx-auto flex w-full max-w-[1250px] flex-col gap-6 px-4 py-10 md:px-5 font-[Inter]">
 
-          <div className="space-y-2">
-            <div className="catalog-eyebrow">STORE</div>
-            <h1 className="page-title">Sportswear</h1>
-            <p className="catalog-muted">Browse the Sportswear collection.</p>
-          </div>
+           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-[#74808c]">
+            <a href="/" className="hover:text-[#c6f135]">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/shop" className="hover:text-[#c6f135]">Shop</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Sportwear</span>
+          </nav>
 
-          <div role="search">
-            <CatalogFilterBox searchId="search" placeholder="Search products or brands" />
-          </div>
+          <section aria-labelledby="catalog-products-heading">
+            <form id="catalog-controls" role="search">
+              <CatalogFilterBox searchId="catalog-search" />
+            </form>
+
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 id="catalog-products-heading" className="text-2xl font-bold">Shop Sportwear</h2>
+                <p id="catalog-count" role="status" className="mt-1 text-sm text-[#74808c]">4 products</p>
+              </div>
+
+              <button id="catalog-clear" type="button"  className="min-h-[40px] rounded-lg border border-[#30363b] px-3 py-2 text-sm font-semibold hover:border-[#c6f135]">Clear filters</button>
+            </div>
+          </section>
 
           <section id="products-card" className="space-y-6">
-
-            <div className="space-y-2">
-              <div className="shop-intro-strip flex flex-wrap gap-x-2">
-                <span className="catalog-muted">Showing a curated demo catalog</span>
-                <span id="catalog-count" role="status">3 products</span>
-                <button id="catalog-clear" type="button" hidden className="ml-auto min-h-[40px] rounded-lg border border-[#30363b] px-3 py-2 text-sm font-semibold hover:border-[#c6f135]">Clear filters</button>
-              </div>
-
-              <div>
-                <div className="clarification mb-2 text-xs font-extrabold tracking-[0.18em] text-[#c6f135]">POPULAR PICKS</div>
-                <h2>Best sellers</h2>
-              </div>
-            </div>
 
             <div data-catalog-list className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               <p id="catalog-empty" hidden className="col-span-full text-sm text-[#74808c]">No products match your filters.</p>
@@ -74,7 +74,7 @@ export function SportWear() {
                 </div>
               </article>
 
-              <article data-product-id="s2p002" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
+              <article data-product-id="s2p002" hidden className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
 
@@ -117,7 +117,7 @@ export function SportWear() {
                 </div>
               </article>
 
-              <article data-product-id="s2p003" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
+              <article data-product-id="s2p003" hidden className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
 
@@ -160,7 +160,7 @@ export function SportWear() {
                 </div>
               </article>
 
-              <article data-product-id="s2p004" className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
+              <article data-product-id="s2p004" hidden className="overflow-hidden rounded-2xl border border-[#30363b] bg-[#1c2024] transition hover:-translate-y-1 hover:border-[#c6f135]">
 
                 <div className="relative flex h-[280px] items-center justify-center overflow-hidden bg-[#15191d] p-4 md:h-[340px]">
 

@@ -367,7 +367,7 @@ export async function loadProducts() {
         const catalog = await response.json();
         if (!Array.isArray(catalog) || catalog.length === 0) return;
 
-        const ids = new Set();
+        const productsById = new Map();
 
         for (const product of catalog) {
             if (
@@ -377,21 +377,32 @@ export async function loadProducts() {
                 typeof product.name !== "string" ||
                 !Number.isFinite(product.price) ||
                 product.price < 0 ||
-                ids.has(product.id)
+                productsById.has(product.id)
             ) {
                 return;
             }
 
-            ids.add(product.id);
+            const localProduct = products.find(item => item.id === product.id);
+
+            if (!product.name.trim() && localProduct?.name.trim()) {
+                productsById.set(product.id, localProduct);
+                continue;
+            }
 
             const image = typeof product.image === "string"
                 ? product.image.trim().replace(/^\/?img\/\s*/, "/img/")
                 : "";
-            const localImage = products.find(item => item.id === product.id)?.image;
-            product.image = image || localImage || "";
+            product.image = image || localProduct?.image || "";
+            productsById.set(product.id, product);
         }
 
-        products.splice(0, products.length, ...catalog);
+        for (const product of products) {
+            if (!productsById.has(product.id)) {
+                productsById.set(product.id, product);
+            }
+        }
+
+        products.splice(0, products.length, ...productsById.values());
     } catch {
         // Keep the local catalog when the API is unavailable.
     }
