@@ -342,7 +342,7 @@ export const products = [
         category: "Accessories",
         price: 99.99,
         originalPrice: 99.99,
-        image: "/img/TriggerPoint GRID 1.0 Deep Tissue Massage Foam Roller, Black 13.png",
+        image: "/img/TriggerPoint GRID 1.0 Deep Tissue Massage Foam Roller, Black 13 (1).png",
         description: "Hollow-core foam roller with a multi-density surface that targets tight muscles and knots. Helps release tension, improve mobility and boost circulation. Compact enough for a gym bag or travel.",
         ingredients: "",
         specifications: {

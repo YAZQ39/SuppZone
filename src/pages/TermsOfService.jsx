@@ -103,7 +103,6 @@ export function TermsOfService() {
                         </a>
 
                         {" for help finding your order."}
-
                     </p>
 
                 </section>
