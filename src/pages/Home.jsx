@@ -578,11 +578,10 @@ export function HomeToast() {
     return (
         <div id="shop-toast" hidden className="group pointer-events-none fixed left-4 right-8 bottom-6 z-50">
             <div className="pointer-events-auto ml-auto flex w-full max-w-[392px] group-data-[kind=wishlist]:max-w-[316px] flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-[#363d40] border-l-4 border-l-[#c6f135] bg-[#1b1f21] px-4 py-4 text-base text-white shadow-lg [html[data-theme=light]_&]:border-[#c7d8e6] [html[data-theme=light]_&]:border-l-[#c6f135] [html[data-theme=light]_&]:bg-[#e2f1fc] [html[data-theme=light]_&]:text-[#26343b]">
-                <p id="shop-toast-message" role="status"></p>
-                <a id="shop-toast-cart" href="/cart" hidden className="text-[#c6f135] underline underline-offset-2 [html[data-theme=light]_&]:text-[#5f6873]">View cart</a>
-                <a id="shop-toast-wishlist" href="/wishlist" hidden className="text-[#c6f135] underline underline-offset-2 [html[data-theme=light]_&]:text-[#5f6873]">View wishlist</a>
-                <a id="shop-toast-gmail" target="_blank" rel="noopener noreferrer" hidden className="text-[#c6f135] underline underline-offset-2 [html[data-theme=light]_&]:text-[#5f6873]">Open in Gmail</a>
-
+              <p id="shop-toast-message" role="status"></p>
+              <a id="shop-toast-cart" href="/cart" hidden className="text-[#c6f135] underline underline-offset-2 [html[data-theme=light]_&]:text-[#5f6873]">View cart</a>
+              <a id="shop-toast-wishlist" href="/wishlist" hidden className="text-[#c6f135] underline underline-offset-2 [html[data-theme=light]_&]:text-[#5f6873]">View wishlist</a>
+              <a id="shop-toast-gmail" target="_blank" rel="noopener noreferrer" hidden className="text-[#c6f135] underline underline-offset-2 [html[data-theme=light]_&]:text-[#5f6873]">Open in Gmail</a>
             </div>
         </div>
     );
