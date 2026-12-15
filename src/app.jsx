@@ -75,11 +75,11 @@ function App() {
                 <Route path="/auth" element={<Auth />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route element={<RequireAccount />}>
-                    <Route path="/checkout/info" element={<CheckoutInfo />} />
-                    <Route path="/checkout/review" element={<CheckoutReview />} />
-                    <Route path="/checkout/payment" element={<CheckoutPayment />} />
-                    <Route path="/checkout/confirmation" element={<CheckoutConfirmation />} />
-                    <Route path="/order-history" element={<OrderHistory />} />
+                <Route path="/checkout/info" element={<CheckoutInfo />} />
+                <Route path="/checkout/review" element={<CheckoutReview />} />
+                <Route path="/checkout/payment" element={<CheckoutPayment />} />
+                <Route path="/checkout/confirmation" element={<CheckoutConfirmation />} />
+                <Route path="/order-history" element={<OrderHistory />} />
                 </Route>
 
                 <Route path="/about" element={<About />} />

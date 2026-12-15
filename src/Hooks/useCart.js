@@ -21,7 +21,6 @@ export function useCart() {
                 savedItems.set(item.id, item);
             }
 
-            // Keep rows that are still animating in their original positions.
             const visibleCart = [];
 
             for (const item of currentCart) {
