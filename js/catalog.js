@@ -7,7 +7,6 @@ function readCardProduct(card, productsById) {
         return productsById.get(card.dataset.productId);
     }
 
-    // Accessories still has some products written directly in JSX.
     const name = card.querySelector("[data-product-name]")?.textContent.trim();
     const brand = card.querySelector("[data-product-brand]")?.textContent.trim();
     const priceText = card.querySelector("[data-product-price]")?.textContent.trim();
